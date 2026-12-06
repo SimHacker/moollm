@@ -51,4 +51,4 @@ Object available in both Soul City and The Sims
 - [Objects](../objects/README.md) — The catalog these tools create for
 - [Exchange](../exchange/README.md) — Where created content is shared
 - [SimObliterator Suite](../../../../SimObliterator_Suite/) — Binary format tools
-- [TheSims / SimsKit](../../../../Code/TheSims/SimsKit/) — Original Maxis tools
+- [TheSims / SimsKit](../../../../../Code/TheSims/SimsKit/) — Original Maxis tools

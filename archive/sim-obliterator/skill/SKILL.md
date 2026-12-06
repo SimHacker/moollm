@@ -148,7 +148,7 @@ See `skills/mind-mirror/ZODIAC.yml` for the zodiac computation algorithm.
 SimObliterator is NOT embedded in moollm. It lives beside it:
 
 ```
-~/GroundUp/Leela/git/
+~/GroundUp/git/
 ├── moollm/                     ← skills live here
 │   └── skills/sim-obliterator/ ← this skill
 └── SimObliterator_Suite/       ← Jeff's repo (sister directory)

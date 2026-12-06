@@ -10,7 +10,7 @@ Footage from Camera ACM1, the "Tunnel Watcher" mounted in the Leela Manufacturin
 
 ### *"Hope Springs Eternal, Walls Remain Solid"*
 
-![Tourist approaching the painted ACME tunnel](camera-acm1-2026-01-19-16-23-47-acme-tunnel-view.png)
+![Tourist approaching the painted ACME tunnel](acme-tunnel-temporal-views/camera-acm1-2026-01-19-16-23-47-acme-tunnel-view.png)
 
 **Style:** Security camera footage — daytime, clear view
 
@@ -20,7 +20,7 @@ Footage from Camera ACM1, the "Tunnel Watcher" mounted in the Leela Manufacturin
 
 **The Lesson:** ACME products only work for ACME insiders. The tunnel is a metaphor: solutions designed for insiders fail outsiders catastrophically.
 
-📎 **Files:** [Prompt Sidecar](camera-acm1-2026-01-19-16-23-47-acme-tunnel-view.yml) | [Mining Analysis](camera-acm1-2026-01-19-16-23-47-acme-tunnel-view-mined.yml)
+📎 **Files:** [Prompt Sidecar](acme-tunnel-temporal-views/camera-acm1-2026-01-19-16-23-47-acme-tunnel-view.yml) | [Mining Analysis](acme-tunnel-temporal-views/camera-acm1-2026-01-19-16-23-47-acme-tunnel-view-mined.yml)
 
 ---
 
@@ -28,7 +28,7 @@ Footage from Camera ACM1, the "Tunnel Watcher" mounted in the Leela Manufacturin
 
 ### *"FSD Meets Cartoon Physics"*
 
-![Tesla Cybertruck crashed into painted tunnel](camera-acm1-2026-01-19-22-47-12-cybertruck-crash.png)
+![Tesla Cybertruck crashed into painted tunnel](acme-tunnel-temporal-views/camera-acm1-2026-01-19-22-47-12-cybertruck-crash.png)
 
 **Style:** Night surveillance footage — crash aftermath, photorealistic
 
@@ -45,7 +45,7 @@ Driver status: Cartoon stars
 Insurance claim: Denied (ACME clause)
 ```
 
-📎 **Files:** [Prompt Sidecar](camera-acm1-2026-01-19-22-47-12-cybertruck-crash.yml) | [Mining Analysis](camera-acm1-2026-01-19-22-47-12-cybertruck-crash-mined.yml)
+📎 **Files:** [Prompt Sidecar](acme-tunnel-temporal-views/camera-acm1-2026-01-19-22-47-12-cybertruck-crash.yml) | [Mining Analysis](acme-tunnel-temporal-views/camera-acm1-2026-01-19-22-47-12-cybertruck-crash-mined.yml)
 
 ---
 
@@ -53,7 +53,7 @@ Insurance claim: Denied (ACME clause)
 
 ### *"Monty Python and the Painted Gate"*
 
-![Medieval knight charging painted castle gate](camera-acm1-1305-01-19-16-23-47-medieval-timewarp.png)
+![Medieval knight charging painted castle gate](acme-tunnel-temporal-views/camera-acm1-1305-01-19-16-23-47-medieval-timewarp.png)
 
 **Style:** Temporal filter (ancient: 10/10) — Monty Python Holy Grail aesthetic
 
@@ -63,7 +63,7 @@ Insurance claim: Denied (ACME clause)
 
 **Temporal Invariant:** The lesson transcends time. Whether painted tunnel, painted gate, or painted drawbridge — the wall has ALWAYS been undefeated. ACME's curse is eternal.
 
-📎 **Files:** [Prompt Sidecar](camera-acm1-1305-01-19-16-23-47-medieval-timewarp.yml) | [Mining Analysis](camera-acm1-1305-01-19-16-23-47-medieval-timewarp-mined.yml)
+📎 **Files:** [Prompt Sidecar](acme-tunnel-temporal-views/camera-acm1-1305-01-19-16-23-47-medieval-timewarp.yml) | [Mining Analysis](acme-tunnel-temporal-views/camera-acm1-1305-01-19-16-23-47-medieval-timewarp-mined.yml)
 
 ---
 
@@ -71,7 +71,7 @@ Insurance claim: Denied (ACME clause)
 
 ### *"More Human Than Human, Still Can't Beat a Wall"*
 
-![Blade Runner replicant fleeing into holographic tunnel](camera-acm1-2089-01-19-22-47-12-bladerunner-replicant-chase.png)
+![Blade Runner replicant fleeing into holographic tunnel](acme-tunnel-temporal-views/camera-acm1-2089-01-19-22-47-12-bladerunner-replicant-chase.png)
 
 **Style:** Temporal filter (future: 8/10) — Blade Runner cyberpunk aesthetic
 
@@ -89,7 +89,7 @@ WALL INTEGRITY: 100%
 TUNNEL REALITY: 0%
 ```
 
-📎 **Files:** [Prompt Sidecar](camera-acm1-2089-01-19-22-47-12-bladerunner-replicant-chase.yml) | [Mining Analysis](camera-acm1-2089-01-19-22-47-12-bladerunner-replicant-chase-mined.yml)
+📎 **Files:** [Prompt Sidecar](acme-tunnel-temporal-views/camera-acm1-2089-01-19-22-47-12-bladerunner-replicant-chase.yml) | [Mining Analysis](acme-tunnel-temporal-views/camera-acm1-2089-01-19-22-47-12-bladerunner-replicant-chase-mined.yml)
 
 ---
 

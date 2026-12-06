@@ -236,7 +236,7 @@ See: [Alan Kay on browsers](https://donhopkins.medium.com/alan-kay-on-should-web
 - 🔄 **Code = Graphics = Data** — The Axis of Eval comes directly from PostScript
 - 🔓 **Optional protection** — "The language must provide the user with the means to achieve properties if he wants them" (vs. mandatory enforcement)
 
-See: [Brian Reid's PostScript History](../../designs/postscript/BRIAN-REID-POSTSCRIPT-HISTORY.md) | [The Linguistic Motherboard](../../designs/postscript/LINGUISTIC-MOTHERBOARD.md)
+See: [Brian Reid's PostScript History](../../../../designs/postscript/BRIAN-REID-POSTSCRIPT-HISTORY.md) | [The Linguistic Motherboard](../../../../designs/postscript/LINGUISTIC-MOTHERBOARD.md)
 
 ---
 

@@ -830,8 +830,8 @@ graph LR
 | `INVENTORY` | Things characters carry | [PROTOCOLS.yml](../../PROTOCOLS.yml#INVENTORY) |
 
 ### Meta
-- [delegation-object-protocol.md](../delegation-object-protocol.md) — How cards inherit from prototypes
-- [skill-instantiation-protocol.md](../skill-instantiation-protocol.md) — Card activation is skill instantiation
+- [delegation-object-protocol.md](../skill/delegation-object-protocol.md) — How cards inherit from prototypes
+- [skill-instantiation-protocol.md](../skill/skill-instantiation-protocol.md) — Card activation is skill instantiation
 
 ### Navigation
 | Direction | Destination |

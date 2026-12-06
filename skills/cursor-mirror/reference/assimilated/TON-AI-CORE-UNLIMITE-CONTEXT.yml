@@ -1,11 +1,11 @@
 # Assimilated from ton-ai-core/unlimite-context (GitHub + local clone)
 # TypeScript; auto-detect state.vscdb (all OS); export to cursor-composers; CLI + programmatic.
-# Mined from: Leela/git/unlimite-context (src/lib/logExtractor.ts, src/cli/index.ts, package.json).
+# Mined from: ~/GroundUp/git/unlimite-context (src/lib/logExtractor.ts, src/cli/index.ts, package.json).
 
 meta:
   source: https://github.com/ton-ai-core/unlimite-context
   assimilated: "2026-02-18"
-  mined_from: "local clone (Leela/git/unlimite-context)"
+  mined_from: "a local clone of unlimite-context, since deleted"
   note: "NPM @ton-ai-core/unlimite-context v1.0.3; main=dist/logExtractor.js; bin=dist/cli/index.js. Issues: ton-ai-core/cursor-export."
   source_type: project
 

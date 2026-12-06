@@ -358,7 +358,7 @@ layer_3_texture:
   style_notes: "Successfully avoids photorealism"
 ```
 
-> 🐛🎊 **See also:** [worm-confetti-crawler](../../../../../examples/adventure-4/characters/animals/worm-confetti-crawler/) — The Rip Taylor–infused emoji-fordite worm familiar! Lays themed emoji "snow" in semantic layers. The ultimate tribute to fordite aesthetics. *"Exuberant, confetti-first, perfect comedic timing."*
+> 🐛🎊 **See also:** [worm-confetti-crawler](../../../../../../../examples/adventure-4/characters/animals/worm-confetti-crawler/) — The Rip Taylor–infused emoji-fordite worm familiar! Lays themed emoji "snow" in semantic layers. The ultimate tribute to fordite aesthetics. *"Exuberant, confetti-first, perfect comedic timing."*
 
 ---
 
@@ -810,8 +810,8 @@ If any gate fails → diagnose, adjust, regenerate.
 
 ## Related Documentation
 
-- **[Self-Aware Image Pipeline Explained](../../../../../designs/self-aware-image-pipeline-explained.md)** — Mermaid diagrams explaining the emergent QA behavior
-- **[Emergent Self-Observation Session](../../../../../designs/emergent-self-observation-2026-01-24.md)** — The session where autonomous correction was discovered
+- **[Self-Aware Image Pipeline Explained](../../../../../../../designs/self-aware-image-pipeline-explained.md)** — Mermaid diagrams explaining the emergent QA behavior
+- **[Emergent Self-Observation Session](../../../../../../../designs/emergent-self-observation-2026-01-24.md)** — The session where autonomous correction was discovered
 
 ---
 

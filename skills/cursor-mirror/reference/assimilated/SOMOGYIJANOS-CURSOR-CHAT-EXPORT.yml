@@ -4,7 +4,7 @@
 meta:
   source: https://github.com/somogyijanos/cursor-chat-export
   assimilated: "2026-02-18"
-  mined_from: "local clone Leela/git/cursor-chat-export"
+  mined_from: "a local clone of cursor-chat-export, since deleted"
   note: "Archived Aug 2024. Typer CLI: discover (walk workspaceStorage, optional search_text), export (latest or tab IDs). Chat = tabs with bubbles; key from config.yml."
   source_type: project
   key_files:

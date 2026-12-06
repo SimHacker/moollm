@@ -319,7 +319,7 @@ some-project/                 ← not a skill (no SKILL.md), but...
     └── ingest/
 ```
 
-This is "I bring my own skill library" — a directory can define its own private skills without publishing them, and things inside it pick them up automatically. The same pattern at the repo root (`<repo>/skills/`), the MOOLLM root (`moollm/skills/`), and even sibling repos mounted nearby (`~/.../Leela/git/*/skills/`) all follow the same rule — `skills/` is a **scoping container** wherever it appears.
+This is "I bring my own skill library" — a directory can define its own private skills without publishing them, and things inside it pick them up automatically. The same pattern at the repo root (`<repo>/skills/`), the MOOLLM root (`moollm/skills/`), and even sibling repos mounted nearby (`~/GroundUp/git/*/skills/`) all follow the same rule — `skills/` is a **scoping container** wherever it appears.
 
 #### Search 2 — this directory IS an ambient parent skill
 

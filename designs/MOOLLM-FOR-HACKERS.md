@@ -64,7 +64,7 @@ There are 117+ skills. Here are some categories:
 |-------|--------------|
 | [cursor-mirror](../skills/cursor-mirror/) | 59 commands to inspect Cursor's internals — what it read, what it thought, what tools it called |
 | [skill-snitch](../skills/skill-snitch/) | Security audit for skills — static analysis + runtime surveillance |
-| [thoughtful-commit](../skills/thoughtful-commit/) | Git commits that link to the reasoning that produced them |
+| [thoughtful-commit](../skills/thoughtful-commitment/) | Git commits that link to the reasoning that produced them |
 
 cursor-mirror lets you watch the LLM's context assembly, tool calls, and thinking blocks. It's `strace` for AI.
 

@@ -5,7 +5,7 @@
 ## Architecture: Sister Repo Pattern
 
 ```
-~/GroundUp/Leela/git/
+~/GroundUp/git/
 ├── moollm/                    ← our repo (skills live here)
 │   └── skills/
 │       └── sim-obliterator/   ← the uber-skill (later refactored into sub-skills)

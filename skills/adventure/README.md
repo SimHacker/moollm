@@ -87,8 +87,8 @@ Planned expansions:
 
 | File | Purpose |
 |------|---------|
-| [ADVENTURE.yml.tmpl](./events/ADVENTURE.yml.tmpl) | Quest state & evidence |
-| [LOG.md.tmpl](./events/LOG.md.tmpl) | Narrative journal |
+| [ADVENTURE.yml.tmpl](./ADVENTURE.yml.tmpl) | Quest state & evidence |
+| [LOG.md.tmpl](./LOG.md.tmpl) | Narrative journal |
 
 ## Tools Required
 

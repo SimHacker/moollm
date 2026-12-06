@@ -32,7 +32,7 @@
 
 ### Mirrors + Traceability
 - MOOCO mirror → [skills/mooco-mirror/SKILL.md#mooco-mirror](../skills/mooco-mirror/SKILL.md#mooco-mirror)
-- Original notes from Chuck → [designs/chuck-shotton-chat.txt](./chuck-shotton-chat.txt)
+- Original notes from Chuck → [designs/chuck-shotton-chat.txt](raw-chats/chuck-shotton-chat.txt)
 
 ### New in This Doc (Jump Within)
 - Kilroy as context preprocessor → [#kilroy-as-context-preprocessor](#kilroy-as-context-preprocessor)
@@ -132,7 +132,7 @@ Chuck's philosophy:
 | Kilroy | MOOLLM | Link |
 |--------|--------|------|
 | Pipeline JSON | `PROTOTYPE.yml` | [skills/*/PROTOTYPE.yml](../skills/) |
-| Distributable app | Skill template directory | [skill-instantiation-protocol.md](../../skills/skill-instantiation-protocol.md) |
+| Distributable app | Skill template directory | [skill-instantiation-protocol.md](../skills/skill/skill-instantiation-protocol.md) |
 | Install by copy | SIP instantiation | [PROTOCOLS.yml#SIP](../PROTOCOLS.yml) |
 
 **Additional uplift:** Skills can declare composition rules for their sister scripts:
@@ -436,7 +436,7 @@ Chuck created **MacHTTP/WebStar** (pioneering Mac web server). Someone built **L
 | Background | Shared context | `ROOM.yml` inheritance |
 | Card | Individual room | Sub-directories |
 | Button | Leaf directory | [PROTOCOLS.yml#LEAF-BUTTON](../PROTOCOLS.yml) |
-| Message path | Delegation | [skills/delegation-object-protocol.md](../../skills/delegation-object-protocol.md) |
+| Message path | Delegation | [skills/delegation-object-protocol.md](../skills/skill/delegation-object-protocol.md) |
 
 **The dream:** Non-programmers creating agents by arranging rooms and cards.
 
@@ -535,7 +535,7 @@ Chuck's warnings:
 | Self-modify pipeline | YAML-JAZZ + session-log | [kernel/event-logging-protocol.md](../kernel/event-logging-protocol.md) |
 | Mini-apps | ROOM-AS-FUNCTION | [skills/room/SKILL.md](../skills/room/SKILL.md) |
 | Plan files | working-set.yml | [kernel/context-assembly-protocol.md](../kernel/context-assembly-protocol.md) |
-| JSON apps | Skill prototypes | [skills/skill-instantiation-protocol.md](../../skills/skill-instantiation-protocol.md) |
+| JSON apps | Skill prototypes | [skills/skill-instantiation-protocol.md](../skills/skill/skill-instantiation-protocol.md) |
 | No MCP | Tool protocol + POSTEL | [PROTOCOLS.yml#POSTEL](../PROTOCOLS.yml) |
 | Visual editor | (future) Rooms as block diagrams | TBD |
 
@@ -578,7 +578,7 @@ compilation:
 **Concrete links:**
 - Plan-then-execute → [skills/plan-then-execute/SKILL.md](../skills/plan-then-execute/SKILL.md)
 - YAML-COLTRANE lifecycle → [PROTOCOLS.yml#YAML-COLTRANE](../PROTOCOLS.yml)
-- Skill instantiation → [skills/skill-instantiation-protocol.md](../../skills/skill-instantiation-protocol.md)
+- Skill instantiation → [skills/skill-instantiation-protocol.md](../skills/skill/skill-instantiation-protocol.md)
 
 ### 2. "It's About Time" Compilation
 
@@ -722,7 +722,7 @@ evolution:
 
 2. **Kilroy Pipelines as Skills**
    - Package Kilroy pipeline JSON as MOOLLM skill templates
-   - [skills/skill-instantiation-protocol.md](../../skills/skill-instantiation-protocol.md)
+   - [skills/skill-instantiation-protocol.md](../skills/skill/skill-instantiation-protocol.md)
 
 3. **Shared Philosophy Doc**
    - Joint document on decentralized AI principles
@@ -763,7 +763,7 @@ evolution:
 - **Kilroy**: https://kilroy.tech
 - **Realm of the Possible Podcast**: https://rotp.ai
 - **Watch What I Do (PBD book)**: https://acypher.com/wwid/
-- **MacHTTP/WebStar History**: See [chuck-shotton-chat.txt](./chuck-shotton-chat.txt)
+- **MacHTTP/WebStar History**: See [chuck-shotton-chat.txt](raw-chats/chuck-shotton-chat.txt)
 - **Allen AI / Ollama**: Local LLM infrastructure
 
 ---

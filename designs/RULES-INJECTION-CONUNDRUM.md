@@ -36,7 +36,7 @@ Present on disk and *not* injected:
 - `central/tools/.cursorrules`, `central/packages/.cursorrules`,
   `central/packages/pyvision/.cursorrules`, `central/tools/llm/.cursorrules`
   — legacy rules files in subdirectories of an open repo.
-- `git/synth/.cursorrules`, `Leela/git/unlimite-context/.cursorrules`
+- `git/synth/.cursorrules`, `git/unlimite-context/.cursorrules`
   — repos on the same disk, not open as workspace folders.
 
 **Observed rule: eligibility is per open workspace folder, at folder root.** Not

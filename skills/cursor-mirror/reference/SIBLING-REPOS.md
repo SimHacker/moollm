@@ -2,7 +2,7 @@
 
 Clone these as **siblings of the moollm repo** so you can open them in Cursor alongside moollm. Cursor-mirror assimilates from them; local clones allow cross-check and deeper mining.
 
-**Parent directory:** `Leela/git/` (same level as `moollm/`).  
+**Parent directory:** `~/GroundUp/git/` (same level as `moollm/`).  
 **Process:** ASSIMILATION-PROCESS.md (Stage 1 → 2 → 3; tell-me-more pointers in "Current Stage 1 files").
 
 | Repo | Path (sibling of moollm) | Why |
@@ -13,10 +13,10 @@ Clone these as **siblings of the moollm repo** so you can open them in Cursor al
 | **vltansky/cursor-chat-history-mcp** | `../cursor-chat-history-mcp` | TypeScript MCP: git-link conversations to commits, list/search/analytics; cursorDiskKV reader; hooks, links DB. |
 | **ton-ai-core/unlimite-context** | `../unlimite-context` | TypeScript: composerData:* (ItemTable then cursorDiskKV); project filter; export to cursor-composers; Bubble/ToolCallData/codeBlockData. |
 
-## Clone commands (run from `Leela/git/`)
+## Clone commands (run from `~/GroundUp/git/`)
 
 ```bash
-cd /Users/a2deh/GroundUp/Leela/git
+cd ~/GroundUp/git
 
 git clone https://github.com/S2thend/cursor-history.git
 git clone https://github.com/jbdamask/cursor-db-mcp.git
@@ -35,7 +35,7 @@ git clone https://github.com/ton-ai-core/unlimite-context.git
 | **markelaugust74/Cursor-history-MCP** | `../Cursor-history-MCP` | Python MCP; FastAPI, LanceDB, Ollama, RAG over chat history. Small; how they read/vectorize. |
 
 ```bash
-cd /Users/a2deh/GroundUp/Leela/git
+cd ~/GroundUp/git
 
 # Recommended next (high value)
 git clone https://github.com/dav-ell/blink.git

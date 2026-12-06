@@ -4,7 +4,7 @@
 
 The **Loading Docks** wrap around the back of Leela Manufacturing. Eight bays — four inbound, four outbound — handle the constant flow of knowledge in and out of the building. Forklifts beep. Pallets stack. Workers in safety vests coordinate the dance.
 
-This facility is fully integrated with the [Factorio Logistics Protocol](../../../../skills/logistic-container/).
+This facility is fully integrated with the [Factorio Logistics Protocol](../../../../../../skills/logistic-container/).
 
 ---
 
@@ -191,7 +191,7 @@ A small windowed office overlooking the bays:
 - 🏗️ [Forklift Bay](forklift-bay.yml) — Fleet management
 - 🛸 [Drone Station](drone-station.yml) — Logistic & construction drones
 - 🐴 [Carriage House](carriage-house.yml) — Historical transport
-- 📹 [Camera LOG1](camera-log1.yml) — The First Eye
+- 📹 [Camera LOG1](../logistics/camera-log1.yml) — The First Eye
 
 ---
 

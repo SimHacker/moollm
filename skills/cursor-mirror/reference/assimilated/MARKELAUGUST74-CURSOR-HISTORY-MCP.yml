@@ -4,7 +4,7 @@
 meta:
   source: https://github.com/markelaugust74/Cursor-history-MCP
   assimilated: "2026-02-18"
-  mined_from: "local clone Leela/git/Cursor-history-MCP"
+  mined_from: "a local clone of Cursor-history-MCP, since deleted"
   note: "FastAPI 'MCP' = search API server. Extractor (cursor_history_extractor.py) runs on host; main.py runs in Docker. Extracts user prompts only (aiService.prompts); embeds with Ollama; stores in LanceDB. No MCP protocol in repo — just REST /search_chat_history."
   source_type: project
   key_files:

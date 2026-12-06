@@ -5,7 +5,7 @@ meta:
   source: https://github.com/vltansky/cursor-chat-history-mcp
   assimilated: "2026-02-18"
   note: "Cursor chat data from Cursor app DB; git links in separate SQLite (app support dir, OS-specific). MIT, npx install."
-  mined_from: "local clone Leela/git/cursor-chat-history-mcp"
+  mined_from: "a local clone of cursor-chat-history-mcp, since deleted"
   sibling_dir: "../cursor-chat-history-mcp"
   key_files:
     - "src/database/reader.ts"      # CursorDatabaseReader, cursorDiskKV, connect/query

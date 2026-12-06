@@ -63,7 +63,7 @@ and buffs are one node type and not five subsystems.
 1. [registry.yml](registry.yml) — the index: families, systems, status, confidence
 2. [interchange.yml](interchange.yml) — the fidelity ladder and the wire format
 3. `systems/<id>/SYSTEM.yml` — one dialect at a time
-4. [plugin-convention.yml](plugin-convention.yml) — how to add one
+4. [plugin-convention.yml](../../schema/schemas/plugin-convention.yml) — how to add one
 
 ## The fidelity ladder, in one paragraph
 

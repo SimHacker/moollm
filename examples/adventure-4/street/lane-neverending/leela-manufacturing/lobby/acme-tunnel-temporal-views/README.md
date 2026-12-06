@@ -80,7 +80,7 @@ The wall doesn't care what year it is. The wall is eternal.
 
 - **Temporal Filters**: Ancient (10/10), Future (8/10), Monty Python mode
 - **Incident Count**: 28+ Tesla crashes alone
-- **Inherits**: [slideshow](../../../../../skills/slideshow/)
+- **Inherits**: [slideshow](../../../../../../../skills/slideshow/)
 - **Blade Runner Mode**: Perpetual rain, neon, "TYRELL-LEELA MANUFACTURING"
 
 ---

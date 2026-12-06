@@ -4,7 +4,7 @@
 
 The **Mail Room** is the communication hub of Leela Manufacturing — integrating postal services, pneumatic tubes, carrier pigeons, and a surprisingly sophisticated phone bank. If you need to send something anywhere, this is where you come.
 
-Fully integrated with the [Postal System](../../../../skills/postal/).
+Fully integrated with the [Postal System](../../../../../../skills/postal/).
 
 ---
 

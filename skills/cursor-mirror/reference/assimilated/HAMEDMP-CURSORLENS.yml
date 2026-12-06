@@ -4,7 +4,7 @@
 meta:
   source: https://github.com/HamedMP/CursorLens
   assimilated: "2026-02-18"
-  mined_from: "local clone Leela/git/CursorLens"
+  mined_from: "a local clone of CursorLens, since deleted"
   note: "Proxy layer only; no Cursor SQLite or state.vscdb. Cursor (or any client) points to CursorLens URL; proxy logs request/response then forwards to AI provider. PostgreSQL + Prisma for logs and config."
   source_type: project
   key_files:

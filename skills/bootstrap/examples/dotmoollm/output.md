@@ -7,8 +7,8 @@ Append new output entries below; preserve earlier content.
 ## 2026-01-14 🍺 99 Bottles Speed of Light Suite
 
 ### Quick Links
-- [99-bottles.yml](../examples/adventure-4/pub/rooms/room-5/99-bottles.yml) — Core object (787 lines)
-- [99-bottles-legendary-ensemble.md](../examples/adventure-4/pub/rooms/room-5/99-bottles-legendary-ensemble.md) — Full simulation (522 lines)
+- [99-bottles.yml](../../../../examples/adventure-4/pub/rooms/room-5/99-bottles.yml) — Core object (787 lines)
+- [99-bottles-legendary-ensemble.md](../../../../examples/adventure-4/pub/rooms/room-5/99-bottles-legendary-ensemble.md) — Full simulation (522 lines)
 
 ### Highlights
 

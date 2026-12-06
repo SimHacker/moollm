@@ -80,4 +80,4 @@ It then arranged itself into what can only be described as "contemplative accept
 
 *Generated during Move 18, Kitchen selfie with enlightened cake*
 
-*See [Visualizer skill](../../skills/visualizer/) for DEVELOP action.*
+*See [Visualizer skill](../../../../skills/visualizer/) for DEVELOP action.*
