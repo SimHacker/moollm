@@ -35,6 +35,26 @@ cards carried their own scripts. So an object has three layers, all installed in
 | Compiled expressions: `guard_js`, `score_if_js`, `effect_js` | The adventure compiler | As Korz slots, compiled to JavaScript |
 | Scripts and modules | The author or a modder, in JavaScript | Called from slots, with the host engine's objects in reach |
 
+## HAUNT's tradition
+
+Don played [HAUNT](https://laird.engin.umich.edu/haunt/) on CMU's PDP-10. John Laird wrote it
+around 1978–81, as a graduate student working with Allen Newell, in OPS4, the rule language before
+OPS5. It greeted players with "You are playing on one of the world's largest production systems"
+([TOPS-20 wiki](https://wiki.twenex.org/tutorials:haunt)), and it was: about 1,500 rules, the first
+rule-based system over a thousand, and a data point in early research on large rule systems. Laird
+went on to build Soar with Newell and Paul Rosenbloom. The cabinet's PDP-10 runs HAUNT (`:haunt`,
+[PDP10.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/PDP10.md)).
+
+A production system has the parts of a sea. A rule's conditions are a guard, its actions are a
+body, and working memory is the context. When several rules match, OPS5 picks one by conflict
+resolution, and one of its tests is specificity: the rule whose conditions test more wins. That is
+Korz's most specific slot. Korz measures specificity dimension by dimension (`me`, `target`,
+`knows`, the clock) instead of by counting tests, and every slot carries `by` and `why`.
+
+A Sims tick is a recognize-act cycle: gather the advertisements whose conditions hold, score them,
+pick one, run it. So a life sim on a Korz engine is HAUNT's idea again: the game is the rules,
+anyone can add one, and the engine decides which applies.
+
 ## Every feature is a new dimension
 
 Zork froze five dispatch dimensions in 1979: verb, direct object, indirect object, character and
