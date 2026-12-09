@@ -3,6 +3,38 @@
 *Part of the [Korz cauldron](README.md). Sibling of [case-zork.md](case-zork.md): the same move,
 applied to the genre The Sims started.*
 
+## The big picture
+
+**Korz is a good way to build a Sims-like open plug-in object system.** The Sims let anyone add an
+object that advertised what it offered, without touching the objects already there. That is why
+custom content worked. A Korz sea makes the same promise for every behavior: new behavior is new
+slots, nobody edits anyone else's code, and the most specific slot answers. Advertisements are slots
+([sims-advertisements.md](korz-prime/examples/sims-advertisements.md)), so a microworld simulation
+engine is a sea, a clock, and the domain kits for its world.
+
+**The adventure compiler is Korz′, and it sits on top of any runtime engine.** Korz′ is one
+semantics with two dispatchers ([korz-prime/README.md](korz-prime/README.md)): compiled slots where
+the guards are decidable, and an LLM where they aren't. The runtime underneath supplies the world's
+objects and actions. Two runtimes for the same compiler:
+
+- **The browser text adventure,** the adventure skill's current prototype
+  ([adventure.js](../../skills/adventure/adventure.js)), where rooms, objects and characters are
+  MOOLLM files.
+- **A game engine's own API and schemas,** such as Goodies' in Unity, exposed to JavaScript through
+  Don's [bridge](https://github.com/SimHacker/bridge) ([below](#running-inside-a-unity-game)).
+
+**Plug-in objects carry code too.** Plain-language keys compile to small expressions, but some
+behavior needs real programs: pathfinding, a cooking minigame, a procedural recipe generator. An
+object can include JavaScript scripts and modules that do the heavy lifting, the way HyperCard
+stacks and [HyperLook](https://github.com/SimHacker/moollm/blob/main/designs/eval/EVAL-INCARNATE-FRAMEWORK.md#12-hyperlook-arthur-van-hoff-turing-institute-1989-1992)
+cards carried their own scripts. So an object has three layers, all installed in the same sea:
+
+| Layer | Written by | Runs |
+|---|---|---|
+| Prose keys: guards, scores, effects, descriptions | The author, in plain language | By an LLM when one is present; otherwise documentation |
+| Compiled expressions: `guard_js`, `score_if_js`, `effect_js` | The adventure compiler | As Korz slots, compiled to JavaScript |
+| Scripts and modules | The author or a modder, in JavaScript | Called from slots, with the host engine's objects in reach |
+
 ## Every feature is a new dimension
 
 Zork froze five dispatch dimensions in 1979: verb, direct object, indirect object, character and
