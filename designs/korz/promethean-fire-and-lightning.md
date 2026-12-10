@@ -155,84 +155,118 @@ after Vanessa Freudenberg's SqueakJS, which generates JavaScript for the host JI
 
 ## How the idea reached me
 
-I've followed your work since the self-interest mailing list, which I was on from the early
-days, and I ran early releases of Self on my own
-[SPARCstation 2](https://hyperties.org/machine/languages/self-4/). At Kaleida, the ScriptX
-object-system team met the Self team as the "Conscientious
-Objectors" to trade prototype ideas. In August 2006 I ran into you at Laszlo Systems, where you
-showed me a Self demo: factorial running, then a live edit to multiplication, multiplying by
-1,000,000, and the system recompiled what depended on it. I argued that JavaScript had taken
-Self's prototypes and missed its compilability, its dynamic multiple inheritance, and its
-simplicity, the word in the title of your first paper,
-*[Self: The Power of Simplicity](https://bibliography.selflanguage.org/self-power.html)*, and the
-handle programmers grasp Self by. JavaScript gave each object one prototype; a Self object can
-have several parent slots, and can assign them while it runs. You said JavaScript could be
-compiled efficiently if you were "really devious enough".
-V8 shipped two years later
+### Following Self
+
+I've followed your work since the self-interest mailing list. I was on it from the early days.
+I ran early releases of Self on my own
+[SPARCstation 2](https://hyperties.org/machine/languages/self-4/).
+
+At Kaleida, the ScriptX object-system team met the Self team to trade prototype ideas. We called
+ourselves the "Conscientious Objectors".
+
+### Laszlo, 2006
+
+In August 2006 I ran into you at Laszlo Systems, and you showed me a Self demo. Factorial was
+running. You made a live edit to multiplication, so it multiplied by 1,000,000, and the system
+recompiled what depended on it.
+
+I argued that JavaScript had taken Self's prototypes and missed three things:
+
+- **Its compilability.**
+- **Its dynamic multiple inheritance.** JavaScript gave each object one prototype. A Self object
+  can have several parent slots, and can assign them while it runs.
+- **Its simplicity.** That's the word in the title of your first paper,
+  *[Self: The Power of Simplicity](https://bibliography.selflanguage.org/self-power.html)*, and
+  it's the handle programmers grasp Self by.
+
+You said JavaScript could be compiled efficiently if you were "really devious enough". V8
+shipped two years later
 ([the letter](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/david-ungar/sources/2006-08-21-don-to-tom-lord-ungar-at-laszlo.md)).
-Since then most of what I've shipped for the web has run on V8 or its cousins: Micropolis in the
-browser, the Unity and JavaScript bridge, and now the machine room. I've built a working life on
-what Self lit.
+
+Since then, most of what I've shipped for the web has run on V8 or its cousins: Micropolis in
+the browser, the Unity and JavaScript bridge, and now the machine room. I've built a working
+life on what Self lit.
+
+### "BTW", October 2025
 
 In October 2025 I sent you a rollup of a Hacker News thread about Self and JavaScript. You
-answered it point by point, and near the end, almost in passing, you wrote: "BTW, if you like my
+answered it point by point. Near the end, almost in passing, you wrote: "BTW, if you like my
 kind of PL design, suggest you look at Korz … The natural extension of Self to multidimensional
 (context | subjectivity)"
-([digest](sources/2025-10-26-korz-email-hn-rollup.md)). That "BTW" casually handed over
-something powerful: not a device but a way of thinking, closer to the idea of electricity than
-to any one machine. Lynn Conway did that for chips. Her 1978 VLSI design course at MIT and the
-Mead and Conway textbook, *Introduction to VLSI Systems*, gave people who weren't chip designers a
-way to think about chips, and they went off and designed them.
+([digest](sources/2025-10-26-korz-email-hn-rollup.md)).
+
+That "BTW" casually handed over something powerful. It wasn't a device but a way of thinking,
+closer to the idea of electricity than to any one machine.
+
+Lynn Conway did that for chips. Her 1978 VLSI design course at MIT, and the Mead and Conway
+textbook *Introduction to VLSI Systems*, gave people who weren't chip designers a way to think
+about chips. Then they went off and designed them.
+
+### Unlearning objects
 
 A way of thinking has to be learned, and Korz asks you to unlearn something first.
-Object-oriented programming has been drilled into most of us until it's water to a fish. It took
-me a long way to get my head around objects in the first place. I came from Forth, and PostScript
-looked to me like Forth with separate operand, execution and dictionary stacks. Then came the
-concrete realization, from Owen Densmore's `class.ps` for NeWS
-([the PostScript and NeWS era](../../examples/adventure-4/characters/real-people/README.md#-the-postscriptnews-era-1984-1992)),
-that a dictionary stack and name lookup were the essential primitive you need to implement
-object-oriented programming, first with single inheritance and later with multiple. On top of that
-I worked on user interface widgets, toolkits and GUI builders: many variations of pie menus,
-tabbed windows, TNT (Sun's OPEN LOOK toolkit for NeWS), and HyperLook.
+Object-oriented programming has been drilled into most of us until it's water to a fish.
 
-It took me months to get my head around Korz: the Onward! paper, the FOOL position paper, the
-MODULARITY '15 paper, and the Lang.NEXT talk *Dancing with Symmetry*. The notes and questions are
-in [korz-notes.md](korz-notes.md) and [ask-david.md](ask-david.md). Once it sank in, I started
-seeing things from its perspective. Much of what I had worked on, and had thought of procedurally
-or as objects, was more elegantly expressed in Korz. And I kept finding Korz already at work,
-hardwired, in programs I knew:
+It took me a long way to get my head around objects in the first place. I came from Forth.
+PostScript looked to me like Forth with separate operand, execution and dictionary stacks.
 
-- **Adventure games.** Zork's parser dispatches every turn on five dimensions bound implicitly:
-  the verb, the direct object, the indirect object, the character acting, and the room, with a
-  fixed most-specific-first order. That's symmetric context dispatch, frozen into the Z-machine
-  in 1979 ([case-zork.md](case-zork.md)). KORZ is an anagram of ZORK.
-- **Life sims.** The Sims froze two dimensions in 2000, `me` and the stack object, and every
-  later feature had to be threaded through by hand. Its advertisements are guarded slots in all
-  but name ([case-life-sims.md](case-life-sims.md),
+Then came a concrete realization, from Owen Densmore's `class.ps` for NeWS
+([the PostScript and NeWS era](../../examples/adventure-4/characters/real-people/README.md#-the-postscriptnews-era-1984-1992)).
+A dictionary stack and name lookup were the essential primitive you need to implement
+object-oriented programming. `class.ps` had single inheritance first, and multiple inheritance
+later.
+
+On top of that, I worked on user interface widgets, toolkits and GUI builders: many variations
+of pie menus, tabbed windows, TNT (Sun's OPEN LOOK toolkit for NeWS), and HyperLook.
+
+### Months with Korz
+
+It took me months to get my head around Korz. I read the Onward! paper, the FOOL position paper
+and the MODULARITY '15 paper, and watched the Lang.NEXT talk *Dancing with Symmetry*. My notes
+and questions are in [korz-notes.md](korz-notes.md) and [ask-david.md](ask-david.md).
+
+Once it sank in, I started seeing things from its perspective. Much of what I had worked on, and
+had thought of procedurally or as objects, was more elegantly expressed in Korz.
+
+### Korz, already at work
+
+I kept finding Korz already at work, hardwired, in programs I knew:
+
+- **Adventure games.** Zork's parser dispatches every turn on five dimensions, bound
+  implicitly: the verb, the direct object, the indirect object, the character acting, and the
+  room. The order is fixed, most specific first. That's symmetric context dispatch, frozen into
+  the Z-machine in 1979 ([case-zork.md](case-zork.md)). KORZ is an anagram of ZORK.
+- **Life sims.** The Sims froze two dimensions in 2000: `me` and the stack object. Every later
+  feature had to be threaded through by hand. Its advertisements are guarded slots in all but
+  name ([case-life-sims.md](case-life-sims.md),
   [Sims advertisements as Korz](korz-prime/examples/sims-advertisements.md)).
 - **Cellular automata.** A CA rule is a table of slots guarded on the neighborhood, total and
-  unambiguous: Korz with every dimension frozen, fully crystallized into a lookup table
+  unambiguous. It's Korz with every dimension frozen, fully crystallized into a lookup table
   ([case-cellular-automata.md](case-cellular-automata.md),
-  [Margolus rules](korz-prime/examples/margolus-rules.md),
-  and a [rule compiler](korz-prime/experiments/rule-compiler/compile.py) that emits the kernels).
-  In the machine room, Conway's Life is
+  [Margolus rules](korz-prime/examples/margolus-rules.md), and a
+  [rule compiler](korz-prime/experiments/rule-compiler/compile.py) that emits the kernels). In
+  the machine room, Conway's Life is
   [three slots](https://github.com/SimHacker/WillWrightShowForFood/blob/fcae1044600f7078a0f50563f37e9ea8d5746f2f/packages/cabinet/src/korz/ca.ts#L16-L46):
   "otherwise dead", "S23: a live cell with two or three neighbors stays", and "B3: a dead cell
   with three neighbors is born".
 - **Emulators.** An emulator is a dispatcher on small, finite, fully known coordinates: address,
   read or write or fetch, opcode bits, device code, memory configuration. Every emulator encodes
-  that dispatch by hand in switch statements and page tables
+  that dispatch by hand, in switch statements and page tables
   ([things that were Korz all along](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/SEA-OF-SLOTS.md#things-that-were-korz-all-along)).
 
-It felt a little like Franklin flying his kite in a thunderstorm, though the lightning was yours
-and I only held the string. Franklin didn't make lightning. He went out to see whether it was the
-same thing as the sparks he already knew, and then he put it to work. I took Korz out into
-programs I already cared about, to see whether what was hardwired in them was the same thing.
+### Holding the kite string
+
+It felt a little like Franklin flying his kite in a thunderstorm. But the lightning was yours,
+and I only held the string.
+
+Franklin didn't make lightning. He went out to see whether it was the same thing as the sparks
+he already knew, and then he put it to work. I took Korz out into programs I already cared
+about, to see whether what was hardwired in them was the same thing.
 
 Those first explorations have been fruitful, so I'm putting them out as open-source proofs of
-concept. Not enough people know about Korz yet. It deserves to be taken seriously and explored,
-and the way to get attention for it is to show, in working code, what it's good at. I want to
-tell people about the work you did after Self.
+concept. Not enough people know about Korz yet. It deserves to be taken seriously and explored.
+The way to get attention for it is to show, in working code, what it's good at. I want to tell
+people about the work you did after Self.
 
 ## The proof of concept: the machine room
 
