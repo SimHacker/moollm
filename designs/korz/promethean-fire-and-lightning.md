@@ -45,6 +45,35 @@ Prometheus was punished, and so in a quieter way was Self: the language itself n
 popular. Self doesn't run on everybody's phone. But the engine in everybody's phone burns Self's
 fire every time it runs a web page.
 
+### A Christmas present: Self 4.0 in a web page
+
+So here is Self running on a web page:
+[Self 4.0 on an emulated SPARCstation 2](https://hyperties.org/machine/languages/self-4/), the
+1995 Sun Labs release on SunOS 4.1.4 and OpenWindows, opening at its "Welcome to Self 4.0"
+window. It's my Christmas present to you, and my tribute to Self. The release and its sources were
+recovered from the Internet Archive's 1996 captures of `self.sunlabs.com`, and the VM was rebuilt
+from source on the emulated machine itself, with gcc built there by Sun's own C compiler. The
+[guide](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/guides/sparc-self.md)
+has the details.
+
+On that page it's
+[compilers all the way down](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/guides/sparc-self.md#compilers-all-the-way-down):
+Self compiles Self to SPARC, the emulator runs the SPARC in JavaScript, and V8, whose maps and
+inline caches came from Self, compiles that to native code. Self's fire is what makes the
+emulator fast enough to run Self. The Self 4.0 README called a SPARCstation 1 or 2 too slow for
+its environment and asked for an SS5, 10 or 20. The emulated SS2 runs several times as fast as a
+real one: starting OpenWindows, it runs about 150 million instructions a second, against a real
+SS2's 28.5
+([benchmarks](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/BENCHMARKS.md#openwindows-starting)).
+
+To be precise about what runs it: the SPARC is a hand-written interpreter tuned for V8, not Korz
+yet. Its first block compiler is built and turned off, because it was slower
+([SPARCSTATION.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/SPARCSTATION.md#compiling-sparc-code-first-try-built-off)).
+A SPARC sea and Korz compiler, with the model, processor mode, register window and ASI as
+dimensions, are on the
+[roadmap](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/SPARCSTATION.md#order-of-work),
+checked against the interpreter as the PDP-7's compiler is checked against its switch.
+
 ### What fire did, and what it didn't
 
 Fire made the same program run faster. HotSpot ran existing Java unchanged, and V8 ran existing
@@ -532,7 +561,8 @@ For reading on your own time. The cabinet's documents are in
 [PIXIE](https://hyperties.org/machine/symelec/),
 [the Ultimate Machine](https://hyperties.org/machine/ultimate-hand/),
 [Turing](https://hyperties.org/machine/turing/),
-[the Apple \]\[+](https://hyperties.org/machine/machines/apple-ii/).
+[the Apple \]\[+](https://hyperties.org/machine/machines/apple-ii/),
+[Self 4.0 on a SPARCstation 2](https://hyperties.org/machine/languages/self-4/).
 
 **Toward a Korz desktop**
 
@@ -555,6 +585,8 @@ For reading on your own time. The cabinet's documents are in
 
 **The history behind this letter**
 
+- [Self 4.0 on the SPARCstation](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/guides/sparc-self.md), the guide on the page, and
+  [SPARCSTATION.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/SPARCSTATION.md), the emulator.
 - [The October 2025 email](sources/2025-10-26-korz-email-hn-rollup.md) that pointed me to Korz.
 - [The 2006 Laszlo letter](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/david-ungar/sources/2006-08-21-don-to-tom-lord-ungar-at-laszlo.md).
 - [trajectory.md](trajectory.md), how the Korz-Prime design grew in one evening.
