@@ -367,6 +367,56 @@ filtered on `isColorblind ≤ true`. So I wonder what a toolkit, a desktop and a
 stack would be like if they were built around context from the start. That's the direction I
 want to take this. Here is what I'd build it from, and what I think it might look like.
 
+### First, an IDE worthy of Korz
+
+You built Korz on Self and gave it an interactive development environment in Self's own
+environment, and the paper is plain that Korz needs one: it doesn't reify layers, and "relies on
+the IDE to group slots as needed"
+([what the paper's IDE does](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-INSPECT.md#the-korz-ide-in-the-paper-and-what-it-takes-here)).
+I take that as a problem to solve.
+
+For now the IDE here is mostly a language model. The cabinet is text files in directories in
+git: YAML and Markdown for designs, TypeScript modules for the seas and slots, JSON for data. That
+dovetails with editors like Copilot, where the model gathers any grouping of slots on request,
+reads a guard, or explains a dispatch. The model and the editor carry much of the weight your Self
+IDE carried, over plain files ([hosting Korz on MOOLLM](korz-prime/hosting-moollm.md)). But I want
+to bootstrap an IDE worthy of Korz.
+
+The first small steps are the KORZ panels in the emulators. They show the CPU definition itself,
+each slot with its guard, body and code template, and beside it the JavaScript the compiler
+generated, each block as a disassembly above its code, with counts and a log of the blocks
+dropped when their code changed
+([what's built](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-INSPECT.md#built)).
+They're read-only. What comes next:
+
+- **One listing for everything.** Tie the KORZ panel into the disassembler, the source and the
+  original line-printer listings. The cabinet already maps each line of SYMELEC's 1972 listing to
+  its rectangles on the scanned page and outlines the line the program is running
+  ([the scan map](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/heinz-lemke/sources/pixie-assembler-listing-1972/README.md#geometric-source-map-scanmap)).
+  A slot, the block compiled from it, the instruction it decodes, the source line and the paper
+  it was printed on should be one click apart, and editable while the machine runs.
+- **Nothing hidden.** Everything the TypeScript Korz objects use under the hood (tables,
+  generated dispatchers, templates, compiled blocks, counts, invalidations) should be open to
+  people and other tools to view, edit and analyze. The Dump button writes it all out today, for
+  reading and diffing
+  ([KORZ-DUMP.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-DUMP.md)). The next step is reading a dump back in, so
+  a machine starts warm from its compiled code instead of compiling it all again.
+- **A deeper why.** Today `why` says, for each slot of a selector, whether it ran, lost or didn't
+  match, and on which dimension. "Why" has more meanings than that: why this slot is here and who
+  installed it, why a block was compiled or dropped, why the machine is in this state and what
+  earlier event caused it, and why not something else. I want the why tool to reach down through
+  the rungs to the generated code, and around through history and the people who installed
+  things.
+- **Do to Korz what Snap! did to Scheme.** [Snap!](https://snap.berkeley.edu/), Jens Mönig and
+  Brian Harvey's "Build Your Own Blocks" at Berkeley, took Scheme's ideas, such as first-class
+  procedures, lists and continuations, and made them blocks you can see and drag, so a beginner
+  can grasp them before learning to read Scheme. Korz needs that even more, because the hard part
+  isn't its syntax but the change in thinking. Guards you can see, dimensions you can gather along
+  by dragging, and dispatch you can watch.
+
+The steps, in order, are in
+[KORZ-INSPECT.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-INSPECT.md#plan).
+
 ### What there is to build from
 
 - **The machine room's interface.** Each machine page is
@@ -469,10 +519,12 @@ Open questions I don't have answers to yet:
 
 ### Status
 
-Built: the outline and pinning, the read-only KORZ tree, the ECG engine with its
+Built: the outline and pinning, the read-only KORZ panels with the generated JavaScript and the
+Dump button, the scan map from a listing line to its printed page, the ECG engine with its
 [course](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/COURSE.md) and the live view-arranging demo, and the Korz machines
 underneath. Designed but not built: neoPSIBER's window modes, views saved as files and shared,
-the editable Korz IDE, ECG view blending in the machine pages, and widgets as slots.
+the editable Korz IDE with its why browser and one listing for everything, starting warm from a
+dump, ECG view blending in the machine pages, and widgets as slots.
 
 ## After electricity, electronics: Korz-Prime
 
@@ -601,6 +653,10 @@ For reading on your own time. The cabinet's documents are in
   interface and where it's going.
 - [KORZ-INSPECT.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-INSPECT.md) and [TAGS-AND-PIES.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/TAGS-AND-PIES.md): the Korz
   IDE, and pie menus built from advertisements.
+- [KORZ-DUMP.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-DUMP.md): everything under the hood, written out; and
+  [the scan map](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/heinz-lemke/sources/pixie-assembler-listing-1972/README.md#geometric-source-map-scanmap)
+  from a source line to its printed page.
+- [Snap!](https://snap.berkeley.edu/), what a visual environment did for Scheme.
 - ECG: [README](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/README.md), [DESIGN.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/DESIGN.md), [VIEW-BLENDING.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/VIEW-BLENDING.md),
   [NAMES.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/NAMES.md), [COURSE.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/COURSE.md), the
   [source](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src), the [HyperTIES ECG database](https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/examples/ecg), and live:
