@@ -156,7 +156,9 @@ after Vanessa Freudenberg's SqueakJS, which generates JavaScript for the host JI
 ## How the idea reached me
 
 I've followed your work since the self-interest mailing list, which I was on from the early
-days, and I ran early releases of Self on my own SPARCstation 2. At Kaleida, the ScriptX object-system team met the Self team as the "Conscientious
+days, and I ran early releases of Self on my own
+[SPARCstation 2](https://hyperties.org/machine/languages/self-4/). At Kaleida, the ScriptX
+object-system team met the Self team as the "Conscientious
 Objectors" to trade prototype ideas. In August 2006 I ran into you at Laszlo Systems, where you
 showed me a Self demo: factorial running, then a live edit to multiplication, multiplying by
 1,000,000, and the system recompiled what depended on it. I argued that JavaScript had taken
