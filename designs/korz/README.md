@@ -174,6 +174,7 @@ it sits in [`korz-prime/`](korz-prime/). Suggested reading order:
 | Doc | What it is |
 |---|---|
 | [README.md](README.md) | You are here — Korz itself, and the Self : MOOLLM :: Korz : Korz′ analogy |
+| [promethean-fire-and-lightning.md](promethean-fire-and-lightning.md) | **Promethean** — a tribute to David Ungar and colleagues: Self stole fire (HotSpot, V8), Korz stole lightning (the line shaft versus unit drive), Korz-Prime is electronics; with the machine room as proof of concept |
 | [deconstruct-oriented-programming.md](deconstruct-oriented-programming.md) | **Morningstar-style deconstruction** — declassification (Class→Object), deobjectification (Object→slot soup), Oriented vs Disoriented Programming |
 | [case-zork.md](case-zork.md) | Case study: Zork and Adventure as shipped five-dimensional dispatch, and the plan to rebuild them as Korz slots |
 | [case-life-sims.md](case-life-sims.md) | Case study: life sims (The Sims, Tiny Life, Goodies) — every feature is a new dimension; plain-language plug-in objects compiled to Korz slots inside a Unity game; Soul City crossings as maps between seas |
