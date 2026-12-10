@@ -166,8 +166,8 @@ Self's prototypes and missed its compilability, its dynamic multiple inheritance
 simplicity, the word in the title of your first paper,
 *[Self: The Power of Simplicity](https://bibliography.selflanguage.org/self-power.html)*, and the
 handle programmers grasp Self by. JavaScript gave each object one prototype; a Self object can
-have several parent slots, and can assign them while it runs. You said it could be compiled
-efficiently if you were "really devious enough".
+have several parent slots, and can assign them while it runs. You said JavaScript could be
+compiled efficiently if you were "really devious enough".
 V8 shipped two years later
 ([the letter](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/david-ungar/sources/2006-08-21-don-to-tom-lord-ungar-at-laszlo.md)).
 Since then most of what I've shipped for the web has run on V8 or its cousins: Micropolis in the
