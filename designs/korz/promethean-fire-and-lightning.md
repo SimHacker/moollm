@@ -418,6 +418,8 @@ Machines are the easy case for Korz, which is why they make a good first proof.
 
 ## Rebuilding the factory: a Korz desktop
 
+> The view is not the model.
+
 Paul David's lesson is that the payoff came when the factory was redesigned around the motor,
 not when the motor was bolted to the old shaft. In software, the factory floor is the user
 interface toolkit, the desktop and the application stack, and all of them are still laid out
@@ -515,6 +517,14 @@ The steps, in order, are in
   become [targets](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/VIEW-BLENDING.md#targets-you-were-moving-toward) you can click to keep
   going, and the system can [find saved views near where you are](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/VIEW-BLENDING.md#finding-views-to-add-near-where-you-are)
   and add them to the map.
+- **The PIXIE ring outliner.** A small one that works: the ring structure PIXIE's RSPPIX builds
+  in a PDP-7's core, as a tree and in 3D, with one word picked across both and memory
+  ([the ring outliner](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/TINY-TITAN.md#the-ring-outliner)).
+  The views are kept apart from the words. Each is named and tagged with its kind: a tree view
+  is the rows a person opened and closed and the one picked, a 3D view its camera and pick.
+  They're kept as the person works, and they go out beside the words in a YAML file that reads
+  as the tree does, comments and all. When the structure changes underneath, a view keeps
+  what no longer matches as a ghost rather than losing it.
 - **The webtop.** The [webtop](../webtop/README.md) is
   [a top laid over documents you didn't write](../webtop/README.md#the-name-is-the-architecture):
   a view is a separate artifact with its own address, diffable and shareable, and the
