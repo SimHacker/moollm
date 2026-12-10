@@ -490,6 +490,16 @@ These are questions more than designs, and I'd like your judgment on them.
   [advertisements](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/TAGS-AND-PIES.md#the-idea-in-one-paragraph): everything that knows
   something about the thing under the pointer offers items. A pie is then a `view` over the
   slots that answer "what can I do with this?", the same mechanism The Sims used for objects.
+- **Even an ordinary web page.** The machine room's pages are SvelteKit components, with Svelte
+  5's runes for reactive state and `{#if}` and `{#each}` blocks in the markup deciding what
+  shows. In Korz terms a page or a form is an object, and an object is a perspective: a view
+  gathered from a sea of slots along the user's coordinates, such as role, device, locale, task,
+  what's selected and how much they already know. Each slot brings its own piece of interface,
+  the most specific one answers, and the `if`/`else` chains become guards. Reactivity would
+  gather the view again when a coordinate changes, the way `$derived` recomputes when its inputs
+  do. Rendering could also be more than binding one field to one widget: a list rendered by
+  dispatching on each item's own context, a tree rendered by recursing through dispatch, and the
+  same data traversed along different dimensions for different readers.
 - **A view as a point with both kinds of coordinates.** The discrete ones, such as which
   windows exist, which article each shows, and which window mode, are Korz coordinates that
   guards match. The continuous ones, such as positions, sizes, scroll, zoom and camera, are ECG
