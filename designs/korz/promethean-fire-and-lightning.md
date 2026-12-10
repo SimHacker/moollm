@@ -75,6 +75,13 @@ dimensions, are on the
 [roadmap](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/SPARCSTATION.md#order-of-work),
 checked against the interpreter as the PDP-7's compiler is checked against its switch.
 
+Even if the Korz compiler can't beat the hand-written interpreter, it doesn't have to. The
+emulator already runs several times as fast as the machine it emulates, and that headroom pays
+for everything Korz makes easy: hooking any address with optimized host code, watching the
+machine's activity for debugging, driving a music engine from what it does, painting heat maps
+of where it spends its time. Each of those is a slot installed, and the machine still runs at
+least in real time.
+
 ### What fire did, and what it didn't
 
 Fire made the same program run faster. HotSpot ran existing Java unchanged, and V8 ran existing
