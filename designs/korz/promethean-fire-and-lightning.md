@@ -197,6 +197,11 @@ Korz already at work, hardwired, in programs I knew:
   that dispatch by hand in switch statements and page tables
   ([things that were Korz all along](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/SEA-OF-SLOTS.md#things-that-were-korz-all-along)).
 
+It felt a little like Franklin flying his kite in a thunderstorm, though the lightning was yours
+and I only held the string. Franklin didn't make lightning. He went out to see whether it was the
+same thing as the sparks he already knew, and then he put it to work. I took Korz out into
+programs I already cared about, to see whether what was hardwired in them was the same thing.
+
 ## The proof of concept: the machine room
 
 Emulators were the case I could test, so I built one. Starting on 13 November 2026, the
