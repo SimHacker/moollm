@@ -146,7 +146,7 @@ caches can do their work is in
 and [Vanessa's bet](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/SEA-OF-SLOTS.md#vanessas-bet),
 after Vanessa Freudenberg's SqueakJS, which generates JavaScript for the host JIT the same way.
 
-## How the lightning rod reached me
+## How the idea reached me
 
 I've followed your work since the self-interest mailing list, which I was on from the early
 days, and I ran early releases of Self on my own SPARCstation 2. At Kaleida, the ScriptX object-system team met the Self team as the "Conscientious
@@ -167,13 +167,29 @@ In October 2025 I sent you a rollup of a Hacker News thread about Self and JavaS
 answered it point by point, and near the end, almost in passing, you wrote: "BTW, if you like my
 kind of PL design, suggest you look at Korz … The natural extension of Self to multidimensional
 (context | subjectivity)"
-([digest](sources/2025-10-26-korz-email-hn-rollup.md)). That "BTW" was a lightning rod handed
-over casually.
+([digest](sources/2025-10-26-korz-email-hn-rollup.md)). That "BTW" casually handed over
+something powerful: not a device but a way of thinking, closer to the idea of electricity than
+to any one machine. Lynn Conway did that for chips. Her 1978 VLSI design course at MIT and the
+Mead and Conway textbook, *Introduction to VLSI Systems*, gave people who weren't chip designers a
+way to think about chips, and they went off and designed them.
 
-I took the time to absorb it: the Onward! paper, the FOOL position paper, the MODULARITY '15
-paper, and the Lang.NEXT talk *Dancing with Symmetry*. The notes and questions are in
-[korz-notes.md](korz-notes.md) and [ask-david.md](ask-david.md). Once it sank in, I kept finding
-Korz already at work, hardwired, in programs I knew:
+A way of thinking has to be learned, and Korz asks you to unlearn something first.
+Object-oriented programming has been drilled into most of us until it's water to a fish. It took
+me a long way to get my head around objects in the first place. I came from Forth, and PostScript
+looked to me like Forth with separate operand, execution and dictionary stacks. Then came the
+concrete realization, from Owen Densmore's `class.ps` for NeWS
+([the PostScript and NeWS era](../../examples/adventure-4/characters/real-people/README.md#-the-postscriptnews-era-1984-1992)),
+that a dictionary stack and name lookup were the essential primitive you need to implement
+object-oriented programming, first with single inheritance and later with multiple. On top of that
+I worked on user interface widgets, toolkits and GUI builders: many variations of pie menus,
+tabbed windows, TNT (Sun's OPEN LOOK toolkit for NeWS), and HyperLook.
+
+It took me months to get my head around Korz: the Onward! paper, the FOOL position paper, the
+MODULARITY '15 paper, and the Lang.NEXT talk *Dancing with Symmetry*. The notes and questions are
+in [korz-notes.md](korz-notes.md) and [ask-david.md](ask-david.md). Once it sank in, I started
+seeing things from its perspective. Much of what I had worked on, and had thought of procedurally
+or as objects, was more elegantly expressed in Korz. And I kept finding Korz already at work,
+hardwired, in programs I knew:
 
 - **Adventure games.** Zork's parser dispatches every turn on five dimensions bound implicitly:
   the verb, the direct object, the indirect object, the character acting, and the room, with a
@@ -201,6 +217,11 @@ It felt a little like Franklin flying his kite in a thunderstorm, though the lig
 and I only held the string. Franklin didn't make lightning. He went out to see whether it was the
 same thing as the sparks he already knew, and then he put it to work. I took Korz out into
 programs I already cared about, to see whether what was hardwired in them was the same thing.
+
+Those first explorations have been fruitful, so I'm putting them out as open-source proofs of
+concept. Not enough people know about Korz yet. It deserves to be taken seriously and explored,
+and the way to get attention for it is to show, in working code, what it's good at. I want to
+tell people about the work you did after Self.
 
 ## The proof of concept: the machine room
 
