@@ -258,6 +258,14 @@ I kept finding Korz already at work, hardwired, in programs I knew:
   read or write or fetch, opcode bits, device code, memory configuration. Every emulator encodes
   that dispatch by hand, in switch statements and page tables
   ([things that were Korz all along](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/SEA-OF-SLOTS.md#things-that-were-korz-all-along)).
+- **Instrumentation and dynamic optimization.** Profilers, debuggers and JITs all dispatch on
+  context by hand: which address is watched, which tier runs this code, which assumptions still
+  hold, which configuration this run has. Breakpoints, watches, counters, JIT and
+  ahead-of-time compiling, and switching between emulator levels are each a slot installed on
+  the same sea, removed by taking it out. That's more than live coding and visualizing programs
+  and data. What the slots record can be analyzed, by procedures and by inference, and the
+  results come back as more specific slots to measure, test or optimize
+  ([Korz′ in the machine room](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-PRIME.md#9-the-loop-propose-slots-replay-explore)).
 
 ### Holding the kite string
 
