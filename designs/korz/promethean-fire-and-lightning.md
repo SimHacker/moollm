@@ -265,7 +265,8 @@ I kept finding Korz already at work, hardwired, in programs I knew:
   the same sea, removed by taking it out. That's more than live coding and visualizing programs
   and data. What the slots record can be analyzed, by procedures and by inference, and the
   results come back as more specific slots to measure, test or optimize
-  ([Korz′ in the machine room](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-PRIME.md#9-the-loop-propose-slots-replay-explore)).
+  ([case-instrumentation.md](case-instrumentation.md),
+  [Korz′ in the machine room](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-PRIME.md#9-the-loop-propose-slots-replay-explore)).
 
 ### Holding the kite string
 
@@ -671,6 +672,7 @@ For reading on your own time. The cabinet's documents are in
 
 **The machine room, in prose**
 
+- [case-instrumentation.md](case-instrumentation.md): instrumentation, rungs, readers for every layer, and analysis by procedures and by Korz′.
 - [A sea of slots](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/SEA-OF-SLOTS.md): the article. Self to V8, then Korz, then the PDP-7 as a
   sea, the four levels, and the numbers.
 - [KORZ-MACHINES.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-MACHINES.md): the feedback note, with what's built and where it goes.
