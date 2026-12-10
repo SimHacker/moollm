@@ -7,9 +7,11 @@ Hopkins, December 2026. Part of the [Korz cauldron](README.md). Corrections welc
 This is a thank-you, and I've tried to make it out of facts rather than praise. The history
 already makes the case; my part is the metaphor and my own experience of it. Here is the
 metaphor: Self stole fire, and the industry built steam engines with it. Korz stole lightning,
-and the industry hasn't yet noticed it can rewire the factory. Korz-Prime is the step after
-that, into electronics: the same current carrying signals between deterministic machines and
-the inference engines that language models opened up.
+and the industry hasn't yet noticed it can rewire the factory. The factory I most want to
+rewire is the user interface: toolkits, desktops and application stacks
+([below](#rebuilding-the-factory-a-korz-desktop)). Korz-Prime is the step after that, into
+electronics: the same current carrying signals between deterministic machines and the inference
+engines that language models opened up.
 
 ## Fire: Self
 
@@ -102,7 +104,8 @@ Korz is at the line-shaft stage. If you bolt it onto a program designed around o
 get a slower object system. Its payoff comes from designing around context from the start. Fire
 went into any existing furnace, but electricity needs the building rewired, and that difference
 explains why Self's fire spread quietly into everything while Korz still sits in a 2014 paper
-and a prototype.
+and a prototype. What a rewired factory might look like for user interfaces, the direction I
+want to take this, is [below](#rebuilding-the-factory-a-korz-desktop).
 
 One more historical fact fits. The first dynamos were turned by steam engines, and much of the
 world's electricity still comes from boiling water. The Korz prototype was built in Self, on the
@@ -288,6 +291,130 @@ dimension whose order is objects or floats would stay a search beside these tabl
 ([objects, floats, and other orders](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-DISPATCH.md#objects-floats-and-other-orders)).
 Machines are the easy case for Korz, which is why they make a good first proof.
 
+## Rebuilding the factory: a Korz desktop
+
+Paul David's lesson is that the payoff came when the factory was redesigned around the motor,
+not when the motor was bolted to the old shaft. In software, the factory floor is the user
+interface toolkit, the desktop and the application stack, and all of them are still laid out
+along the shaft. An event goes to one receiver, the focused widget. Behavior lives in a widget
+class hierarchy. Everything else that decides what should happen, such as the mode, the tool,
+the device, the user, the theme, the locale and accessibility needs, gets threaded through by
+hand as flags, preference objects and special cases.
+
+A user interface event is already a multidimensional dispatch: which pointer, which button,
+over what, in which window, in which mode, for whom. The Korz paper's own IDE examples are user
+interface examples: a `drawPixel` guarded on `screenParent` and a location, and a subjective cut
+filtered on `isColorblind ≤ true`. So I wonder what a toolkit, a desktop and an application
+stack would be like if they were built around context from the start. That's the direction I
+want to take this. Here is what I'd build it from, and what I think it might look like.
+
+### What there is to build from
+
+- **The machine room's interface.** Each machine page is
+  [a deep outline of everything](https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/OUTLINE-AND-TOOLBAR.md): every control and view has a home
+  in the outline, and a person pins the ones a task needs to the toolbar, the way HyperLook's
+  warehouses let you take a copy of a ready-made widget. The Korz CPU model is the aisle where
+  breakpoints, watches and memory views are made, and each one becomes something to pin. The
+  source is [`Outline.svelte`](https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/src/lib/Outline.svelte),
+  [`Pinnable.svelte`](https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/src/lib/Pinnable.svelte) and
+  [`MachineToolbar.svelte`](https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/src/lib/MachineToolbar.svelte). The plan to grow it into
+  [neoPSIBER](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/ROADMAP.md#18-neopsiber-the-outline-grows-into-psiber), a successor to my 1989
+  PostScript debugger for NeWS, adds window modes (outline, tiled, overlapping, tabbed, zooming,
+  pie menus) and views that persist, can be shared, and interpolate.
+- **The Korz IDE from your paper.**
+  [The Korz IDE in the paper, and what it takes here](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-INSPECT.md#the-korz-ide-in-the-paper-and-what-it-takes-here)
+  maps each of its features onto the cabinet: the slot view, objects as views, navigation by
+  dimension, the slot space, subjective cuts saved as named views, and the debugger opened by a
+  failed or ambiguous dispatch. In a Morphic-style outliner, dragging a slot from one object to
+  another edits its guard, and the view it's dropped into says which binding changes.
+- **ECG.** [Embedded Constraint Graphics](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/README.md), Tom Ngo's technique from Interval
+  Research, now free since its patent expired, blends example pictures placed at the corners of
+  glued simplices. You drag any part of the result and the solver finds the blend that follows
+  your hand ([try the face](https://hyperties.org/ecg/toward-a-blend-you-can-push/)).
+  [Blending views](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/VIEW-BLENDING.md) applies it to screens:
+  [a view is a configuration](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/VIEW-BLENDING.md#a-view-is-a-configuration) of window
+  positions, sizes, scrolls, zooms, panels and camera poses, and
+  [resizing one window moves you through the saved views](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/VIEW-BLENDING.md#resizing-a-window-moves-you-through-the-views),
+  with the rest of the layout following
+  ([try it](https://hyperties.org/ecg/arranging-views/)). The views you were moving toward
+  become [targets](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/VIEW-BLENDING.md#targets-you-were-moving-toward) you can click to keep
+  going, and the system can [find saved views near where you are](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/VIEW-BLENDING.md#finding-views-to-add-near-where-you-are)
+  and add them to the map.
+- **The webtop.** The [webtop](../webtop/README.md) is
+  [a top laid over documents you didn't write](../webtop/README.md#the-name-is-the-architecture):
+  a view is a separate artifact with its own address, diffable and shareable, and the
+  substrate stays recoverable without it. Its view model is
+  [sparse view overlays](../pie-stack-views/SPARSE-VIEW-OVERLAYS.md), trees of view settings
+  that inherit and override, and [views as testimony](../pie-stack-views/VIEWS-AS-TESTIMONY.md)
+  is what views mean when people share them. [HyperLook](../webtop/HYPERLOOK.md) is the
+  1992 receipt: SimCity's controls, editable while the city kept running.
+
+### Discrete and continuous, guards and rooms
+
+Korz and ECG turned out to share a vocabulary. Both work in the Cartesian product of named
+dimensions, one coordinate from each
+([dimensions of interpolation](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-DISPATCH.md#dimensions-of-interpolation),
+[the shape, in the words it arrived in](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/NAMES.md#the-shape-in-the-words-it-arrived-in)):
+
+- A Korz **guard** is the region where one behavior answers, and the most specific guard
+  containing the point wins.
+- An ECG **room**, a simplex, is the region where a mix of its corners is legal: the continuous
+  cousin of a guard.
+- A **target** is a coordinate someone chose. A **blend** is a point between targets. A
+  **door** is the face two rooms share, the coordinates they already agree on.
+- An axis a room never varies is don't-care, exactly like a dimension a guard never mentions.
+
+The machine room's music engine is where the two are designed to meet: on its Apple card, a
+slot guards the byte, and a push moves the float that the byte stands for. "Korz answers from the byte. The
+blend moves the number."
+
+### What it might look like
+
+These are questions more than designs, and I'd like your judgment on them.
+
+- **Widgets as slots, not classes.** `draw`, `press` and `drag` guarded on the kind of thing,
+  the mode, the device, the user, the theme and accessibility needs. A theme is a layer of
+  slots. A person's customizations are slots with their name in `by`, and `why` answers "why
+  does this button look like this?"
+- **Events dispatched on the whole context.** Pointer, target, mode and tool, symmetrically,
+  with no privileged receiver. A pie menu's items come from
+  [advertisements](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/TAGS-AND-PIES.md#the-idea-in-one-paragraph): everything that knows
+  something about the thing under the pointer offers items. A pie is then a `view` over the
+  slots that answer "what can I do with this?", the same mechanism The Sims used for objects.
+- **A view as a point with both kinds of coordinates.** The discrete ones, such as which
+  windows exist, which article each shows, and which window mode, are Korz coordinates that
+  guards match. The continuous ones, such as positions, sizes, scroll, zoom and camera, are ECG
+  configurations that blends move. Korz picks the room, ECG moves you through it, and you cross
+  to another room through a door where they share coordinates.
+- **User-created views that persist and interpolate.** A saved view is a target. A view you made
+  by hand becomes a new place on the map, connected to the views you came from. A view is a file
+  with its own address, as on the webtop, so it can be shared, diffed and reviewed. A person's
+  view is a subjective cut in exactly the paper's sense.
+- **A desktop from the warehouse.** The window manager isn't built beside the outline; it's taken
+  from it: containers with edges, title bars, tabs and controls, each itself something to pin.
+  Tiled, overlapping, tabbed and zooming are coordinates on a mode dimension, and moving between
+  two layouts can be a blend rather than a jump.
+- **One sea for the machine and its interface.** The emulator, its debugger and its interface
+  dispatch in the same kind of sea, so instrumenting, extending and reskinning are the same
+  operation: install a slot. Korz-Prime overlays, written offline and reviewed in git, could
+  propose views and slots the same way they propose accelerators.
+
+Open questions I don't have answers to yet:
+
+- What happens when a blend carries a continuous coordinate across a guard's boundary? A door
+  is where rooms agree, but a guard boundary is where behavior changes. Do they coincide?
+- Install-time ambiguity checks work because the machines' domains are finite. A user interface
+  has floats, objects and people as coordinates. Which parts can still be resolved into tables?
+- Is the subjective cut the right unit of sharing, so that I send you my view of a system as a
+  set of slots and a point in a space of views?
+
+### Status
+
+Built: the outline and pinning, the read-only KORZ tree, the ECG engine with its
+[course](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/COURSE.md) and the live view-arranging demo, and the Korz machines
+underneath. Designed but not built: neoPSIBER's window modes, views saved as files and shared,
+the editable Korz IDE, ECG view blending in the machine pages, and widgets as slots.
+
 ## After electricity, electronics: Korz-Prime
 
 Electronics didn't replace electricity. A vacuum tube runs on the same current as a motor; what
@@ -406,6 +533,25 @@ For reading on your own time. The cabinet's documents are in
 [the Ultimate Machine](https://hyperties.org/machine/ultimate-hand/),
 [Turing](https://hyperties.org/machine/turing/),
 [the Apple \]\[+](https://hyperties.org/machine/machines/apple-ii/).
+
+**Toward a Korz desktop**
+
+- [OUTLINE-AND-TOOLBAR.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/OUTLINE-AND-TOOLBAR.md) and
+  [neoPSIBER](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/ROADMAP.md#18-neopsiber-the-outline-grows-into-psiber): the machine room's
+  interface and where it's going.
+- [KORZ-INSPECT.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-INSPECT.md) and [TAGS-AND-PIES.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/TAGS-AND-PIES.md): the Korz
+  IDE, and pie menus built from advertisements.
+- ECG: [README](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/README.md), [DESIGN.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/DESIGN.md), [VIEW-BLENDING.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/VIEW-BLENDING.md),
+  [NAMES.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/NAMES.md), [COURSE.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/COURSE.md), the
+  [source](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src), the [HyperTIES ECG database](https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/examples/ecg), and live:
+  [the face](https://hyperties.org/ecg/toward-a-blend-you-can-push/),
+  [the mouther](https://hyperties.org/ecg/mouther/),
+  [arranging views](https://hyperties.org/ecg/arranging-views/).
+- The webtop: [hub](../webtop/README.md), [HyperLook](../webtop/HYPERLOOK.md),
+  [pie-stack views](../pie-stack-views/README.md),
+  [sparse view overlays](../pie-stack-views/SPARSE-VIEW-OVERLAYS.md),
+  [view-state ancestors](../pie-stack-views/VIEW-STATE-ANCESTORS.md), and
+  [sparse shadow trees](korz-prime/sparse-shadow-trees.md), from ScriptX's clocks over views.
 
 **The history behind this letter**
 
