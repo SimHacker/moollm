@@ -50,7 +50,8 @@ fire every time it runs a web page.
 So here is Self running on a web page:
 [Self 4.0 on an emulated SPARCstation 2](https://hyperties.org/machine/languages/self-4/), the
 1995 Sun Labs release on SunOS 4.1.4 and OpenWindows, opening at its "Welcome to Self 4.0"
-window. It's my Christmas present to you, and my tribute to Self. The release and its sources were
+window. It's my Christmas present to you, and my tribute to Self. The machine is an emulation of
+my own SS2, the one I ran early releases of Self on. The release and its sources were
 recovered from the Internet Archive's 1996 captures of `self.sunlabs.com`, and the VM was rebuilt
 from source on the emulated machine itself, with gcc built there by Sun's own C compiler. The
 [guide](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/guides/sparc-self.md)
@@ -148,11 +149,11 @@ after Vanessa Freudenberg's SqueakJS, which generates JavaScript for the host JI
 ## How the lightning rod reached me
 
 I've followed your work since the self-interest mailing list, which I was on from the early
-days. At Kaleida, the ScriptX object-system team met the Self team as the "Conscientious
+days, and I ran early releases of Self on my own SPARCstation 2. At Kaleida, the ScriptX object-system team met the Self team as the "Conscientious
 Objectors" to trade prototype ideas. In August 2006 I ran into you at Laszlo Systems, where you
 showed me a Self demo: factorial running, then a live edit to multiplication, multiplying by
-1,000,000, and the system recompiled what depended on it. I argued that JavaScript had taken Self's prototypes and missed its
-compilability. You said it could be compiled efficiently if you were "really devious enough".
+1,000,000, and the system recompiled what depended on it. I argued that JavaScript had taken
+Self's prototypes and missed its compilability. You said it could be compiled efficiently if you were "really devious enough".
 V8 shipped two years later
 ([the letter](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/david-ungar/sources/2006-08-21-don-to-tom-lord-ungar-at-laszlo.md)).
 Since then most of what I've shipped for the web has run on V8 or its cousins: Micropolis in the
