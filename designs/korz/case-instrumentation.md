@@ -95,6 +95,10 @@ set of dimensions:
   ([TINY-TITAN.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/TINY-TITAN.md#rings-instead-of-json)),
   and a ring can be lifted out into a file while the PDP-7 runs
   ([every machine can see every other machine](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/MANIFESTO.md#every-machine-can-see-every-other-machine)).
+  A ring outliner, planned, shows what the rings mean: any ring generically, and PIXIE drawings,
+  Forth's figures and Tiny Titan's messages by their application, the way a schema-aware editor
+  shows JSON, with the view chosen by a slot guarded on the application
+  ([the ring outliner](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/TINY-TITAN.md#the-ring-outliner)).
   The Apple's readers do the same for Applesoft's tokenized program and variables
   ([TELETYPE-DASHER.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/TELETYPE-DASHER.md#why-only-an-emulator-can-do-this)).
 - **Interpreters inside the machine.** SWEET16, Applesoft, Integer BASIC, the p-machine and Forth
