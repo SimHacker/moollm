@@ -174,7 +174,11 @@ I argued that JavaScript had taken Self's prototypes and missed three things:
 
 - **Its compilability.**
 - **Its dynamic multiple inheritance.** JavaScript gave each object one prototype. A Self object
-  can have several parent slots, and can assign them while it runs.
+  can have several parent slots, and they're ordinary slots, assigned while it runs as an
+  approved technique. With several parents, an object can swap one of them, such as the parent
+  that holds its current mode or state, and keep the rest. JavaScript only standardized changing
+  a prototype in 2015, with `Object.setPrototypeOf`, and its own documentation warns against
+  it as slow.
 - **Its simplicity.** That's the word in the title of your first paper,
   *[Self: The Power of Simplicity](https://bibliography.selflanguage.org/self-power.html)*, and
   it's the handle programmers grasp Self by.
