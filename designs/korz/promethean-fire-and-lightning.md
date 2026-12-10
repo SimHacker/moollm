@@ -153,7 +153,10 @@ days, and I ran early releases of Self on my own SPARCstation 2. At Kaleida, the
 Objectors" to trade prototype ideas. In August 2006 I ran into you at Laszlo Systems, where you
 showed me a Self demo: factorial running, then a live edit to multiplication, multiplying by
 1,000,000, and the system recompiled what depended on it. I argued that JavaScript had taken
-Self's prototypes and missed its compilability. You said it could be compiled efficiently if you were "really devious enough".
+Self's prototypes and missed its compilability and its simplicity, the word in the title of your
+first paper,
+*[Self: The Power of Simplicity](https://bibliography.selflanguage.org/self-power.html)*, and the
+handle programmers grasp Self by. You said it could be compiled efficiently if you were "really devious enough".
 V8 shipped two years later
 ([the letter](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/david-ungar/sources/2006-08-21-don-to-tom-lord-ungar-at-laszlo.md)).
 Since then most of what I've shipped for the web has run on V8 or its cousins: Micropolis in the
