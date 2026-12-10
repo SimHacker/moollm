@@ -299,8 +299,15 @@ Every one of these runs in a browser tab, with no install:
 - [PDP-7 UNIX v0](https://hyperties.org/machine/unix/), at four levels kept in lockstep: a
   switch-statement port of SIMH as the reference, the Korz interpreter, a resolver that turns the
   sea into tables, and a compiler that composes slot templates into JavaScript basic blocks.
-- [Mitch Bradley's PDP-7 Forth](https://hyperties.org/machine/forth/), with the Type 340
-  display's own instruction set as slots, and
+- The DEC Type 340 precision display, which every PDP-7 here draws on. It is nearly a computer
+  of its own: it fetches its display file straight out of the PDP-7's core and runs it with an
+  instruction set of its own, and that instruction set is a Korz sea of its own, one slot for
+  each thing a display word can do in each mode, beside the CPU's sea and lockstepped against a
+  switch-statement version
+  ([the 340 as a sea](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-DISPATCH.md#showcase-the-type-340)).
+  The same sea draws ITS's display files on the PDP-10.
+- [Mitch Bradley's PDP-7 Forth](https://hyperties.org/machine/forth/), drawing turtle graphics
+  on the 340, and
   [the Ultimate Machine and a DataHand](https://hyperties.org/machine/ultimate-hand/) on the same
   image.
 - [PIXIE](https://hyperties.org/machine/symelec/), Heinz Lemke's 1969 graph editor with one of
