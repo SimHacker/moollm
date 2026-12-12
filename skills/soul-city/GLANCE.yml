@@ -30,6 +30,7 @@ when:
   - '"Import a crowd / drain a save" → SOUL-BRIDGES.md hydraulics'
   - '"Album / photos / souvenirs / content generation?" → SOUVENIRS.md (page graph, routes, object updates; design)'
   - '"The Uplift / the demo story / which TypeScript module does what?" → THE-UPLIFT.md'
+  - '"Household funds as spendable simoleons / pull a save value into a character?" → IMPORTS-AND-EXPORTS.md'
 
 contains:
   - rooms
@@ -53,6 +54,7 @@ bridges: SOUL-BRIDGES.md      # two gates: hydraulics (population) + role gate (
 portability: PORTABLE-NPCS.md # world-to-world: advertisements, treaties, customs
 endosymbiosis: CHARACTER-ENDOSYMBIOSIS.md  # games as cells; where "organelle" comes from
 souvenirs: SOUVENIRS.md       # media pages, graph routes, metadata, generated objects; design
+imports: IMPORTS-AND-EXPORTS.md  # save values bound into a character by path; converters, resolvers, defaults; design
 uplift: THE-UPLIFT.md         # one Sims crossing told as a story; sims-io, VitaMoo, Soul Angel, albums
 glossary: GLOSSARY.md         # borrowed terms, KNOWN meaning first — nothing here was coined
 

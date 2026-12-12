@@ -33,7 +33,8 @@ What it is *not* is import and export. That pair belongs to file conversion and 
 *convert this foreign thing into my schema*, and *ship this crate*. The first names the
 flattening this model exists to refuse, since an organelle keeps the other game's own format.
 The second makes a character into property — and cargo does not consent, does not arrive
-anywhere, and cannot hold an office. Keep import/export for File menus and for tonnage. For
+anywhere, and cannot hold an office. Keep import/export for File menus and for tonnage, such as
+a value pulled from a save into a character ([IMPORTS-AND-EXPORTS.md](IMPORTS-AND-EXPORTS.md)). For
 anybody with a name, the register is **migration and standing**:
 
 | Status | Left because | Keeps citizenship? | What the destination owes |

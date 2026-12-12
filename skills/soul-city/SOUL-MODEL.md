@@ -406,6 +406,9 @@ He is also [PORTABLE-NPCS](PORTABLE-NPCS.md) §6's customs example made flesh: f
 
 Imports land on a **soul** (shared scope) or a **mind** (agency scope). Open minds accept more imports; closed/sealed minds do not.
 
+An import can also come from a game's save, by path, and stay bound to it: a household's funds
+as a character's spendable simoleons. Those are in [IMPORTS-AND-EXPORTS.md](IMPORTS-AND-EXPORTS.md).
+
 ### Pure well
 
 ```yaml
