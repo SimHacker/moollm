@@ -497,14 +497,16 @@ rather than merely proposed. And teleporting through a door is **warping**, the 
 proves the cursor is virtual: the real one is hidden and the game draws its own, because a drawn
 cursor can be moved anywhere and a system cursor cannot.
 
-**Whether it uses Pointer Lock, I could not verify** — Cloudflare blocks scripted fetches of the
-bundle, and Neal Agarwal does not publish source (his stack is React, Node and MongoDB on Netlify, per
-his [Uses This interview](https://usesthis.com/interviews/neal.agarwal/), and none of neal.fun is open
-source, so **there is no repo to read**). Plain `mousemove` with the real cursor hidden would explain
-everything observed. If that is what it does, then the drawn cursor *diverges* from the physical
-pointer during the drift — which is nulling, and is fine here precisely because there is no acquisition
-task. Nobody is aiming at a 4-pixel target while riding the raft. A menu system does not get that
-exemption, which is the case for Pointer Lock in the paragraphs above.
+**It uses Pointer Lock.** Neal Agarwal publishes no source, but the client the page loads can be
+read in a browser (Cloudflare blocks plain scripted fetches). It calls `requestPointerLock()` on
+entering, shows Paused when the lock is lost, toggles it with `F`, and integrates
+`movementX`/`movementY` into a cursor the server owns, with client prediction and reconciliation.
+It does not request `unadjustedMovement`, so its speed limits compose on top of the OS
+acceleration curve, the defect described above. Its stack is Nuxt 2, socket.io and Rive.
+While a panel is open it keeps the lock: it draws its own cursor over the HTML and clicks with
+`document.elementFromPoint`. Its emote wheel picks a slice from the direction of the smoothed
+deltas, with no target to reach. The full reading is in
+[CURSOR-CAMP.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/CURSOR-CAMP.md).
 
 The precedent it names in its own thread is older and still online: **cursordanceparty.com**, built
 around 2011. And the social reading is the one this cluster keeps arriving at — the PC Gamer writeup
