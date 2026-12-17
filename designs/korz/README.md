@@ -177,6 +177,7 @@ it sits in [`korz-prime/`](korz-prime/). Suggested reading order:
 | [promethean-fire-and-lightning.md](promethean-fire-and-lightning.md) | **Promethean** — a tribute to David Ungar and colleagues: Self stole fire (HotSpot, V8), Korz stole lightning (the line shaft versus unit drive), Korz-Prime is electronics; with the machine room as proof of concept |
 | [korz-desktop.md](korz-desktop.md) | **A Korz desktop** — rebuilding the user interface factory around context: an IDE worthy of Korz, what to build it from (the outline, ECG, the webtop, the PIXIE ring outliner), guards and rooms, widgets as slots; from the Promethean letter |
 | [source-tour.md](source-tour.md) | The machine room's Korz source, the lines to open first: the sea, the CPU kit, the PDP-7, 6502 and Type 340 as slots, devices, the compiler, the tests |
+| [machine-room-sparcstation.md](machine-room-sparcstation.md) | The machine room's SPARCstation and NeWS workstation: what runs, Lite 3 under the old NeWS programs, and where it meets Korz, Self and HyperLook |
 | [how-korz-reached-me.md](how-korz-reached-me.md) | What JavaScript missed (Laszlo, 2006), and from Forth to objects to Korz; from the Promethean letter |
 | [deconstruct-oriented-programming.md](deconstruct-oriented-programming.md) | **Morningstar-style deconstruction** — declassification (Class→Object), deobjectification (Object→slot soup), Oriented vs Disoriented Programming |
 | [case-zork.md](case-zork.md) | Case study: Zork and Adventure as shipped five-dimensional dispatch, and the plan to rebuild them as Korz slots |
