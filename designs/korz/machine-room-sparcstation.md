@@ -15,13 +15,24 @@ there. As of 17 December 2026.
   reference it was checked against.
 - **The NeWS workstation**: Don's SPARCstation 2 environment on SunOS 4.1.4, with OpenWindows
   3.0 as the desktop (TNT pie menus and tab windows, the Open Window Manager, rooms), NeWS 1.1
-  and OpenWindows 2.0 beside it, and HyperLook, SimCity HyperLook Edition, Multi Player SimCity
-  for X11, FrameMaker's NeWS version, Self 4.0, PSIBER and NeMACS.
+  beside it running GoodNeWS 1.2 and its demos, and HyperLook, SimCity HyperLook Edition, Multi
+  Player SimCity for X11, FrameMaker's NeWS version, Self 4.0, PSIBER and NeMACS.
+- **The work now** (Don, 17 December 2026): the NeWS 1.1 demos made excellent, each with a
+  snapshot, then NeMACS and PSIBER on OpenWindows 3. WORK-CONTEXT.md's "Now and next" keeps the
+  list.
 - **Lite 3**, an OpenWindows 3 package that puts NeWS 1.1's lite toolkit and a writable
   `systemdict` under the old programs, so they load unchanged beside TNT. Patch the toolkit,
   not the programs.
 
 ## Where it meets Korz
+
+- **`mx`, the machine x-ray CLI** (built), is how a model acts on a running machine: processes,
+  sockets and open files read from SunOS's kernel memory, `truss` from outside, serial ports
+  with `expect`, keys, clicks and screen shots, breakpoints, and Korz slots installed as data.
+  It reaches a live run on the same Mac today; reaching a machine in a browser tab or in
+  someone's page over WebRTC is designed
+  ([LINES.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/LINES.md),
+  "`mx`, the machine x-ray CLI").
 
 - **Korz slots on the SPARC interpreter** (partly built): the interpreter is a hand-written
   V8-tuned switch, with overrides and instrumentation at addresses planned as slots on one sea,
