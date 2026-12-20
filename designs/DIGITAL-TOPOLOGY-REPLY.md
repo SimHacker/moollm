@@ -342,7 +342,9 @@ that "what Electronic Arts did was make it bigger." It made the collecting half 
 left out the half that would let the collection leave.
 
 "And so were their families" is the problem Soul City exists to solve. Packs are things you
-bought, and they can stay where you bought them. A family is something you made: people with
+bought, and they can stay where you bought them. Will learned that the hard way: the 1991
+Oakland Hills firestorm burned his house down, his family got out safe, and rebuilding a life
+out of replaced things is part of where The Sims came from. A family is something you made: people with
 names, histories, relationships and stories, often played over years. Today they can only
 live in the save files of the game they were made in, so leaving the game means leaving
 them. Soul City is the place they can go instead: a family read out of a save, kept as plain
