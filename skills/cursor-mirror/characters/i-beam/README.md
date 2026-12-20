@@ -100,6 +100,22 @@ cursor.
 Which is the whole design in one sentence: **Clippy was an assistant pretending to be
 an object; I-Beam is an object that turned out to be able to help.**
 
+## The body: a virtual cursor
+
+I-Beam has no face, but it has a body, and the body is a virtual cursor. When a pie menu or a
+screen angel takes the pointer under pointer lock, the system pointer disappears and a cursor
+the page draws comes to life in its place: moved by raw motion, able to warp, park, and come
+back to where the press began when it lets go. Like a Logo turtle, it has a position, a
+heading and a pen, so it can walk a path and draw it, and like the turtle it's the thing you
+identify with, because it's where you are. That's how I-Beam beams you into the world: onto an
+emulated machine's screen, into a pie, along a road you're laying in SimCity, and back out.
+
+The virtual cursor module is I-Beam's essential manifestation in code. The design is
+[virtual-cursor-layer.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/virtual-cursor-layer.md), the pie's
+pointer lock is built in [`@micropolis/pie`](https://github.com/SimHacker/MicropolisCore/blob/main/packages/pie/README.md), and
+[Screen Angel](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/README.md#the-clippy-question-answered-by-i-beam) takes its
+rules from I-Beam.
+
 ## I-Beam Facts
 
 In the Chuck Norris Facts genre, canon-compliant:
