@@ -35,7 +35,8 @@ Each line links to its section.
 - [Files aren't enough. Agreed.](#files-are-not-sufficient-agreed) Git adds history, links
   and authorship. Governance is the part still open.
 - [Old computers, kept as files.](#the-machine-room-the-same-rule-for-old-software) A PDP-10
-  running ITS, a SPARCstation running NeWS, an Apple ][, all in a web page, with snapshots
+  running ITS, a SPARCstation running NeWS, a PDP-7 running PIXIE, an Apple ][, all in a
+  web page, with snapshots
   you can download and source pinned to what runs.
 - [A wizard does magic and leaves. An angel stays.](#screen-angels-applications-that-work-for-you)
   Screen angels watch over you, show their work, can be undone, and serve you, not the app's
@@ -294,8 +295,10 @@ are our first attempt, and it's the part I'd most like criticized.
 
 The third part is a room of emulated computers that run in a web page: a PDP-10 running
 MIT's ITS (with Zork, Adventure, Haunt, MACSYMA and MacLisp), a SPARCstation running SunOS
-with NeWS, HyperLook and the Self language, an Apple II, a PDP-7 running the first Unix, and
-more. It's in the Will Wright Show For Food repository under
+with NeWS, HyperLook and the Self language, an Apple II, a PDP-7 running the first Unix and
+[PIXIE](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/PIXIE-RESTORATION.md)
+(Heinz Lemke's 1969 interactive graphical editor from Cambridge, restored from its 128-page
+listing), and more. It's in the Will Wright Show For Food repository under
 [packages/cabinet](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet)
 and runs at [hyperties.org/machine](https://hyperties.org/machine/).
 
