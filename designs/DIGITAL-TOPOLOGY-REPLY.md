@@ -283,10 +283,20 @@ TypeScript module with a command-line wrapper, so programs and agents get the sa
 scraping, pattern recognition, input transformation, state machines, expect scripts,
 testing and benchmarking, and snapshot setup and restore scripts. That's your "applications
 as users of data" one level up: the application's abilities become data too, a module
-anyone can use, not something locked inside its window. With as much adapter machinery
-as each case needs, angels can wrap existing software, emulated machines and platform APIs
-alike, in high-level scriptable APIs, generic where possible and specific where they must
-be.
+anyone can use, not something locked inside its window.
+
+This already runs in the Machine Room. Every emulated machine implements one adapter
+interface: its clock in its own ticks, its screens as pictures, its text ports, paced
+keyboard and pointer drivers, and its devices as event sinks. One program player, generic
+over that interface, runs YAML programs that wait for pictures or console text, match output
+expect-style with regular expressions and captures, send input, branch and loop under
+budgets, and take screenshots and snapshots. Angels read emulated memory without side
+effects, including a running ITS job's memory through its page tables. Several machines run
+in one page and share one patchbay, so a stream recorded on one machine's device plays into
+another's. The same code runs from the command line: one command boots a SPARCstation into
+SunOS, starts OpenWindows and Garnet, waits for the windows, and saves the snapshot the
+website serves. Old software that was never meant to be scripted gets a high-level API by
+running on an emulated machine with an angel wrapped around it.
 
 ## Where the hobby model ended up
 
