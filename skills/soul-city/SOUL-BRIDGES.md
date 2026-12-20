@@ -374,4 +374,5 @@ and the per-game work live in documents that use their own vocabulary for the sa
 - [SOUL-MODEL.md](SOUL-MODEL.md) — souls, minds, organelles, personas
 - [PORTABLE-NPCS.md](PORTABLE-NPCS.md) — advertisements, prototype/instance, treaties, customs
 - [sims-will-wright-microworlds-1996.md](../../designs/sims/sims-will-wright-microworlds-1996.md) — the data-portability thesis, from the source
+- [DIGITAL-TOPOLOGY-REPLY.md](../../designs/DIGITAL-TOPOLOGY-REPLY.md) — who holds the boundary of a save file, and why bridges read files players already hold
 - [skills/micropolis/](../micropolis/) · [skills/incarnation/](../incarnation/) · [skills/sister-script/](../sister-script/)

@@ -338,6 +338,7 @@ These document specific development sessions and feature additions:
 | [chuck-shotton-chat.txt](./raw-chats/chuck-shotton-chat.txt) | Raw conversation transcript |
 | [mike-gallaher-ideas.md](./mike-gallaher-ideas.md) | Ideas from Mike Gallaher correspondence |
 | [letter-to-scott-adams.md](./email/letter-to-scott-adams.md) | Letter to Scott Adams (Adventure International / adventure game pioneer) |
+| [DIGITAL-TOPOLOGY-REPLY.md](./DIGITAL-TOPOLOGY-REPLY.md) | Reply to Orion Reed on files, enclosure and power: Will Wright's 1996 data portability, Soul City, moollm and the Machine Room as one answer |
 | [sunny-street-outreach.md](./email/sunny-street-outreach.md) | Sungman Cho / Sunny Street — readable sim, pie menus, git/GitHub, constructionist agenda |
 
 ### Constitution & Design Notes

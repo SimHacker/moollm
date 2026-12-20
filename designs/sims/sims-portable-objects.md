@@ -447,6 +447,9 @@ coat_pockets:
 - [skills/room/](../../skills/room/) — Room definitions
 - [representation-ethics](../../skills/representation-ethics/) — Privacy handling
 
+
+Portability across games, and who owns the format: [DIGITAL-TOPOLOGY-REPLY.md](../DIGITAL-TOPOLOGY-REPLY.md).
+
 ---
 
 *"A Sim's inventory is their immediate world. Their pockets, their hands, what they carry — this is agency made tangible."*

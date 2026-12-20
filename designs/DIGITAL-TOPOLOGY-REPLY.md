@@ -1,0 +1,295 @@
+# Files, souls and machines: a reply to Orion Reed
+
+**Status:** Open letter and design note
+**Date:** 2026-12-20
+**Author:** Don Hopkins
+**Replying to:** Orion Reed, ["Digital Topology & Economic Power"](https://www.orionreed.com/posts/app-file-topology/), 26 February 2026
+**Related:** [GIT-AS-FOUNDATION.md](GIT-AS-FOUNDATION.md) · [GITHUB-AS-MMORPG.md](GITHUB-AS-MMORPG.md) · [DIRECTORY-AS-IUNKNOWN.md](DIRECTORY-AS-IUNKNOWN.md) · [kernel/DIRECTORY-AS-OBJECT.md](../kernel/DIRECTORY-AS-OBJECT.md) · [skills/soul-city/](../skills/soul-city/README.md) · [sims/sims-will-wright-microworlds-1996.md](sims/sims-will-wright-microworlds-1996.md) · [sims/sims-portable-objects.md](sims/sims-portable-objects.md)
+
+---
+
+## Your argument, briefly
+
+Power attaches to the boundaries of digital objects. In personal computing the file sat apart
+from the application that made it, and that separation gave users agency: your work existed
+whether or not the tool did, and switching tools was cheap. Incumbents enclosed it in two
+ways. Proprietary formats left the file in your hands but made it unreadable to anyone
+else. Internalization moved the file inside the application, as iTunes and Photos did with
+their libraries. Cloud platforms then finished the move, putting the work in someone else's
+database. They did it by bundling real improvements (versioning, collaboration, access from
+any device) with the change in who holds the boundary, so you can't take one without the
+other. Your last point is the one this note answers: even a good export no longer carries
+the work, because its versions, permissions and collaborative context have nothing
+file-shaped to go into.
+
+I agree with all of it. I want to show you three projects of mine that are one project, and
+that try to answer your last point directly: games, a microworld operating system, and a
+room full of emulated computers. They share one rule. The work, the program and the history
+all live in plain files in a git repository that anyone can clone.
+
+## Will Wright asked for this in 1996
+
+On 26 April 1996 Will Wright spoke to Terry Winograd's user-interface class at Stanford. A
+student asked what he was working on. He said:
+
+> "We've been kind of interested in our company for a long time about the idea of data
+> portability."
+
+He contrasted the game industry's "movie model" (one big title, it lives or dies, then the
+next) with a "hobby model," like a train set, where some people build the hills and trees,
+others the village or the track switching, and each person goes deep on their own part:
+
+> "I want the games to actually be able to have persistent data that can move from one game
+> to another, or have a large data set that I can reuse in different ways."
+
+Then he showed what he meant: "This is a game I call Dollhouse. And if this looks familiar,
+it's because I've just loaded a SimCity file into here." He zoomed from a SimCity 2000 city
+down to the street, to little people walking around in it. Dollhouse became The Sims four
+years later. I was in the audience; the talk is why I went to Maxis to work on The Sims.
+
+The full talk, transcript and figures:
+[the 1996 source bundle](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/README.md)
+· [video](https://www.youtube.com/watch?v=nsxoZXaYJSk)
+· [my write-up on Medium](https://donhopkins.medium.com/designing-user-interfaces-to-simulation-games-bd7a9d81e62d)
+· [moollm's summary](sims/sims-will-wright-microworlds-1996.md).
+
+That's your file-era norm stated as a game design goal. The boundary in the demo is a file,
+written by one program and read by another.
+
+## What Maxis shipped, and what it didn't
+
+Maxis delivered on it a few times:
+
+- **SimCopter** (1996) let you fly a helicopter over any city you built in SimCity 2000.
+- **Streets of SimCity** (1997) let you drive through them.
+- **Spore** (2008) shared every creature, vehicle and building as a PNG picture with the
+  creation's data inside it, so you could post a creation anywhere an image could go and
+  someone else could drop it into their game.
+- **The Sims** (2000) kept characters, houses and objects as files the player held. Maxis
+  gave out tools to make more (the Transmogrifier, RugOMatic), and its Exchange website let
+  players trade them. Fan sites such as SimFreaks and SimSlice built whole catalogs on those
+  files. Steve Alvey's SimSlice even put a working SimCity inside The Sims.
+
+The thing Will demonstrated did not ship. The Sims never loaded a SimCity 2000 city. The
+data path from the city to the street, the core of the 1996 demo, stayed a prototype. And
+there was never a general way to move a Sim, a house or an object between Maxis games, let
+alone to anyone else's.
+
+The sharing that did exist went the way your essay describes. The Exchange ran on the
+publisher's servers. When EA released the Legacy Collection of The Sims on Steam, the
+Exchange wasn't in it. The files still open, but the layer that held their context (who made
+what, which family album story a character came from, which objects a house needs) went with
+the server. Our notes on that gap:
+[sims1-legacy-collection-exchange-gap](https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/will-wright/sources/sims1-legacy-collection-exchange-gap).
+
+## Why it's good that EA never built it
+
+If EA had built cross-game data portability, it would have been EA's format, on EA's
+servers, under EA's terms. Call it EAML. It would have moved your characters between EA
+games and nowhere else, made leaving more expensive with each game you bought, and given EA
+one place to decide what every character may be. That is portability used as enclosure.
+
+Microsoft showed how that goes. Word's XML format, standardized as Office Open XML (ECMA-376,
+then ISO/IEC 29500 after the most contested ballot ISO had run), is XML on the outside and
+Word's own internal structures on the inside. It carries settings such as
+`autoSpaceLikeWord95`, `lineWrapLikeWord6` and `footnoteLayoutLikeWW8`, which tell a
+program to behave like an old version of Word without saying what that behaviour is. During
+the ISO process they were moved into an annex and marked not to be used in new documents. The format is
+readable text that only one program can really interpret: your first kind of enclosure,
+with a standards body's endorsement. That fight is the ODF fight your footnote 4 points to.
+
+So the absence of an official bridge left room for a better one: a format nobody owns, in a
+place nobody can switch off.
+
+## Who owns the souls now
+
+This stopped being abstract on 4 August 2026, when EA's sale to a group of investors
+closed: Saudi Arabia's Public Investment Fund, Silver Lake and Jared Kushner's Affinity
+Partners, for about $55 billion. The fund is chaired by Crown Prince Mohammed bin Salman.
+The US Director of National Intelligence assessed in 2021 that he approved the operation to
+capture or kill the journalist Jamal Khashoggi, who was killed and dismembered inside the
+Saudi consulate in Istanbul in 2018
+([ODNI assessment](https://www.dni.gov/files/ODNI/documents/assessments/Assessment-Saudi-Gov-Role-in-JK-Death-20210226v2.pdf)).
+Same-sex relations are a crime in Saudi Arabia, and the law gives trans people no
+recognition.
+
+The Sims let same-sex couples fall in love in 2000, and over 25 years it added marriage,
+gender-fluid options in character creation, top surgery scars and binders. For many players
+it was the first place they could try being who they are. Those characters and the stories
+players built around them now sit in a company owned by a state that criminalizes them.
+Nothing has been removed yet. But under your analysis the question isn't whether the new
+owners will be kind. It's who holds the boundary. Today they do: the servers, the formats,
+the gallery and the terms. Several of the best-known Sims creators have already left EA's
+creator program over the sale
+([our notes](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/will-wright/sources/sims1-legacy-collection-exchange-gap/ea-ownership-representation-creators.yml)).
+
+My QGCon paper, "How Inclusivity Saved The Sims," argues that inclusion in The Sims was
+built into the game's rules, not painted on top. The follow-on argument is that what keeps
+it now has to be built into the infrastructure too
+([the thesis](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/sources/qgcon-inclusivity-paper/soul-city-soul-saver-thesis.md)).
+
+## Soul City: Will's idea, held in files
+
+[Soul City](../skills/soul-city/README.md) is a place between games where characters can live
+when the games they came from are gone, and a protocol for moving them across save-file
+borders. It's named after Soul City, North Carolina, the Black-led planned town Floyd
+McKissick founded in 1969, which was killed by political attack and foreclosure
+([the namesake](https://github.com/SimHacker/WillWrightShowForFood/blob/main/repo-shows/will-wright-premiere/soul-city-namesake.md)).
+Ours is meant to be impossible to foreclose, because there is no single copy to seize.
+
+A soul is a directory of YAML and Markdown. A person can read it, a program can parse it, and
+a language model can play it. The pieces:
+
+- [SOUL-MODEL.md](../skills/soul-city/SOUL-MODEL.md): what a soul, a mind and a persona are.
+- [SOUL-BRIDGES.md](../skills/soul-city/SOUL-BRIDGES.md): the two gates a shipped game's save
+  file has, and how a character crosses them.
+- [PORTABLE-NPCS.md](../skills/soul-city/PORTABLE-NPCS.md): how characters from different
+  games share one world without knowing about each other in advance. A wumpus from 1973, a
+  grue from Zork and Colossal Cave's pit already coexist in one maze this way.
+- [IMPORTS-AND-EXPORTS.md](../skills/soul-city/IMPORTS-AND-EXPORTS.md): a character keeping a
+  live link to a value in a game's save, such as a household's funds.
+- [THE-UPLIFT.md](../skills/soul-city/THE-UPLIFT.md): the story of one Sim, saved on a USB
+  stick in 2001, waking up in Soul City.
+
+The software side is in MicropolisCore
+([soul-city.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/soul-city.md)),
+and the creator catalogs, bridges and community plans are in Will Wright Show For Food
+([Soul City catalog](https://github.com/SimHacker/WillWrightShowForFood/blob/main/catalogs/soul-city/README.md),
+[the data-portability theme](https://github.com/SimHacker/WillWrightShowForFood/blob/main/bits/theme-data-portability-crown-jewel/theme-data-portability-crown-jewel.md)).
+The first bridges go to games whose makers still let players share: Tiny Life first, then
+others. Bridges read files the player already holds; they don't break anyone's protection.
+
+## moollm: the application is a file too
+
+Your two kinds of enclosure both work on the line between application and file. moollm
+removes that line in the user's favour.
+
+moollm treats a git repository as a world that people and language models share, like a
+text adventure or a MUD. Directories are rooms, files are the objects in them, and
+characters are files a person or a model can play. The programs, which moollm calls skills,
+are Markdown and YAML that the model reads and follows, the way an interpreter runs a
+program. So the program sits in the same repository as the data, in the same plain text,
+under the same history. iTunes absorbed your music into its library. Here, your repository
+holds the program along with everything else.
+
+That answers your last paragraph in a specific way. The things you say can't be exported
+have no other place to live:
+
+- **Relations** are links between files.
+  [DIRECTORY-AS-OBJECT.md](../kernel/DIRECTORY-AS-OBJECT.md) puts it as "the filesystem IS the
+  object graph."
+- **Versions** are the git log ([GIT-AS-FOUNDATION.md](GIT-AS-FOUNDATION.md)).
+- **Authorship** is in the commits.
+- **Collaborative context** is kept as files: play sessions, decisions, correspondence.
+
+A clone takes all of it, because there was never a separate store to leave behind. A fork is
+both the train-set hobby model Will described (one person adds a skill, another a room, a
+third a character, and they send pull requests;
+[GITHUB-AS-MMORPG.md](GITHUB-AS-MMORPG.md)) and the right to leave: if the main repository
+goes bad, every fork is a complete world.
+
+Two places where your critique still bites, and what we do about them:
+
+1. **GitHub's own database.** Issues, pull request reviews, discussions and stars are rows on
+   GitHub's servers, not in git, and a clone doesn't carry them. That's internalization at
+   the community layer. Our rule is that anything that matters gets committed as a file,
+   not left only in a thread.
+2. **The interpreter.** Skills are plain text, but what runs them is usually a hosted model,
+   so the dependency moves from the data to the interpreter. Skills are written as ordinary
+   prose that any capable model can follow; moollm runs today in both Cursor and Claude Code.
+   The rule is never to depend on one vendor's model in a way another model couldn't pick up
+   from the text alone.
+
+## Files are not sufficient: agreed
+
+A week after the essay you wrote that applications should become *users* of data rather than
+*containers* for it, the way IBM was made to unbundle software from hardware in the late
+1960s. When the replies turned to files, you said filesystems are not entirely the point,
+and not sufficient. I agree, and moollm is built on that difference.
+
+A bare file is no better a container for your relational structure than an export is. What
+makes the repository sufficient is three things on top of the files: the history and
+authorship git keeps; links between files, so the relations are data too; and programs that
+are themselves files in the same tree. In moollm a skill reads and writes the world's files
+and owns none of them. Delete every skill and the world is still there, readable by a person
+or by the next program. That is your "applications as users of data," with the application
+unbundled down to a text file you can read.
+
+What files and git don't settle is governance: who may merge, who decides what a shared
+character may become, how a commons of souls is run. Forks give everyone the right to leave,
+which disciplines whoever runs the main repository, but the right to leave isn't a
+governance framework. Soul City's
+[membership model](https://github.com/SimHacker/WillWrightShowForFood/blob/main/catalogs/soul-city/membership-model.md)
+and [publish gates](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/sources/qgcon-inclusivity-paper/soul-city-soul-saver-thesis.md)
+are our first attempt, and it's the part I'd most like criticized.
+
+## The Machine Room: the same rule for old software
+
+The third part is a room of emulated computers that run in a web page: a PDP-10 running
+MIT's ITS (with Zork, Adventure, Haunt, MACSYMA and MacLisp), a SPARCstation running SunOS
+with NeWS, HyperLook and the Self language, an Apple II, a PDP-7 running the first Unix, and
+more. It's in the Will Wright Show For Food repository under
+[packages/cabinet](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet)
+and runs at [hyperties.org/machine](https://hyperties.org/machine/).
+
+It follows the same rule:
+
+- Disk images and machine snapshots are zip files anyone can download; we host them on the
+  Internet Archive, not on a platform.
+- Every program's page links its source, pinned to the exact version that runs
+  ([the Machine Room guide](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/guides/machine-room.md)).
+- The emulators are TypeScript that runs the same in a browser and in Node, so no server
+  holds the only copy of a running machine. The ARPANET we're building to connect them
+  follows suit: pages talk peer to peer, and only a gateway touches the outside network
+  ([ARPA-GATEWAY.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/ARPA-GATEWAY.md)).
+
+One detail from that work makes your McIlroy point better than I can. In 1986 Mike Brescia
+at BBN sent me a plain text table of every ARPANET line and IMP. I used it for visualizations
+in NeWS, then ScriptX, then the web. This month, forty years on, a forty-line script turned it
+into a network our emulators can run
+([the 1986 map](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/reference/arpanet-1986/README.md)).
+It still parsed because it was text that had been emailed around, not a record in somebody's
+database. The 1986 government host table, HOSTS.TXT, survived the same way.
+
+## Why these are one thing
+
+Will's Dollhouse read a SimCity file. Soul City holds characters as files that outlive their
+games. moollm holds the programs and the history as files in the same repository as the
+work. The Machine Room holds whole computers as files, with their source beside them. Each
+one keeps the boundary you describe on the user's side, and each one uses git so that
+versions, authorship and context travel with the work instead of staying on a server.
+
+## An invitation
+
+Your work at Ink & Switch and on folkjs and libcomp comes at the same problem from the
+local-first and malleable-software side. Ours comes from games and old machines. A skill in
+moollm is meant to be the opposite of rigid software: a page of text anyone can read and
+change, and the model runs the changed version. I'd like to see where the two approaches
+meet.
+
+You'd find this easiest to judge by trying it. Clone
+[moollm](https://github.com/SimHacker/moollm), open it in Claude Code or Cursor, and play an
+adventure; then look at what it wrote to disk. Or open a machine at
+[hyperties.org/machine](https://hyperties.org/machine/) and download its snapshot. I'd
+welcome your criticism, especially about the two weak points above. If you want to
+contribute, a pull request is how everything here grows, and you'd be welcome to write your
+argument into the world as a room or a character of its own.
+
+— Don Hopkins
+
+## Sources
+
+- Orion Reed, ["Digital Topology & Economic Power"](https://www.orionreed.com/posts/app-file-topology/), 26 February 2026, and his posts of 4 and 5 March 2026 ([@OrionReedOne](https://x.com/OrionReedOne)).
+- Will Wright, talk to Stanford CS547, 26 April 1996:
+  [source bundle](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/README.md),
+  [video](https://www.youtube.com/watch?v=nsxoZXaYJSk).
+- SimCopter and Streets of SimCity loading SimCity 2000 cities:
+  [SimCopter](https://en.wikipedia.org/wiki/SimCopter),
+  [Streets of SimCity](https://en.wikipedia.org/wiki/Streets_of_SimCity).
+- Office Open XML standardization and compatibility settings:
+  [Standardization of Office Open XML](https://en.wikipedia.org/wiki/Standardization_of_Office_Open_XML);
+  Brian Jones (Microsoft), [on moving compatibility settings to an annex](https://learn.microsoft.com/en-us/archive/blogs/brian_jones/500-national-body-comments-posting-today).
+- EA sale closing, 4 August 2026:
+  [EA announcement](https://www.ea.com/id/news/ea-announces-completion-of-acquisition),
+  [AP via ABC7](https://abc7.com/post/video-game-giant-electronic-arts-closes-55-billion-go-private-sale-business/19631707/).
+- [ODNI assessment of the Saudi government's role in Jamal Khashoggi's death](https://www.dni.gov/files/ODNI/documents/assessments/Assessment-Saudi-Gov-Role-in-JK-Death-20210226v2.pdf), 26 February 2021.

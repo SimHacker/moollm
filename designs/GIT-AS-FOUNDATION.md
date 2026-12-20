@@ -3,7 +3,7 @@
 **Status:** Design Document  
 **Date:** 2026-01-21  
 **Author:** Don Hopkins, with Claude  
-**Related:** MOOCO tools notes (unpublished), [kernel/](../kernel/), [skills/plain-text/](../skills/plain-text/)
+**Related:** [DIGITAL-TOPOLOGY-REPLY.md](DIGITAL-TOPOLOGY-REPLY.md) (git as the answer to data enclosure), MOOCO tools notes (unpublished), [kernel/](../kernel/), [skills/plain-text/](../skills/plain-text/)
 
 ---
 

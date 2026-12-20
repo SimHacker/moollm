@@ -847,6 +847,9 @@ quotes here are transcription and the video is linked rather than mirrored:
 - **SimRefinery Recovery:** [The Obscuritory](https://obscuritory.com)
 - **GDC 2001:** [Those Darned Sims: What Makes Them Tick?](https://www.gdcvault.com)
 
+
+What became of the data-portability goal at Maxis and EA, and how Soul City and moollm take it up: [DIGITAL-TOPOLOGY-REPLY.md](../DIGITAL-TOPOLOGY-REPLY.md).
+
 ---
 
 *"We're nowhere near building Trurl's invention, but I think to me that's kind of why I do a lot of this."*

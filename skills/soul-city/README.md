@@ -310,6 +310,7 @@ works:
 
 | Document | What it holds |
 |---|---|
+| [DIGITAL-TOPOLOGY-REPLY.md](../../designs/DIGITAL-TOPOLOGY-REPLY.md) | Why souls live in files and git: a reply to Orion Reed on enclosure, and what happened to Will's 1996 data portability at Maxis and EA |
 | [object-system/](../../designs/object-system/) | Self-style prototypes over the filesystem, with the LLM as universal resolver — the machinery underneath every soul file here |
 | [LATENT-SPACE-INHERITANCE.md](../../designs/object-system/LATENT-SPACE-INHERITANCE.md) | Inheriting from *names* as well as files: "Zork troll" is an ancestor you can delegate to |
 | [ENDOSYMBIOSIS.md](../../designs/object-system/ENDOSYMBIOSIS.md) | Where "organelle" comes from, with the live specimens listed |
