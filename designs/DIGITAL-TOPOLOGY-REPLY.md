@@ -278,6 +278,13 @@ substrate of TypeScript modules and protocols, with direct access to memory, and
 that decode, encode, import, export, operate on and show live data structures. Soul Angel,
 which carries characters out of games into Soul City, is one of those angels.
 
+An angel isn't only an interface for a person. It can export what it does as an importable
+TypeScript module with a command-line wrapper, so programs and agents get the same screen
+scraping, pattern recognition, input transformation, state machines, expect scripts,
+testing and benchmarking, and snapshot setup and restore scripts. That's your "applications
+as users of data" one level up: the application's abilities become data too, a module
+anyone can use, not something locked inside its window.
+
 ## Where the hobby model ended up
 
 Will's hobby model had two halves: collecting things that relate to the last things you
