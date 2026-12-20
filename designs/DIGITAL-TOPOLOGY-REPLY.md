@@ -270,7 +270,8 @@ interface or inherit one, then make an angel for it as easily as you made the in
 
 The same ecosystem runs on the desktop as a higher-level window manager: an Electron app
 with a full-screen transparent overlay and extensions for screen snapshots and video
-capture ([Screen Angel](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/README.md#not-one-angel)). It works from outside and above applications that give it
+capture, as Simon Schneegans's [Kando](https://github.com/kando-menu/kando) does for pie
+menus, but for any kind of help ([Screen Angel](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/README.md#not-one-angel)). It works from outside and above applications that give it
 no API, reading their pixels and accessibility trees, which is the first enclosure of your
 essay attacked from the other side. But it comes back to the browser: one programmable
 substrate of TypeScript modules and protocols, with direct access to memory, and modules
