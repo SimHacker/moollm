@@ -8,6 +8,52 @@
 
 ---
 
+## In short
+
+Each line links to its section.
+
+- [Power follows the boundary.](#your-argument-briefly) Whoever holds the edge of your data
+  holds you. That's Orion Reed's argument, and I agree with all of it.
+- [Will Wright asked for portable game data in 1996.](#will-wright-asked-for-this-in-1996)
+  Then he loaded a SimCity file into the prototype of The Sims, live, to show what he meant.
+- [Maxis shipped it a few times.](#what-maxis-shipped-and-what-it-didnt) SimCopter and Streets
+  of SimCity flew and drove through your SimCity 2000 cities. The Sims never loaded one.
+- [Good thing EA never built it.](#why-its-good-that-ea-never-built-it) An EA portability
+  format would have been a fence with a gate only EA could open. Word's XML format shows how
+  that goes.
+- [A state that criminalizes queer people now owns The Sims.](#who-owns-the-souls-now) In a
+  2022 survey, 43% of players identified as LGBTQIA+. The question isn't whether the new owners
+  will be kind. It's who holds the boundary.
+- [Packs can stay. Families should be able to leave.](#where-the-hobby-model-ended-up) Players
+  stayed with The Sims 4 because "their hundreds of dollars of packs were in The Sims 4, and
+  so were their families."
+- [Soul City is where they can go.](#soul-city-wills-idea-held-in-files) Characters as plain
+  files in git, readable by people, programs and language models, and impossible to foreclose
+  because there's no single copy to seize.
+- [In moollm, the application is a file too.](#moollm-the-application-is-a-file-too)
+  Programs, data and history in one repository. Clone it and you have all of it.
+- [Files aren't enough. Agreed.](#files-are-not-sufficient-agreed) Git adds history, links
+  and authorship. Governance is the part still open.
+- [Old computers, kept as files.](#the-machine-room-the-same-rule-for-old-software) A PDP-10
+  running ITS, a SPARCstation running NeWS, an Apple ][, all in a web page, with snapshots
+  you can download and source pinned to what runs.
+- [A wizard does magic and leaves. An angel stays.](#screen-angels-applications-that-work-for-you)
+  Screen angels watch over you, show their work, can be undone, and serve you, not the app's
+  owner.
+- [Show an angel what to do.](#screen-angels-applications-that-work-for-you) Programming by
+  demonstration always stalled on generalizing from one example. Language models can do that
+  part now.
+- [The safe triangle is forty years old.](#togs-wedge-1986) Tog specified it for the Mac in
+  1986, and Apple's 1987 guidelines drew it.
+- [It was lost and found again.](#lost-and-found-again) OS X copied Windows' timer. Amazon
+  brought the wedge back. Now the web is rediscovering it.
+- [It's one slice of a pie menu.](#one-slice-of-a-pie) A cascading menu uses one direction
+  and wastes the other three. A pie menu gives every direction a slice.
+- [A guess needs tuning. A rule doesn't.](#nothing-to-tune) Pie menus choose by direction, a
+  rule you can see and hold in your head, so nothing has to guess what you meant.
+- [Try the new pies and tell me what's wrong.](#the-new-pies-and-an-invitation-to-break-them)
+  Svelte 5 components, brutalist for now, built to be reskinned.
+
 ## Your argument, briefly
 
 Power attaches to the boundaries of digital objects. In personal computing the file sat apart
@@ -439,10 +485,10 @@ briefly crossing part of the main menu, without the submenu disappearing."
 
 ### Frank Leahy's Menu Manager
 
-My friend Frank Leahy implemented it. He rewrote the Menu Manager for the Mac SE and Mac II.
+My friend Frank Leahy worked on it. He rewrote the Menu Manager for the Mac SE and Mac II.
 We were working together at Current TV years later, complaining about how far Apple had
 fallen from those guidelines, and I mentioned that the 1987 book illustrated and justified
-that one subtle feature. Frank told me he was the one who had coded it, and that he was
+that one subtle feature. Frank told me he had worked on it, and that he was
 touched someone had noticed. (Tog remembers Jim Batson working out the math; a developer who
 was at Apple then remembers Frank in his office tuning it for direction, time and velocity.
 I transcribed the guidelines' passage and figures on Hacker News in
