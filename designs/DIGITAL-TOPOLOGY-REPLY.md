@@ -213,8 +213,8 @@ back into another, on the Apple ][ and the Commodore 64. Timothy Leary's Mind Mi
 minds are decoded and written back. Wizardry's characters and scenario are read and written
 through the game's own record layout on its Pascal disk
 ([the cabinet's Apple ][ bridges](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet/src/apple2)).
-Will's Proxi, which already exports to Minecraft, is the one I most want to exchange souls
-with.
+Next is Will's Proxi, which already exports to Minecraft: exchanging souls between Proxi and
+Soul City is planned, and I've talked it over with Will, who likes the idea.
 
 ## moollm: the application is a file too
 
