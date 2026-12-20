@@ -223,7 +223,7 @@ the same treatment, and Soul City's
 [endosymbiosis](../skills/soul-city/CHARACTER-ENDOSYMBIOSIS.md) is how a soul carries what it
 brought from each game it has lived in.
 Next are Tiny Life and Will's Proxi, which already exports to Minecraft: exchanging souls
-between them and Soul City is planned, and I've talked it over with Eli, who wrote Tiny Life,
+between them and Soul City is planned, and I've talked it over with Ell, who wrote Tiny Life,
 and with Will, who likes the idea.
 
 ## moollm: the application is a file too
