@@ -291,9 +291,9 @@ keyboard and pointer drivers, and its devices as event sinks. One program player
 over that interface, runs YAML programs that wait for pictures or console text, match output
 expect-style with regular expressions and captures, send input, branch and loop under
 budgets, and take screenshots and snapshots. Angels read emulated memory without side
-effects, including a running ITS job's memory through its page tables. Several machines run
-in one page and share one patchbay, so a stream recorded on one machine's device plays into
-another's. The same code runs from the command line: one command boots a SPARCstation into
+effects, including a running ITS job's memory through its page tables. Input is recorded as
+streams in each device's own dialect, with a patchbay to connect them, so a recording made on
+one machine's device can be played into the same kind of device on another. The same code runs from the command line: one command boots a SPARCstation into
 SunOS, starts OpenWindows and Garnet, waits for the windows, and saves the snapshot the
 website serves. Old software that was never meant to be scripted gets a high-level API by
 running on an emulated machine with an angel wrapped around it.
