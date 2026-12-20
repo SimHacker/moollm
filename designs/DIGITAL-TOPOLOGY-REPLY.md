@@ -512,8 +512,8 @@ implements it that way: items as drawn are hit first, then the slices.
 
 The same argument separates pie menus from gesture recognition. A recognizer is a black box:
 where is the line between a "u" and a "v"? A pie menu shows its lines on the screen. That
-makes it more than self-revealing. Its model is one the user can understand, predict and
-trust, and every gesture is a choice the user could have made with the menu showing.
+makes it more than self-revealing. Its model is one the user can see, understand, predict
+and trust, and every gesture is a choice the user could have made with the menu showing.
 
 I'm at the start of a new implementation, `@micropolis/pie`, as Svelte 5 components, and I'm
 putting it into the Machine Room, where pies are on the outline's rows, the places menu and
