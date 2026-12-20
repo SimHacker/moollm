@@ -277,6 +277,52 @@ argument into the world as a room or a character of its own.
 
 — Don Hopkins
 
+## Postscript: the time lost to menus
+
+On 16 February 2026 you quoted Soren's video of a web dropdown that finally implements the
+"safe triangle" (a prediction cone that keeps a submenu open while the pointer cuts across
+the parent's other items) and wrote: "I wonder the cumulative time humanity has spent
+clicking on the wrong items in menus when this would have saved them"
+([@OrionReedOne](https://x.com/OrionReedOne)).
+
+The safe triangle repairs a problem that linear cascading menus create. The submenu opens
+off to the side, so the straight path to it crosses other items, and the menu has to guess
+whether you're passing through or choosing. Pie menus, which I've worked on since 1986,
+don't have that problem:
+
+- Choice depends on direction, not distance. Every item is the same short distance from the
+  pointer, and each item's target is a wedge reaching to the edge of the screen, so a small
+  movement in the right direction is enough and overshooting costs nothing.
+- A submenu opens centred where the pointer already is. There's no path through other items
+  to protect, because there's nothing to travel to.
+- Experienced users move before the menu appears (mouse-ahead), and the movement is the same
+  one they made while the menu was showing, so using the menu is practice for the gesture.
+- In the controlled study Jack Callahan, Mark Weiser, Ben Shneiderman and I ran in 1988, pie
+  menus were about 15% faster than linear menus, with a significantly lower error rate.
+
+I'm at the start of a new implementation, `@micropolis/pie`, as Svelte 5 components, and I'm
+putting it into the Machine Room, where pies are on the outline's rows, the places menu and
+the machines' toolbars. It's built in layers that work on their own: exact slice geometry,
+layouts, contents, tracking with no DOM at all, and a drawing component. The design rules,
+gathered from my own work since 1986 and from Kando, Blender and Krystian Samp, are written
+as a skill that people and coding agents can both follow.
+
+- The library: [MicropolisCore/packages/pie](https://github.com/SimHacker/MicropolisCore/tree/main/packages/pie)
+  ([PieMenu.svelte](https://github.com/SimHacker/MicropolisCore/blob/main/packages/pie/src/PieMenu.svelte))
+- The design rules: [skills/pie-menu-design](https://github.com/SimHacker/MicropolisCore/blob/main/skills/pie-menu-design/SKILL.md)
+- In use: [hyperties.org/machine](https://hyperties.org/machine/) (right-click a row of the
+  outline), and the Machine Room's
+  [places pie](https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/src/lib/PlacesPie.svelte)
+- My earlier implementations, NeWS and others: [SimHacker/PieMenus](https://github.com/SimHacker/PieMenus)
+
+A warning before you look. This is a sketchy prototype that needs a lot more iteration, and
+testing against many more kinds of use. What's published now is a touchstone, not a
+finished design, and it looks brutalist: plain lines and text. That's deliberate as far as
+it goes, because the drawing is meant to be skinned and restyled completely by people who
+are better graphic designers than I am. The components are meant to be reused outside the
+Machine Room, and you're welcome to use them, take them apart and tell me what's wrong with
+them.
+
 ## Sources
 
 - Orion Reed, ["Digital Topology & Economic Power"](https://www.orionreed.com/posts/app-file-topology/), 26 February 2026, and his posts of 4 and 5 March 2026 ([@OrionReedOne](https://x.com/OrionReedOne)).
@@ -292,4 +338,5 @@ argument into the world as a room or a character of its own.
 - EA sale closing, 4 August 2026:
   [EA announcement](https://www.ea.com/id/news/ea-announces-completion-of-acquisition),
   [AP via ABC7](https://abc7.com/post/video-game-giant-electronic-arts-closes-55-billion-go-private-sale-business/19631707/).
+- Jack Callahan, Don Hopkins, Mark Weiser and Ben Shneiderman, "An Empirical Comparison of Pie vs. Linear Menus," CHI 1988; quoted in [skills/pie-menu-design](https://github.com/SimHacker/MicropolisCore/blob/main/skills/pie-menu-design/SKILL.md).
 - [ODNI assessment of the Saudi government's role in Jamal Khashoggi's death](https://www.dni.gov/files/ODNI/documents/assessments/Assessment-Saudi-Gov-Role-in-JK-Death-20210226v2.pdf), 26 February 2021.
