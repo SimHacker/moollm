@@ -206,6 +206,16 @@ and the creator catalogs, bridges and community plans are in Will Wright Show Fo
 The first bridges go to games whose makers still let players share: Tiny Life first, then
 others. Bridges read files the player already holds; they don't break anyone's protection.
 
+Soul City is also what drives the Machine Room: the emulators are there so old characters can
+be read out of the disks they live on, by their own programs, running. The groundwork is in
+place for three of them. A Little Computer Person's record comes out of his house disk and goes
+back into another, on the Apple ][ and the Commodore 64. Timothy Leary's Mind Mirror's saved
+minds are decoded and written back. Wizardry's characters and scenario are read and written
+through the game's own record layout on its Pascal disk
+([the cabinet's Apple ][ bridges](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet/src/apple2)).
+Will's Proxi, which already exports to Minecraft, is the one I most want to exchange souls
+with.
+
 ## moollm: the application is a file too
 
 Your two kinds of enclosure both work on the line between application and file. moollm
