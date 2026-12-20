@@ -285,15 +285,19 @@ testing and benchmarking, and snapshot setup and restore scripts. That's your "a
 as users of data" one level up: the application's abilities become data too, a module
 anyone can use, not something locked inside its window.
 
-This already runs in the Machine Room. Every emulated machine implements one adapter
-interface: its clock in its own ticks, its screens as pictures, its text ports, paced
-keyboard and pointer drivers, and its devices as event sinks. One program player, generic
-over that interface, runs YAML programs that wait for pictures or console text, match output
-expect-style with regular expressions and captures, send input, branch and loop under
-budgets, and take screenshots and snapshots. Angels read emulated memory without side
+Parts of this run in the Machine Room now, and the rest is the plan for making them one
+system. There is one adapter interface for a machine: its clock in its own ticks, its screens
+as pictures, its text ports, paced keyboard and pointer drivers, and its devices as event
+sinks. The SPARCstation implements it today, and the other machines are to follow. One
+program player, generic over that interface, runs YAML programs that wait for pictures or
+console text, match output expect-style with regular expressions and captures, send input,
+repeat steps, and take screenshots and snapshots. The Apple ][ has its own angel engine
+already working in the page: it recognizes screens, answers prompts, and speeds up the
+machine through the boring parts. Angels read emulated memory without side
 effects, including a running ITS job's memory through its page tables. Input is recorded as
 streams in each device's own dialect, with a patchbay to connect them, so a recording made on
-one machine's device can be played into the same kind of device on another. The same code runs from the command line: one command boots a SPARCstation into
+one machine's device can be played into the same kind of device on another. The same code
+runs from the command line: one command boots a SPARCstation into
 SunOS, starts OpenWindows and Garnet, waits for the windows, and saves the snapshot the
 website serves. Old software that was never meant to be scripted gets a high-level API by
 running on an emulated machine with an angel wrapped around it.
