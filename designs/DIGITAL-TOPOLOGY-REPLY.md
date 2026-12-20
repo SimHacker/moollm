@@ -45,10 +45,10 @@ Each line links to its section.
   demonstration always stalled on generalizing from one example. Language models can do that
   part now.
 
-[Postscript: the time lost to menus.](#postscript-the-time-lost-to-menus) On 16 February you
-wondered how much time people have lost clicking the wrong menu items, about Soren's video of a
-web menu with a "safe triangle", which keeps a submenu open while the pointer cuts across to
-it. That one gets its own postscript:
+[Postscript: the time lost to menus.](#postscript-the-time-lost-to-menus) On 16 February,
+quoting Soren's video of a web menu with a "safe triangle" (which keeps a submenu open while
+the pointer cuts across to it), you wondered how much time people have lost clicking the wrong
+menu items. That gets its own postscript:
 
 - [The safe triangle that keeps submenus open is forty years old.](#togs-wedge-1986) Bruce
   "Tog" Tognazzini specified it for the Mac in 1986, and Apple's 1987 Human Interface
