@@ -44,8 +44,15 @@ Each line links to its section.
 - [Show an angel what to do.](#screen-angels-applications-that-work-for-you) Programming by
   demonstration always stalled on generalizing from one example. Language models can do that
   part now.
-- [The safe triangle is forty years old.](#togs-wedge-1986) Tog specified it for the Mac in
-  1986, and Apple's 1987 guidelines drew it.
+
+[Postscript: the time lost to menus.](#postscript-the-time-lost-to-menus) On 16 February you
+wondered how much time people have lost clicking the wrong menu items, about Soren's video of a
+web menu with a "safe triangle", which keeps a submenu open while the pointer cuts across to
+it. That one gets its own postscript:
+
+- [The safe triangle that keeps submenus open is forty years old.](#togs-wedge-1986) Bruce
+  "Tog" Tognazzini specified it for the Mac in 1986, and Apple's 1987 Human Interface
+  Guidelines drew it.
 - [It was lost and found again.](#lost-and-found-again) OS X copied Windows' timer. Amazon
   brought the wedge back. Now the web is rediscovering it.
 - [It's one slice of a pie menu.](#one-slice-of-a-pie) A cascading menu uses one direction
