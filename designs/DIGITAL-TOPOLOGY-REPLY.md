@@ -350,13 +350,17 @@ parent menu's other items:
 > to implement this here. Amazon, macOS, Windows all implement some version of this."
 > ([Soren, @sorenblank](https://x.com/sorenblank/status/2023214633298039149))
 
-You quoted it the same day ([@OrionReedOne](https://x.com/OrionReedOne)):
+You quoted it the same day ([your post](https://x.com/OrionReedOne/status/2023447781315362936)):
 
 > "I wonder the cumulative time humanity has spent clicking on the wrong items in menus when
 > this would have saved them"
 
+Three people answered you. Soren: "i wonder that too 🤔". Judah: "most places with menus have
+this implemented i believe". Dustin Freeman: "The worst part is this method was invented like
+10-15 years ago." It was invented forty years ago, as the rest of this postscript shows.
+
 Soren's post drew about 12,400 likes, 650 reposts, 169 replies and 77 quotes. The conversation
-around it went three ways (I can't read the replies to yours without an X login):
+around it went three ways:
 
 - **Before and after.** Soren followed up the next day with a side-by-side,
   ["w/o prediction cone" VS "w/ prediction cone"](https://x.com/sorenblank/status/2023607579369500890),
@@ -445,6 +449,24 @@ which I've worked on since 1986, remove the need to guess:
   one they made while the menu was showing, so using the menu is practice for the gesture.
 - In the controlled study Jack Callahan, Mark Weiser, Ben Shneiderman and I ran in 1988, pie
   menus were about 15% faster than linear menus, with a significantly lower error rate.
+
+With respect to Tog and Frank, the developer's memory of Frank tuning his code for direction,
+time and velocity says the most. The safe triangle has to be tuned because it's a guess: the
+computer infers from how you're moving which item you mean, and the inference has
+thresholds. A pie menu's essential mechanism has nothing to tune. Which slice the pointer's
+direction falls in is the choice, and that rule is simple enough to live in the user's head,
+so the user knows exactly how the menu will read a movement and the computer never guesses.
+
+Pie menus do have parameters, but they're polish around that rule, not the rule: how a pie
+near the screen's edge is moved inward and the pointer tracked as if warped, how long the
+pointer must be still before the menu is drawn during mouse-ahead, and when drawing gives
+way to a gesture already under way. Those should be tuned for each application and device.
+None of them changes what a movement means.
+
+The same argument separates pie menus from gesture recognition. A recognizer is a black box:
+where is the line between a "u" and a "v"? A pie menu shows its lines on the screen. That
+makes it more than self-revealing. Its model is one the user can understand, predict and
+trust, and every gesture is a choice the user could have made with the menu showing.
 
 I'm at the start of a new implementation, `@micropolis/pie`, as Svelte 5 components, and I'm
 putting it into the Machine Room, where pies are on the outline's rows, the places menu and
