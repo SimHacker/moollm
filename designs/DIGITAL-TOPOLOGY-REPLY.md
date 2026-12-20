@@ -604,8 +604,8 @@ testing against many more kinds of use. What's published now is a touchstone, no
 finished design, and it looks brutalist: plain lines and text. That's deliberate as far as
 it goes, because the drawing is meant to be skinned and restyled completely by people who
 are better graphic designers than I am. The components are meant to be reused outside the
-Machine Room, and you're welcome to use them, take them apart and tell me what's wrong with
-them.
+Machine Room. They're MIT licensed, so you're welcome to use them, take them apart and tell me
+what's wrong with them.
 
 ## Sources
 
