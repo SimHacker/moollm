@@ -500,6 +500,14 @@ pointer must be still before the menu is drawn during mouse-ahead, and when draw
 way to a gesture already under way. Those should be tuned for each application and device.
 None of them changes what a movement means.
 
+One refinement to the rule itself comes from how people actually point. Labels and icons are
+targets too, and they sit in front of the slices. A long label or a large icon can spill
+across its slice's boundary into the neighbouring wedge; pointing at it chooses its item,
+not the neighbour whose wedge it happens to overlap. People aim at what they can see, and
+expect to get it. So the full rule is still one a user can hold in their head: what you're
+pointing at, if it's a label; otherwise, the slice your direction falls in. The library
+implements it that way: items as drawn are hit first, then the slices.
+
 The same argument separates pie menus from gesture recognition. A recognizer is a black box:
 where is the line between a "u" and a "v"? A pie menu shows its lines on the screen. That
 makes it more than self-revealing. Its model is one the user can understand, predict and
