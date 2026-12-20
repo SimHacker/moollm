@@ -504,7 +504,12 @@ instead, holding the submenu open for about half a second, which rewards moving 
 when people slow down to be careful. Ben Kamens's 2013
 [write-up of Amazon's mega-dropdown](https://bjk5.com/post/44698559168/breaking-down-amazons-mega-dropdown)
 brought Tog's wedge back to the web, and Tog, in its comments, said he was glad to see it
-resurrected and that it is "firmly in the public domain." Soren's post is the same
+resurrected and that it is "firmly in the public domain." Amazon had meanwhile filed a patent
+on its own version, [US9733783B1](https://patents.google.com/patent/US9733783B1/en),
+"Controlling a user interface," on 1 November 2012 (Gareth Farrington, Michael Brundage and Drew
+Stamps; granted 2017), which claims an "enlarged region" built from the pointer and the item
+it left. When that thread turned up the patent, people took it for the origin. The idea is
+twenty-five years older, in Apple's printed guidelines. Soren's post is the same
 rediscovery thirteen years later, and Open UI's native menu element would be the first time
 the web gets it without each site rebuilding it.
 
