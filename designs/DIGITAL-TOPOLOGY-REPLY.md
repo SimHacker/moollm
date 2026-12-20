@@ -398,7 +398,8 @@ out of replaced things is part of where The Sims came from. A family is somethin
 names, histories, relationships and stories, often played over years. Today they can only
 live in the save files of the game they were made in, so leaving the game means leaving
 them. Soul City is the place they can go instead: a family read out of a save, kept as plain
-files in git with its history, and carried across into Paralives, Tiny Life or whatever comes
+files in git with its history, and carried across into Tiny Life, an indie life sim already in
+the family, or whatever comes
 next, without asking the publisher.
 
 ## Why these are one thing
