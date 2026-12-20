@@ -283,7 +283,10 @@ TypeScript module with a command-line wrapper, so programs and agents get the sa
 scraping, pattern recognition, input transformation, state machines, expect scripts,
 testing and benchmarking, and snapshot setup and restore scripts. That's your "applications
 as users of data" one level up: the application's abilities become data too, a module
-anyone can use, not something locked inside its window.
+anyone can use, not something locked inside its window. With as much adapter machinery
+as each case needs, angels can wrap existing software, emulated machines and platform APIs
+alike, in high-level scriptable APIs, generic where possible and specific where they must
+be.
 
 ## Where the hobby model ended up
 
