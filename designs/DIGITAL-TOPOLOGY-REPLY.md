@@ -299,7 +299,8 @@ website serves. Old software that was never meant to be scripted gets a high-lev
 running on an emulated machine with an angel wrapped around it.
 
 The way to make an angel should be to show it what to do. Programming by demonstration
-(Pygmalion, SmallStar, Cypher's Eager and *Watch What I Do*) always stalled on
+(Pygmalion, SmallStar, Cypher's Eager, and Richard Potter's Triggers at Maryland's HCIL,
+which automated Mac applications by reading their pixels) always stalled on
 generalization: turning one recorded run into a program that does the right thing next
 time. A language model can now read a recording together with what was on the screen before
 each action, and propose a readable program: which text is a parameter, what each step waited
