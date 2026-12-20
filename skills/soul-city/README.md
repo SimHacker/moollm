@@ -301,6 +301,16 @@ Hanseatic *kontore*, the Venetian *fondaci*. Each foreign partner got its own co
 waterfront while the host city's own life carried on inland
 ([glossary](GLOSSARY.md#borders-migration-and-standing)).
 
+## Who holds the boundary
+
+Orion Reed's essay "Digital Topology & Economic Power" argues that power attaches to the
+boundaries of digital objects, and that proprietary formats, internalization and the cloud
+moved those boundaries from users to vendors. A Sim's soul is such an object. Soul City keeps
+the boundary with the player: a soul is a directory of plain text in git, its history and
+authorship travel with every clone, and bridges read only files the player already holds.
+The longer reply, covering Will Wright's 1996 talk, what Maxis and EA did with it, moollm and
+the Machine Room: [DIGITAL-TOPOLOGY-REPLY.md](../../designs/DIGITAL-TOPOLOGY-REPLY.md).
+
 ## Where the rest of it lives
 
 The documents in this skill are listed above. Two other bodies of work continue it.

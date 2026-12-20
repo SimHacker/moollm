@@ -115,7 +115,8 @@ recognition.
 
 The Sims let same-sex couples fall in love in 2000, and over 25 years it added marriage,
 gender-fluid options in character creation, top surgery scars and binders. For many players
-it was the first place they could try being who they are. Those characters and the stories
+it was the first place they could try being who they are. In a 2022 Maxis survey of more
+than 18,000 players, 43% identified as LGBTQIA+. Those characters and the stories
 players built around them now sit in a company owned by a state that criminalizes them.
 Nothing has been removed yet. But under your analysis the question isn't whether the new
 owners will be kind. It's who holds the boundary. Today they do: the servers, the formats,
@@ -276,6 +277,41 @@ substrate of TypeScript modules and protocols, with direct access to memory, and
 that decode, encode, import, export, operate on and show live data structures. Soul Angel,
 which carries characters out of games into Soul City, is one of those angels.
 
+## Where the hobby model ended up
+
+Will's hobby model had two halves: collecting things that relate to the last things you
+collected, and data that moves from one game to another. Nelvox's documentary
+["What The Hell Happened to The Sims"](https://www.youtube.com/watch?v=1ih_6OMNGgQ) (17 December 2026; it cites my recording of the
+1998 build that won The Sims its go-ahead) follows what EA did with each. It kept the first
+half and made it bigger: expansions, then stuff packs, a store inside the game, kits and
+creator kits. On 30 November 2026 The Sims 4 had 116 add-ons on Steam, $1,600.84 at full
+price. The second half never came. This year turned your essay into a case study:
+
+- **The marketplace, March 2026.** Approved "makers" sell packs inside the game for Moola, a
+  currency sold only in bundles, which can't be earned by playing, refunded or transferred.
+  Makers get about 30%. A maker pack must be exclusive: it can't be offered anywhere else,
+  free or paid. In 2000 any object file worked in anyone's game and anyone could share it.
+  The documentary: "The only question was who would be adding them and whether you would
+  have to pay. 26 years later, the answer was anyone Electronic Arts approved." The object is
+  still a file on your disk, but only EA may hand it to you.
+- **The Sims Mobile, January 2026.** EA shut it down after seven years. Purchases worked
+  until the last day and leftover currency wasn't refunded. "When the servers went, the house
+  went, and so did everything bought for it." That's your cloud stage, finished.
+- **No Sims 5.** EA's Laura Miele explained that players shouldn't have to start from
+  scratch and give up what they'd created and the content they'd bought, 85 packs over ten
+  years. Accumulated purchases are why the old game can't be allowed to end. When the indie
+  life sim Paralives launched in May, players liked it and stayed anyway: "Their hundreds of
+  dollars of packs were in The Sims 4, and so were their families." That's a switching cost
+  counted in characters.
+- **"A unified ecosystem across games, marketplaces, and social spaces."** That was EA's CEO
+  Andrew Wilson in 2025 on the plan for The Sims. It's the EAML I described above, announced
+  as strategy: portability inside the walled garden.
+
+The documentary ends by noting that the hobby model was Maxis's plan before EA owned it, and
+that "what Electronic Arts did was make it bigger." It made the collecting half bigger and
+left out the half that would let the collection leave. Soul City is that missing half, for
+the families first.
+
 ## Why these are one thing
 
 Will's Dollhouse read a SimCity file. Screen angels work on your data, in the browser and on
@@ -358,9 +394,10 @@ fallen from those guidelines, and I mentioned that the 1987 book illustrated and
 that one subtle feature. Frank told me he was the one who had coded it, and that he was
 touched someone had noticed. (Tog remembers Jim Batson working out the math; a developer who
 was at Apple then remembers Frank in his office tuning it for direction, time and velocity.
-I told the story on Hacker News in
-[2018](https://news.ycombinator.com/item?id=17404778) and
-[2022](https://news.ycombinator.com/item?id=32961306).)
+I transcribed the guidelines' passage and figures on Hacker News in
+[2018](https://news.ycombinator.com/item?id=17404345), and told the story of meeting Frank
+[then](https://news.ycombinator.com/item?id=17404778) and
+[in 2022](https://news.ycombinator.com/item?id=32961306).)
 
 Then it was lost. Tog: "Sadly, the NeXT folks, when coming to Apple, copied Windows, rather
 than the Mac, in designing the hierarchical menu interface for OSX." Windows used a timer
@@ -385,7 +422,13 @@ immediately and unambiguously how it's interpreting it. Ben Shneiderman's defini
 direct manipulation asks for the same thing: "continuous representation of objects of
 interest together with rapid, reversible, and incremental actions and feedback."
 
-The safe triangle is a guess about intent drawn on a map the user can't see. Pie menus,
+Look at the shape of Tog's fix. A wedge with its point at the pointer, opening in the
+direction you're moving, is one slice of a pie menu. The cascading menu draws that slice in
+one direction, toward the submenu, and hides it. Up, down and back are left doing nothing,
+so it uses a quarter of the pie it's already half-built and wastes the other three quarters.
+A pie menu gives every direction its own wedge, and draws them all.
+
+The safe triangle is also a guess about intent drawn on a map the user can't see. Pie menus,
 which I've worked on since 1986, remove the need to guess:
 
 - Choice depends on direction, not distance. Every item is the same short distance from the
@@ -442,4 +485,5 @@ them.
   [EA announcement](https://www.ea.com/id/news/ea-announces-completion-of-acquisition),
   [AP via ABC7](https://abc7.com/post/video-game-giant-electronic-arts-closes-55-billion-go-private-sale-business/19631707/).
 - Jack Callahan, Don Hopkins, Mark Weiser and Ben Shneiderman, "An Empirical Comparison of Pie vs. Linear Menus," CHI 1988; quoted in [skills/pie-menu-design](https://github.com/SimHacker/MicropolisCore/blob/main/skills/pie-menu-design/SKILL.md).
+- nelvox, ["What The Hell Happened to The Sims"](https://www.youtube.com/watch?v=1ih_6OMNGgQ), YouTube, 17 December 2026.
 - [ODNI assessment of the Saudi government's role in Jamal Khashoggi's death](https://www.dni.gov/files/ODNI/documents/assessments/Assessment-Saudi-Gov-Role-in-JK-Death-20210226v2.pdf), 26 February 2021.
