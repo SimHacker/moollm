@@ -416,7 +416,9 @@ around it went three ways:
 All three accept the linear cascading menu and patch it, by hand, in a library, or in the
 browser. The patch is forty years old.
 
-**Tog's wedge, 1986.** Bruce "Tog" Tognazzini specified it for the Macintosh in 1986. He
+### Tog's wedge, 1986
+
+Bruce "Tog" Tognazzini specified it for the Macintosh in 1986. He
 described it in his column
 ["A Quiz Designed to Give You Fitts"](https://www.asktog.com/columns/022DesignedToGiveFitts.html):
 
@@ -431,6 +433,8 @@ first edition of Apple's *Human Interface Guidelines* (1987, page 87;
 "drag delay," which lets the user "drag diagonally from the submenu title into the submenu,
 briefly crossing part of the main menu, without the submenu disappearing."
 
+### Frank Leahy's Menu Manager
+
 My friend Frank Leahy implemented it. He rewrote the Menu Manager for the Mac SE and Mac II.
 We were working together at Current TV years later, complaining about how far Apple had
 fallen from those guidelines, and I mentioned that the 1987 book illustrated and justified
@@ -442,6 +446,8 @@ I transcribed the guidelines' passage and figures on Hacker News in
 [then](https://news.ycombinator.com/item?id=17404778) and
 [in 2022](https://news.ycombinator.com/item?id=32961306).)
 
+### Lost, and found again
+
 Then it was lost. Tog: "Sadly, the NeXT folks, when coming to Apple, copied Windows, rather
 than the Mac, in designing the hierarchical menu interface for OSX." Windows used a timer
 instead, holding the submenu open for about half a second, which rewards moving fast just
@@ -452,7 +458,9 @@ resurrected and that it is "firmly in the public domain." Soren's post is the sa
 rediscovery thirteen years later, and Open UI's native menu element would be the first time
 the web gets it without each site rebuilding it.
 
-**Why it's still the wrong fix.** I made this argument on Hacker News in 2024, in the thread
+### Why it's still the wrong fix
+
+I made this argument on Hacker News in 2024, in the thread
 about Simon Schneegans's Kando pie menus
 ([comment](https://news.ycombinator.com/item?id=39228342)). The safe triangle is a hidden,
 non-standard behaviour. Users can't see where the triangle is, why the submenu stayed open,
@@ -464,6 +472,8 @@ the computer should interpret your gesture in a way you can predict, and show yo
 immediately and unambiguously how it's interpreting it. Ben Shneiderman's definition of
 direct manipulation asks for the same thing: "continuous representation of objects of
 interest together with rapid, reversible, and incremental actions and feedback."
+
+### One slice of a pie
 
 Look at the shape of Tog's fix. A wedge with its point at the pointer, opening in the
 direction you're moving, is one slice of a pie menu. The cascading menu draws that slice in
@@ -488,6 +498,8 @@ which I've worked on since 1986, remove the need to guess:
   one they made while the menu was showing, so using the menu is practice for the gesture.
 - In the controlled study Jack Callahan, Mark Weiser, Ben Shneiderman and I ran in 1988, pie
   menus were about 15% faster than linear menus, with a significantly lower error rate.
+
+### Nothing to tune
 
 With respect to Tog and Frank, the developer's memory of Frank tuning his code for direction,
 time and velocity says the most. The safe triangle has to be tuned because it's a guess: the
@@ -514,6 +526,8 @@ The same argument separates pie menus from gesture recognition. A recognizer is 
 where is the line between a "u" and a "v"? A pie menu shows its lines on the screen. That
 makes it more than self-revealing. Its model is one the user can see, understand, predict
 and trust, and every gesture is a choice the user could have made with the menu showing.
+
+### The new pies, and an invitation to break them
 
 I'm at the start of a new implementation, `@micropolis/pie`, as Svelte 5 components, and I'm
 putting it into the Machine Room, where pies are on the outline's rows, the places menu and
