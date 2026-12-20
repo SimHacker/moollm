@@ -398,7 +398,7 @@ In MOOLLM, everyone can have that intimacy with themselves.
 ## References
 
 ### Primary Sources
-- [Mind Mirror Apple ][ Disk Text](https://donhopkins.com/home/mind-mirror.txt) — Don Hopkins' extraction
+- [Mind Mirror Apple \]\[ Disk Text](https://donhopkins.com/home/mind-mirror.txt) — Don Hopkins' extraction
 - [Mind Mirror Scales JSON](https://donhopkins.com/home/mind-mirror.json) — Structured data
 - [USC Mind Mirror Archive](https://scalar.usc.edu/works/timothy-leary-software/index)
 
