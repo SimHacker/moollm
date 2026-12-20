@@ -299,6 +299,19 @@ more. It's in the Will Wright Show For Food repository under
 [packages/cabinet](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet)
 and runs at [hyperties.org/machine](https://hyperties.org/machine/).
 
+Its attitude is **upcycling**, a word from April and Melody Ayres-Griffiths's Apple ][
+emulator, [microM8](https://paleotronic.com/software/microm8/)
+([Upcycling with microM8](https://www.youtube.com/watch?v=DSnVe0xvkos), KansasFest 2018):
+run the old machine faithfully, with its original software unchanged, and then give it what it
+never had. In microM8 that means 3D graphics, live rewind and a debugger that runs time
+backwards. In the Machine Room it means fast emulators, screen angels, pie menus, guides, and
+bridges that carry characters out to other games. Little Computer People is the first program
+upcycled all the way
+([Upcycling Little Computer People](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/UPCYCLING-LCP.md)),
+and the Machine Room's
+[manifesto](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/MANIFESTO.md#a-federation-of-emulators-after-microm8)
+says what it takes from microM8.
+
 It follows the same rule:
 
 - Disk images and machine snapshots are zip files anyone can download; we host them on the
