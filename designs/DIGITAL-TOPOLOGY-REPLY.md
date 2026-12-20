@@ -332,15 +332,22 @@ price. The second half never came. This year turned your essay into a case study
   years. Accumulated purchases are why the old game can't be allowed to end. When the indie
   life sim Paralives launched in May, players liked it and stayed anyway: "Their hundreds of
   dollars of packs were in The Sims 4, and so were their families." That's a switching cost
-  counted in characters.
+  counted in characters, and it's the one that matters most.
 - **"A unified ecosystem across games, marketplaces, and social spaces."** That was EA's CEO
   Andrew Wilson in 2025 on the plan for The Sims. It's the EAML I described above, announced
   as strategy: portability inside the walled garden.
 
 The documentary ends by noting that the hobby model was Maxis's plan before EA owned it, and
 that "what Electronic Arts did was make it bigger." It made the collecting half bigger and
-left out the half that would let the collection leave. Soul City is that missing half, for
-the families first.
+left out the half that would let the collection leave.
+
+"And so were their families" is the problem Soul City exists to solve. Packs are things you
+bought, and they can stay where you bought them. A family is something you made: people with
+names, histories, relationships and stories, often played over years. Today they can only
+live in the save files of the game they were made in, so leaving the game means leaving
+them. Soul City is the place they can go instead: a family read out of a save, kept as plain
+files in git with its history, and carried across into Paralives, Tiny Life or whatever comes
+next, without asking the publisher.
 
 ## Why these are one thing
 
