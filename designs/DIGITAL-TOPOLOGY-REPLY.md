@@ -281,8 +281,11 @@ Two places where your critique still bites, and what we do about them:
    [play-learn-lift](../skills/play-learn-lift/README.md): play a task by hand with the model,
    learn which parts repeat and come out the same every time, then lift those parts into
    TypeScript or Python scripts (or, lord forbid, Bash scripts), modules and command-line
-   wrappers that run with no model at all. What's left for the model is the judgment, and everything deterministic becomes
-   ordinary code in the repository, which is the most portable interpreter there is.
+   wrappers that run with no model at all. TypeScript is preferred: the same module runs in
+   the page and in Node, and other modules, screen angels and pages can import it and build
+   on it, where a Python or Bash script can only be run from outside. What's left for the
+   model is the judgment, and everything deterministic becomes ordinary code in the
+   repository, which is the most portable interpreter there is.
 
 ## Files are not sufficient: agreed
 
