@@ -277,7 +277,12 @@ Two places where your critique still bites, and what we do about them:
    so the dependency moves from the data to the interpreter. Skills are written as ordinary
    prose that any capable model can follow; moollm runs today in both Cursor and Claude Code.
    The rule is never to depend on one vendor's model in a way another model couldn't pick up
-   from the text alone.
+   from the text alone. And the model's share is meant to shrink. Skills grow by
+   [play-learn-lift](../skills/play-learn-lift/README.md): play a task by hand with the model,
+   learn which parts repeat and come out the same every time, then lift those parts into
+   TypeScript or Python scripts, modules and command-line wrappers that run with no model at
+   all. What's left for the model is the judgment, and everything deterministic becomes
+   ordinary code in the repository, which is the most portable interpreter there is.
 
 ## Files are not sufficient: agreed
 
