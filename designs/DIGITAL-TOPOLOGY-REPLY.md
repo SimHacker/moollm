@@ -188,7 +188,11 @@ it now has to be built into the infrastructure too
 [Soul City](../skills/soul-city/README.md) is a place between games where characters can live
 when the games they came from are gone, and a protocol for moving them across save-file
 borders. It's named after Soul City, North Carolina, the Black-led planned town Floyd
-McKissick founded in 1969, which was killed by political attack and foreclosure
+McKissick founded in 1969. Its surprising ally was Richard Nixon: in 1972 his administration
+made it one of thirteen projects in HUD's New Communities program, with $14 million behind it,
+the first new town in America built with federal backing by a Black-led developer. Senator Jesse
+Helms attacked it for years and forced a federal audit that froze its funding; the audit
+cleared it, but the damage was done, HUD pulled out in 1979, and the town was foreclosed
 ([the namesake](https://github.com/SimHacker/WillWrightShowForFood/blob/main/repo-shows/will-wright-premiere/soul-city-namesake.md)).
 Ours is meant to be impossible to foreclose, because there is no single copy to seize.
 
