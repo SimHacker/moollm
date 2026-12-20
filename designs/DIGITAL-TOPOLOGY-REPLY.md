@@ -279,11 +279,40 @@ argument into the world as a room or a character of its own.
 
 ## Postscript: the time lost to menus
 
-On 16 February 2026 you quoted Soren's video of a web dropdown that finally implements the
-"safe triangle" (a prediction cone that keeps a submenu open while the pointer cuts across
-the parent's other items) and wrote: "I wonder the cumulative time humanity has spent
-clicking on the wrong items in menus when this would have saved them"
-([@OrionReedOne](https://x.com/OrionReedOne)).
+On 16 February 2026 Soren posted a video of a web dropdown menu with a "prediction
+cone/safe triangle," which keeps a submenu open while the pointer cuts diagonally across the
+parent menu's other items:
+
+> "prediction cone/safe triangle — this is something we take so much for granted in modern
+> day native UIs. but it's not the same for most web-based dropdown menus. it took me a while
+> to implement this here. Amazon, macOS, Windows all implement some version of this."
+> ([Soren, @sorenblank](https://x.com/sorenblank/status/2023214633298039149))
+
+You quoted it the same day ([@OrionReedOne](https://x.com/OrionReedOne)):
+
+> "I wonder the cumulative time humanity has spent clicking on the wrong items in menus when
+> this would have saved them"
+
+Soren's post drew about 12,400 likes, 650 reposts, 169 replies and 77 quotes. The conversation
+around it went three ways (I can't read the replies to yours without an X login):
+
+- **Before and after.** Soren followed up the next day with a side-by-side,
+  ["w/o prediction cone" VS "w/ prediction cone"](https://x.com/sorenblank/status/2023607579369500890),
+  and pointed to Linear's write-up of the same technique,
+  ["Invisible details"](https://linear.app/now/invisible-details), as where he started.
+- **Make it native.** Una Kravets quoted it to say that Open UI is
+  [defining a native menu element for the web, with a safe triangle for submenus built in](https://x.com/Una/status/2023802345231155513):
+  "Fingers crossed you'd never have to implement something like this ever again."
+- **Package it.** In the weeks around it, others shipped it as libraries, such as a
+  [zero-dependency TypeScript menu library](https://prediction-cone.pavlusha.me/) with
+  velocity prediction, and a
+  [CSS-only safe triangle](https://ics.media/en/entry/260803/) using `clip-path`.
+
+All three accept the linear cascading menu and patch it, by hand, in a library, or in the
+browser. Amazon's version goes back at least to Ben Kamens's 2013
+[write-up of its mega-dropdown](https://bjk5.com/post/44698559168/breaking-down-amazons-mega-dropdown), and macOS
+has done it for decades. That's a lot of engineering spent keeping a submenu open while the
+pointer gets to it.
 
 The safe triangle repairs a problem that linear cascading menus create. The submenu opens
 off to the side, so the straight path to it crosses other items, and the menu has to guess
