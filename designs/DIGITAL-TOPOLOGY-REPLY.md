@@ -309,21 +309,69 @@ around it went three ways (I can't read the replies to yours without an X login)
   [CSS-only safe triangle](https://ics.media/en/entry/260803/) using `clip-path`.
 
 All three accept the linear cascading menu and patch it, by hand, in a library, or in the
-browser. Amazon's version goes back at least to Ben Kamens's 2013
-[write-up of its mega-dropdown](https://bjk5.com/post/44698559168/breaking-down-amazons-mega-dropdown), and macOS
-has done it for decades. That's a lot of engineering spent keeping a submenu open while the
-pointer gets to it.
+browser. The patch is forty years old.
 
-The safe triangle repairs a problem that linear cascading menus create. The submenu opens
-off to the side, so the straight path to it crosses other items, and the menu has to guess
-whether you're passing through or choosing. Pie menus, which I've worked on since 1986,
-don't have that problem:
+**Tog's wedge, 1986.** Bruce "Tog" Tognazzini specified it for the Macintosh in 1986. He
+described it in his column
+["A Quiz Designed to Give You Fitts"](https://www.asktog.com/columns/022DesignedToGiveFitts.html):
+
+> "When I specified the Mac hierarchical menu algorithm in the mid-'80s, I called for a
+> buffer zone shaped like a <, so that users could make an increasingly-greater error as they
+> neared the hierarchical without fear of jumping to an unwanted menu."
+
+His reason was anatomy. The menu demanded a straight horizontal move, but our forearms are
+"mounted on a pivot we like to call our elbow," so the hand moves in an arc. The
+first edition of Apple's *Human Interface Guidelines* (1987, page 87;
+[Internet Archive](https://archive.org/details/applehumaninterf00appl)) documented it as the
+"drag delay," which lets the user "drag diagonally from the submenu title into the submenu,
+briefly crossing part of the main menu, without the submenu disappearing."
+
+My friend Frank Leahy implemented it. He rewrote the Menu Manager for the Mac SE and Mac II.
+We were working together at Current TV years later, complaining about how far Apple had
+fallen from those guidelines, and I mentioned that the 1987 book illustrated and justified
+that one subtle feature. Frank told me he was the one who had coded it, and that he was
+touched someone had noticed. (Tog remembers Jim Batson working out the math; a developer who
+was at Apple then remembers Frank in his office tuning it for direction, time and velocity.
+I told the story on Hacker News in
+[2018](https://news.ycombinator.com/item?id=17404778) and
+[2022](https://news.ycombinator.com/item?id=32961306).)
+
+Then it was lost. Tog: "Sadly, the NeXT folks, when coming to Apple, copied Windows, rather
+than the Mac, in designing the hierarchical menu interface for OSX." Windows used a timer
+instead, holding the submenu open for about half a second, which rewards moving fast just
+when people slow down to be careful. Ben Kamens's 2013
+[write-up of Amazon's mega-dropdown](https://bjk5.com/post/44698559168/breaking-down-amazons-mega-dropdown)
+brought Tog's wedge back to the web, and Tog, in its comments, said he was glad to see it
+resurrected and that it is "firmly in the public domain." Soren's post is the same
+rediscovery thirteen years later, and Open UI's native menu element would be the first time
+the web gets it without each site rebuilding it.
+
+**Why it's still the wrong fix.** I made this argument on Hacker News in 2024, in the thread
+about Simon Schneegans's Kando pie menus
+([comment](https://news.ycombinator.com/item?id=39228342)). The safe triangle is a hidden,
+non-standard behaviour. Users can't see where the triangle is, why the submenu stayed open,
+or when it will close. It's hard to implement, there's no definition of correct, and getting
+it right takes the kind of user testing Apple did under Tog and nobody does now. So users
+can't count on it, and they're lucky when it works. It violates the
+[Principle of Least Astonishment](https://en.wikipedia.org/wiki/Principle_of_least_astonishment):
+the computer should interpret your gesture in a way you can predict, and show you
+immediately and unambiguously how it's interpreting it. Ben Shneiderman's definition of
+direct manipulation asks for the same thing: "continuous representation of objects of
+interest together with rapid, reversible, and incremental actions and feedback."
+
+The safe triangle is a guess about intent drawn on a map the user can't see. Pie menus,
+which I've worked on since 1986, remove the need to guess:
 
 - Choice depends on direction, not distance. Every item is the same short distance from the
   pointer, and each item's target is a wedge reaching to the edge of the screen, so a small
   movement in the right direction is enough and overshooting costs nothing.
 - A submenu opens centred where the pointer already is. There's no path through other items
   to protect, because there's nothing to travel to.
+- The boundaries are visible. Every slice is drawn, so you can see the line between one
+  choice and the next, and the current slice is lit as you move. Nothing is decided by an
+  invisible zone or a timer.
+- It's reversible. Move back to the centre and nothing is chosen; move into another slice
+  and that one is current instead.
 - Experienced users move before the menu appears (mouse-ahead), and the movement is the same
   one they made while the menu was showing, so using the menu is practice for the gesture.
 - In the controlled study Jack Callahan, Mark Weiser, Ben Shneiderman and I ran in 1988, pie
