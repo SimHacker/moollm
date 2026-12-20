@@ -280,8 +280,8 @@ Two places where your critique still bites, and what we do about them:
    from the text alone. And the model's share is meant to shrink. Skills grow by
    [play-learn-lift](../skills/play-learn-lift/README.md): play a task by hand with the model,
    learn which parts repeat and come out the same every time, then lift those parts into
-   TypeScript or Python scripts, modules and command-line wrappers that run with no model at
-   all. What's left for the model is the judgment, and everything deterministic becomes
+   TypeScript or Python scripts (or, lord forbid, Bash scripts), modules and command-line
+   wrappers that run with no model at all. What's left for the model is the judgment, and everything deterministic becomes
    ordinary code in the repository, which is the most portable interpreter there is.
 
 ## Files are not sufficient: agreed
