@@ -207,12 +207,21 @@ The first bridges go to games whose makers still let players share: Tiny Life fi
 others. Bridges read files the player already holds; they don't break anyone's protection.
 
 Soul City is also what drives the Machine Room: the emulators are there so old characters can
-be read out of the disks they live on, by their own programs, running. The groundwork is in
-place for three of them. A Little Computer Person's record comes out of his house disk and goes
-back into another, on the Apple ][ and the Commodore 64. Timothy Leary's Mind Mirror's saved
-minds are decoded and written back. Wizardry's characters and scenario are read and written
-through the game's own record layout on its Pascal disk
+be read out of the disks they live on, by their own programs, running. Three bridges are
+partly built
 ([the cabinet's Apple ][ bridges](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet/src/apple2)).
+A Little Computer Person's record comes out of his house disk and goes back into another, on
+the Apple ][ and the Commodore 64. Timothy Leary's Mind Mirror's saved minds are decoded and
+written back. Wizardry's characters and scenario are read and written through the game's own
+record layout on its Pascal disk.
+
+Little Computer People is the furthest along: its screen angel already moves him in, talks with
+him and looks after him. The next step is an API the bridge uses to read and write everything
+that makes him who he is, his dog included: the whole record exported, translated to YAML a
+person can read, and imported back so it round-trips unchanged. Every game's characters get
+the same treatment, and Soul City's
+[endosymbiosis](../skills/soul-city/CHARACTER-ENDOSYMBIOSIS.md) is how a soul carries what it
+brought from each game it has lived in.
 Next is Will's Proxi, which already exports to Minecraft: exchanging souls between Proxi and
 Soul City is planned, and I've talked it over with Will, who likes the idea.
 
