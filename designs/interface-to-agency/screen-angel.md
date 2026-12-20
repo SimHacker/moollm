@@ -17,6 +17,13 @@ refined it in Hacker News comments over the following decade
 ([progression](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/sources/hacker-news-progression.md)),
 and named it in 2026.
 
+The name is also generic. Like Microsoft's "wizard," it names a kind of helper, not one
+program, but the opposite kind: a wizard appears, does irreversible magic and leaves, while an
+angel stays, shows its work, can be undone, and serves the user rather than the application's
+maker. There are many, one for each machine, device, operating system, window system,
+application, task or user-made interface, made and edited in the same world as the things they
+help, as HyperLook asked of its tools ([Not one angel](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/README.md#not-one-angel)).
+
 The name places it in a sequence: a screen scraper takes from the screen, a screen reader reads it
 to you, and a screen angel acts on it for you. It is also literally an overlay, transparent and
 above the application.

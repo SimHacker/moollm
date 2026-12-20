@@ -251,9 +251,35 @@ into a network our emulators can run
 It still parsed because it was text that had been emailed around, not a record in somebody's
 database. The 1986 government host table, HOSTS.TXT, survived the same way.
 
+## Screen angels: applications that work for you
+
+You asked for applications to become users of data rather than containers for it. I use
+"screen angel" for the kind of application that's left when you do that. It's a generic term,
+like Microsoft's "wizard," for the opposite kind of helper. A wizard appears, performs magic
+you can't see into or undo, and disappears; MFC's AppWizard wrote your program's skeleton once
+and was gone. An angel stays with you, shows what it's doing, can be undone, and serves your
+needs, not the application's or its company's.
+
+There isn't one. Each machine in the Machine Room has its own: the Apple ][ angel reads the
+screen and types for you, and the SPARCstation's recipes are the same kind of thing. There
+can be angels for input and output devices, operating systems, window systems, applications,
+tasks that cross applications, and interfaces people make themselves. Following HyperCard and
+HyperLook, angels are made and edited in the same world as what they help: build an
+interface or inherit one, then make an angel for it as easily as you made the interface.
+
+The same ecosystem runs on the desktop as a higher-level window manager: an Electron app
+with a full-screen transparent overlay and extensions for screen snapshots and video
+capture ([Screen Angel](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/README.md#not-one-angel)). It works from outside and above applications that give it
+no API, reading their pixels and accessibility trees, which is the first enclosure of your
+essay attacked from the other side. But it comes back to the browser: one programmable
+substrate of TypeScript modules and protocols, with direct access to memory, and modules
+that decode, encode, import, export, operate on and show live data structures. Soul Angel,
+which carries characters out of games into Soul City, is one of those angels.
+
 ## Why these are one thing
 
-Will's Dollhouse read a SimCity file. Soul City holds characters as files that outlive their
+Will's Dollhouse read a SimCity file. Screen angels work on your data, in the browser and on
+the desktop, without owning it. Soul City holds characters as files that outlive their
 games. moollm holds the programs and the history as files in the same repository as the
 work. The Machine Room holds whole computers as files, with their source beside them. Each
 one keeps the boundary you describe on the user's side, and each one uses git so that
