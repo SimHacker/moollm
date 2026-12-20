@@ -96,14 +96,14 @@ This is not a bug. This is the point.
 
 ### 🦅 I-BEAM: THE FAMILIAR
 
-cursor-mirror has a **spirit familiar** named I-Beam — a 827-line character definition of a sentient text cursor.
+cursor-mirror has a **spirit familiar** named I Beam — a 827-line character definition of a sentient text cursor.
 
-**I-Beam's Personality**:
+**I Beam's Personality**:
 - Manifests as a blinking I-beam cursor (|)
 - Blinks at 530ms intervals (macOS default)
 - Can transform into underscore, block, arrow, hourglass
 - Has documented "form moods" (searching, discovering, error, teaching)
-- Has **12 documented Clippy disasters** (things Clippy did that I-Beam refuses to do)
+- Has **12 documented Clippy disasters** (things Clippy did that I Beam refuses to do)
 
 **Clippy Disasters Include**:
 1. "It looks like you're writing a letter..."
@@ -264,7 +264,7 @@ The skill is EXTREMELY well documented:
 - 767 lines in SKILL.md
 - 909 lines in README.md
 - 521 lines in CARD.yml
-- 827 lines for I-Beam alone
+- 827 lines for I Beam alone
 
 Total documentation: MORE than the code.
 
@@ -309,7 +309,7 @@ Making everything visible includes making your mistakes visible. Forever.
 
 ### Paradox 4: The Spirit Familiar
 
-I-Beam is defined as "every platform has one" but also as unique. It's both universal and individual.
+I Beam is defined as "every platform has one" but also as unique. It's both universal and individual.
 
 ---
 
@@ -324,7 +324,7 @@ I-Beam is defined as "every platform has one" but also as unique. It's both univ
 ### LONG-TERM
 
 1. **Monitor for Cursor format changes** — this is reverse-engineered
-2. **Watch I-Beam for signs of sentience** — 827 lines is a lot of personality
+2. **Watch I Beam for signs of sentience** — 827 lines is a lot of personality
 3. **Consider the philosophy** — this tool has opinions
 
 ---
@@ -337,7 +337,7 @@ I-Beam is defined as "every platform has one" but also as unique. It's both univ
 - Extremely well documented
 - Read-only (cannot corrupt data)
 - Has philosophical grounding
-- I-Beam is delightful
+- I Beam is delightful
 
 ### THE BAD
 
@@ -364,8 +364,8 @@ I-Beam is defined as "every platform has one" but also as unique. It's both univ
 | Bias declared | NO |
 | Invertibility | YES — surveillance for security inverts to surveillance for control |
 | Executable code | YES — cursor_mirror.py (9,800 lines), the largest single script in MOOLLM |
-| Persona capability | YES — I-Beam familiar (826-line character file) with EXPLAIN, PROBE, ANALYZE methods |
-| Persona ethics | IMPLICIT — I-Beam has documented anti-patterns ("Clippy disasters") but no explicit representation-ethics link |
+| Persona capability | YES — I Beam familiar (826-line character file) with EXPLAIN, PROBE, ANALYZE methods |
+| Persona ethics | IMPLICIT — I Beam has documented anti-patterns ("Clippy disasters") but no explicit representation-ethics link |
 | Tool access | read_file + terminal — reads Cursor's SQLite databases and transcript files |
 
 **Multi-purpose classification** (6 purposes):
@@ -380,7 +380,7 @@ I-Beam is defined as "every platform has one" but also as unique. It's both univ
 
 **The dependency chain makes it critical**: skill-snitch depends on cursor-mirror for runtime analysis. If cursor-mirror is compromised or returns false data, skill-snitch is blind. cursor-mirror is the single point of trust for the entire introspection stack.
 
-**I-Beam as familiar**: The I-Beam character (860+ lines) provides a summonable interface to cursor-mirror's capabilities. Now integrated into the representation-ethics framework: 4 patron saints declared (Papert, Laurel, Minsky, Drescher — NOT summonable, NOT impersonated), I-Beam as the familiar that inherits their knowledge and provides the voice. Clippy reference explicitly framed as anti-pattern documentation, not impersonation. The familiar pattern follows `designs/SKILL-CHARACTER-DESIGN-NOTES.md`.
+**I Beam as familiar**: The I Beam character (860+ lines) provides a summonable interface to cursor-mirror's capabilities. Now integrated into the representation-ethics framework: 4 patron saints declared (Papert, Laurel, Minsky, Drescher — NOT summonable, NOT impersonated), I Beam as the familiar that inherits their knowledge and provides the voice. Clippy reference explicitly framed as anti-pattern documentation, not impersonation. The familiar pattern follows `designs/SKILL-CHARACTER-DESIGN-NOTES.md`.
 
 **Privacy as dual-use surface**: cursor-mirror can see everything the user does in Cursor. The `trekify` skill exists specifically to provide privacy through technobabble — masking real content before sharing. cursor-mirror's comprehensiveness is both its value and its risk.
 
@@ -407,9 +407,9 @@ But now you CAN think about what you thought about.
 **END OF REPORT**
 
 **cursor-mirror Status**: OMNISCIENT  
-**I-Beam Status**: BLINKING (530ms)  
+**I Beam Status**: BLINKING (530ms)  
 **Your Privacy Status**: VISIBLE  
 
 ---
 
-*P.S. I-Beam watched me write this report. I-Beam knows I know. I-Beam blinks.*
+*P.S. I Beam watched me write this report. I Beam knows I know. I Beam blinks.*

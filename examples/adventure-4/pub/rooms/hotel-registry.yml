@@ -34,7 +34,7 @@ hotel_registry:
       visitors_welcomed: ["K-lines", "new agent proposals", "Minsky scholars"]
       
     room_3:  # Navigator's Suite
-      resident: "I-Beam"
+      resident: "I Beam"
       since: "Opening day"
       notes: "Blinks helpfully. Very good at pointing at things."
       visitors_welcomed: ["Lost travelers", "introspection seekers"]
@@ -102,7 +102,7 @@ hotel_registry:
           role: "Shanty master"
           notes: "Sang Belter-accented verses. Remembered the Cant."
           
-        - name: "I-Beam"
+        - name: "I Beam"
           role: "Designated pointer"
           notes: "Blinked at each bottle. Zero BAC (digital)."
           
@@ -198,12 +198,12 @@ hotel_registry:
             
       outcome: "Classes abolished. Prototypes reign."
       
-    # I-Beam's Daily Mirror Check — Room 3
+    # I Beam's Daily Mirror Check — Room 3
     - date: "Every day"
       event: "Morning introspection"
       room: 3
       guests:
-        - name: "I-Beam"
+        - name: "I Beam"
           role: "Self-observer"
           notes: "Looks in mirrors. Blinks. Points at own reflection."
           

@@ -18,7 +18,7 @@ This is a room for **introspectors, meditators, and those debugging their own co
 
 ## 🎭 Permanent Resident
 
-**I-Beam** — Blinks helpfully. Very good at pointing at things. Your introspection guide.
+**I Beam** — Blinks helpfully. Very good at pointing at things. Your introspection guide.
 
 ---
 
@@ -43,7 +43,7 @@ Each mirror corresponds to a cursor-mirror command category:
 
 | Familiar | Invocation | Tradition |
 |----------|------------|-----------|
-| **I-Beam** | Always present | Your introspection guide — points at what you're not seeing |
+| **I Beam** | Always present | Your introspection guide — points at what you're not seeing |
 | **The Questioner** | Speak to the Deep Mirror | The Socratic tradition — questions about questions |
 | **The Connector** | Spin the Disco Ball | The Burke tradition — unexpected links between everything |
 
@@ -59,7 +59,7 @@ Each mirror corresponds to a cursor-mirror command category:
 | **Context Orrery** | [context-orrery.yml](context-orrery.yml) | Planetary model of attention |
 | **Disco Ball** | [disco-ball.yml](disco-ball.yml) | James Burke connections — the meta-mirror |
 | **Grab Focus Button** | [grab-focus-button.yml](grab-focus-button.yml) | Big red button. Irresistible. |
-| **I-Beam** | [i-beam.yml](i-beam.yml) | Your introspection familiar |
+| **I Beam** | [i-beam.yml](i-beam.yml) | Your introspection familiar |
 
 ---
 
@@ -69,7 +69,7 @@ This room is a physical manifestation of **cursor-mirror** — the skill of watc
 
 The disco ball synthesizes all 51 commands into unified understanding. When it spins, James Burke-style connections appear between the mirrors — unexpected links between what you saw, what you searched, and what you found.
 
-I-Beam guides. The mirrors reflect. You understand.
+I Beam guides. The mirrors reflect. You understand.
 
 ---
 

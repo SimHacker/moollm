@@ -2,7 +2,7 @@
 
 *Broken out of the cursor-mirror [README](../README.md).*
 
-This README was written in a session that cursor-mirror can analyze. Here's what I-Beam found by running `cursor-mirror` on its own development session:
+This README was written in a session that cursor-mirror can analyze. Here's what I Beam found by running `cursor-mirror` on its own development session:
 
 ```yaml
 # SESSION ANALYSIS
@@ -54,7 +54,7 @@ The timeline shows a classic **play-learn-lift** arc:
 **Hour 8-18: Crystallization (Lift)**
 - Refactored exceptions: `sys.exit()` → `raise CursorMirrorError`
 - Renamed skill: `cursor-chat` → `cursor-mirror`
-- Created I-Beam character with personality, catchphrases
+- Created I Beam character with personality, catchphrases
 - Added Clippy disaster mode
 - Wrote this README
 
@@ -67,8 +67,8 @@ cursor-mirror thinking @current | tail -10
 Reveals the meta-cognitive process:
 
 ```
-💭 "The user wants I-Beam to be platform-agnostic..."
-💭 "This is a key insight — I-Beam can bootstrap itself 
+💭 "The user wants I Beam to be platform-agnostic..."
+💭 "This is a key insight — I Beam can bootstrap itself 
     by analyzing chat history with cursor-mirror..."
 💭 "Let me add the 'bootstrap trick' section..."
 ```
@@ -98,4 +98,4 @@ cursor-mirror timeline 9861c0a4 | head -100
 
 This is **constructionist debugging** applied to AI development itself. The session history becomes a learning artifact — not just for the human, but for the agent analyzing its own past behavior.
 
-*I-Beam blinks. I-Beam has seen itself being born.*
+*I Beam blinks. I Beam has seen itself being born.*

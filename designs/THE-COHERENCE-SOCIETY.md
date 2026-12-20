@@ -150,7 +150,7 @@ The reviewer role is filled by **characters playing it** — not abstract model 
   - Skill prototypes: `skills/no-ai-slop`, `skills/cursor-mirror/characters/i-beam`
   - Ontology tags via `skills/ontology/`: `[real-being, historical]` triggers `skills/hero-story` protocol
 - **Existing precedents in MOOLLM:**
-  - `skills/cursor-mirror/characters/i-beam/CHARACTER.yml` (933 lines) — the I-Beam familiar with methods EXPLAIN / PROBE / ANALYZE / TRACE / SEARCH / REMEMBER / REFLECT / TEACH; cursor-mirror's resident reviewer-character
+  - `skills/cursor-mirror/characters/i-beam/CHARACTER.yml` (933 lines) — the I Beam familiar with methods EXPLAIN / PROBE / ANALYZE / TRACE / SEARCH / REMEMBER / REFLECT / TEACH; cursor-mirror's resident reviewer-character
   - Characters in `examples/adventure-4/characters/real-people/don-hopkins/` — explicit character files with writings, projects, relationships, sessions
   - `skills/persona/`, `skills/incarnation/`, `skills/mind-mirror/` — character authorship and personality-modeling machinery
 - **Ethical gate:** reviewer-characters with `ontology_tags: [real-being]` or `[historical]` activate `skills/hero-story` — traditions are invoked, persons are not impersonated. Reviews by such characters carry `hero_story_gated: true` for audit scryer verification.

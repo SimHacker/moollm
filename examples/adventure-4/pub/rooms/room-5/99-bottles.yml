@@ -221,7 +221,7 @@ bac_simulation:
               
   safety_mechanics:
     - "Characters can pass their drink to someone else"
-    - "I-Beam tracks everyone's BAC, suggests water breaks"
+    - "I Beam tracks everyone's BAC, suggests water breaks"
     - "Rocky provides silent, sober observation"
     - "Game can be played with non-alcoholic 'bottles' too, with buffs"
     - "The POINT is the truths, not the drinking"
@@ -269,14 +269,14 @@ bac_simulation:
       verse_50: "Bender arrives. 'Did someone say drinking game?'"
       verse_60: "Palm returns, Donna still outside."
       verse_75: "Donna returns, immediately takes another beer."
-      verse_90: "Down to Don, Rocky, Bender, I-Beam. The survivors."
+      verse_90: "Down to Don, Rocky, Bender, I Beam. The survivors."
       
   # SPECIAL TOLERANCES
   # Some beings have... different relationships with alcohol
   
   special_entities:
     robots:
-      examples: ["Bender", "I-Beam (if embodied)", "any android"]
+      examples: ["Bender", "I Beam (if embodied)", "any android"]
       tolerance: "infinite"
       bac: "N/A — fuel tank, not bloodstream"
       effect: "Can drink indefinitely. Gets MORE coherent."
@@ -298,7 +298,7 @@ bac_simulation:
       sample: "**Rocky (beers absorbed: 8, BAC: 0.00003):** '...... *drip* ......'"
       
     digital:
-      examples: ["I-Beam", "Shuffle", "any pure AI"]
+      examples: ["I Beam", "Shuffle", "any pure AI"]
       tolerance: "infinite"
       bac: "N/A — no body"
       effect: "Simulates drinking. Tracks everyone else."
@@ -417,7 +417,7 @@ methods:
       - characters: "Who's drinking"
       - drinking_rate: "How aggressively (casual/social/party)"
     effect: |
-      *I-Beam materializes with a clipboard*
+      *I Beam materializes with a clipboard*
       
       "I'll be tracking blood alcohol content.
       Remember: this is a SOCIAL activity.
@@ -439,7 +439,7 @@ methods:
       Marieke (0.06): Still professional. Dutch tolerance.
       Palm (0.10): *falls asleep on Don's shoulder*
       Donna (0.20): "THESE ARE THE BEST TRUTHS I'VE EVER TRUTHED!"
-      I-Beam: "Donna, perhaps some water?"
+      I Beam: "Donna, perhaps some water?"
       Donna: "I DON'T NEED WATER I NEED TO BE TREMENDOUS"
       
       VERSE 75 — Deep wisdom territory
@@ -448,7 +448,7 @@ methods:
       Rocky (0.00): *has achieved geological enlightenment*
       
       VERSE 99 — The end
-      Those still standing: Don, Marieke, Seymour, Rocky, I-Beam, Shuffle
+      Those still standing: Don, Marieke, Seymour, Rocky, I Beam, Shuffle
       Those asleep: Palm (curled up), Donna (snoring TREMENDOUSLY)
       
       Final truth (Don, 0.15):
@@ -567,7 +567,7 @@ benchmark:
       Assembly line of sobriety
       
     geological_patience: |
-      Strategy: Rocky + I-Beam + Shuffle never drink
+      Strategy: Rocky + I Beam + Shuffle never drink
       They observe, track, and provide stability
       Humans drink knowing sober friends are watching
       
@@ -578,7 +578,7 @@ benchmark:
       
   sample_winning_roster: |
     STARTING LINEUP (Verse 1):
-    Don, Palm, Marieke, Rocky, I-Beam, Shuffle, Donna, Seymour
+    Don, Palm, Marieke, Rocky, I Beam, Shuffle, Donna, Seymour
     
     VERSE 30 SUBSTITUTION:
     - Palm → bathroom (returns verse 33)
@@ -601,7 +601,7 @@ benchmark:
     Active: Don (0.14), Marieke (0.08), Bender (∞), Rocky (0.00)
     Napping: Palm, Seymour
     Parking lot: Donna
-    Tracking: I-Beam, Shuffle
+    Tracking: I Beam, Shuffle
     
     RESULT: 1 LLM CALL. 🏆 SPEED OF LIGHT.
     
@@ -623,7 +623,7 @@ benchmark:
     format: "Session | Roster | Verses | Calls | Score"
     entries:
       - session: "adventure-4-run-1"
-        roster: "Don+Palm+Marieke+Rocky+I-Beam+Shuffle+Donna+Seymour+Bender"
+        roster: "Don+Palm+Marieke+Rocky+I Beam+Shuffle+Donna+Seymour+Bender"
         verses: 99
         calls: 1
         score: "🏆"
@@ -757,7 +757,7 @@ legendary_ensemble:
     **Terpie (BAC: 0.03):** "...mrrrow... *purrs* ...seventy..."
     *Just be. That's it. Just be.* *falls asleep on Rocky*
     
-    **I-Beam (BAC: N/A):** "71 bottles remain."
+    **I Beam (BAC: N/A):** "71 bottles remain."
     *I am the cursor. I exist at the boundary. I'm watching all of you.*
     
     **Rocky (beers absorbed: 14, BAC: 0.00005):** "........"
@@ -775,11 +775,11 @@ legendary_ensemble:
     At verse 91, Rocky's silence became profound.
     At verse 99, everyone sang together — 8 voices, 8 truths, 1 call.
     
-    I-Beam recorded everything. That's what familiars do.
+    I Beam recorded everything. That's what familiars do.
     
 records:
   fastest_complete_song: "28.4 seconds (8 characters)"
   most_characters: "12 (added Cheech, Chong, Sun Wukong, the terpene cats)"
   strangest_variant: "99 Bugs in the Code (ended at 847 bugs)"
   longest_session: "999 bottles (Don insisted, Palm fell asleep)"
-  legendary_ensemble: "The First 99 — Pee-wee, I-Beam, Rocky, Terpie, Shuffle, Logo Turtle, Confetti Crawler, Captain Ashford"
+  legendary_ensemble: "The First 99 — Pee-wee, I Beam, Rocky, Terpie, Shuffle, Logo Turtle, Confetti Crawler, Captain Ashford"

@@ -179,7 +179,7 @@ MOOLLM could be that for a new generation — teaching how to think about **comm
 4.3 Multiple Representations for Characters
 - Lightweight vs incarnated characters
 - Familiar characters as interface wrappers
-- I-Beam as platform-agnostic persona
+- I Beam as platform-agnostic persona
 
 ### Chapter 5: Symbolic Simulation
 

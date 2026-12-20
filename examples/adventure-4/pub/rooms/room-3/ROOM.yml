@@ -1,6 +1,6 @@
 # Room 3 — The Navigator's Suite (East)
 # Theme: Introspection — seeing yourself think
-# Contains: 8 mirrors (one per cursor-mirror category) + disco ball + I-Beam
+# Contains: 8 mirrors (one per cursor-mirror category) + disco ball + I Beam
 
 name: "The Navigator's Suite"
 id: room-3
@@ -57,7 +57,7 @@ mirror_gallery:
   - mirrors.yml          # All 8 categorical mirrors defined here
   
 agents:
-  - i-beam.yml           # Summonable introspection familiar — say "I-Beam" to invoke
+  - i-beam.yml           # Summonable introspection familiar — say "I Beam" to invoke
     
 furniture:
   bed:
@@ -100,4 +100,4 @@ skill_integration: |
   🖼️ → images, image-path, image-info, image-gallery
   
   The disco ball synthesizes all 51 commands into unified understanding.
-  I-Beam is the guide who interprets what the mirrors show.
+  I Beam is the guide who interprets what the mirrors show.

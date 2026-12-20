@@ -42,7 +42,7 @@ All canonical reverse-engineered and reference material lives **inside this skil
 |----------|----------|
 | **CARD.yml, SKILL.md, README.md, GLANCE.yml** | Skill interface and protocol. |
 | **scripts/cursor_mirror.py** | CLI; 73 commands. |
-| **templates/**, **examples/**, **characters/** | Config templates, patterns, I-Beam character. |
+| **templates/**, **examples/**, **characters/** | Config templates, patterns, I Beam character. |
 
 ---
 

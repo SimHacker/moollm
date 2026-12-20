@@ -32,7 +32,7 @@ Transform "99 Bottles of Beer on the Wall" into a **multi-agent simulation bench
 ### 🎭 The Ensemble
 8 MOOLLM characters:
 - 🎀 Pee-wee Herman — Secret word "MOOLLM"
-- ▎ I-Beam — Digital narrator
+- ▎ I Beam — Digital narrator
 - 🪨 Rocky — 45,000 kg geological patience
 - 🐱 Terpie — Mellow cat dad
 - 🃏 Shuffle — Conducts with card baton

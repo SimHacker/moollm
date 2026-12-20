@@ -45,7 +45,7 @@ Everyone comes to Rocky. Cats pile on him in the sunlit hothouse. Dogs gather ar
 
 Eight images capture this gravitational pull:
 
-The Exhaustive Party puts everyone in frame — Pee-wee, I-Beam, Logo Turtle, Shuffle, Terpie, Confetti Crawler, Captain Ashford. The Rain Monolith reimagines Rocky as a Kubrick obelisk meets Blade Runner atmosphere. The Group Hug Selfie shows everyone squeezing in, photographed by Selfie who is never in their own photos. And Puppies Playing Poker — eight puppies in classic Coolidge composition, Rocky as the table, Pepper perched on Goliath's massive head.
+The Exhaustive Party puts everyone in frame — Pee-wee, I Beam, Logo Turtle, Shuffle, Terpie, Confetti Crawler, Captain Ashford. The Rain Monolith reimagines Rocky as a Kubrick obelisk meets Blade Runner atmosphere. The Group Hug Selfie shows everyone squeezing in, photographed by Selfie who is never in their own photos. And Puppies Playing Poker — eight puppies in classic Coolidge composition, Rocky as the table, Pepper perched on Goliath's massive head.
 
 Rocky is the center. Rocky is always the center.
 

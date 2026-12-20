@@ -54,7 +54,7 @@ flowchart TB
 |------|------|-------|-------|----------|
 | [1](room-1/) | **Constructionist Suite** | Papert, Logo, build to learn | 🐢 | Logo Turtle |
 | [2](room-2/) | **Society Suite** | Minsky, agents, K-lines | 🧠 | Agent Parliament |
-| [3](room-3/) | **Navigator's Suite** | Introspection, cursor-mirror | 🔍 | I-Beam |
+| [3](room-3/) | **Navigator's Suite** | Introspection, cursor-mirror | 🔍 | I Beam |
 | [4](room-4/) | **Garden Conservatory** | Rocky, YAML Jazz orchids | 🌿 | Rocky |
 | [5](room-5/) | **Speed of Light Suite** | Many turns, one call | ⚡ | Shuffle |
 | [6](room-6/) | **YAML Jazz Suite** | Structure with soul | 🎷 | Jazz Typewriter |

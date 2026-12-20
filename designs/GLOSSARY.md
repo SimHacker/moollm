@@ -266,7 +266,7 @@ expiration date, including these. By the time you read this, that's the
 treadmill working.
 
 One licensed use survives, on a technicality:
-[**I-Beam**](../skills/cursor-mirror/characters/i-beam/) is load-bearing, and
+[**I Beam**](../skills/cursor-mirror/characters/i-beam/) is load-bearing, and
 that isn't a metaphor — an I-beam is what the metaphor was borrowed from. The
 treadmill runs on referents transferring their stink to words, and a literal
 load path has no stink; nobody has ever needed a fresher word for a girder. The

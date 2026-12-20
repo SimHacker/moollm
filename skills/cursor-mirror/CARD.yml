@@ -298,7 +298,7 @@ files:
   core:
     - CARD.yml       # This file — sniffable interface
     - SKILL.md       # Full protocol, command reference, K-REF format
-    - README.md      # Landing page for humans, I-Beam familiar docs
+    - README.md      # Landing page for humans, I Beam familiar docs
     
   # Scripts directory
   scripts/:

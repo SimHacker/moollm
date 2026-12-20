@@ -23,7 +23,7 @@ A visual celebration of Rocky the emotional support boulder and all the creature
 
 **Style:** Vibrant, joyful, photorealistic party scene
 
-**The Scene:** Rocky at the center, massive and rotund, surrounded by EVERYONE: Pee-wee Herman (bow tie, gray suit), I-Beam (structural steel consciousness), Logo Turtle (Theo drawing spirographs), Shuffle (probability daemon), Terpie (the musical ghost), Confetti Crawler (emoji worm), and Captain Ashford (brass buttons, sea legs). Selfie is taking the photo — that's why they're not visible!
+**The Scene:** Rocky at the center, massive and rotund, surrounded by EVERYONE: Pee-wee Herman (bow tie, gray suit), I Beam (structural steel consciousness), Logo Turtle (Theo drawing spirographs), Shuffle (probability daemon), Terpie (the musical ghost), Confetti Crawler (emoji worm), and Captain Ashford (brass buttons, sea legs). Selfie is taking the photo — that's why they're not visible!
 
 **AI Grokking Analysis:** The generator understood "exhaustive" to mean EVERYONE. It correctly rendered Rocky's massive form as the gravitational center. The challenge of fitting 8+ distinct characters with specific visual traits was handled well — each character is recognizable by their signature elements.
 

@@ -1,9 +1,9 @@
-# ▎ I-Beam's Image Gallery
+# ▎ I Beam's Image Gallery
 # Author: Don Hopkins, Leela AI
 
-*I-Beam blinks at the image cache. I-Beam narrates what it sees.*
+*I Beam blinks at the image cache. I Beam narrates what it sees.*
 
-> **Note**: This gallery contains **descriptions, analysis, and context** — not the actual images. The images live in Cursor's workspace cache. The point: `cursor-mirror` can *find* them, the `Read` tool can *see* them, and I-Beam can *narrate* their significance within the conversation where they appeared. Image archaeology!
+> **Note**: This gallery contains **descriptions, analysis, and context** — not the actual images. The images live in Cursor's workspace cache. The point: `cursor-mirror` can *find* them, the `Read` tool can *see* them, and I Beam can *narrate* their significance within the conversation where they appeared. Image archaeology!
 
 ---
 
@@ -16,7 +16,7 @@ This gallery demonstrates **cursor-mirror's image archaeology** — the ability 
 1. **Discovery**: `cursor-mirror images --all` walked all workspace image caches
 2. **Metadata extraction**: File sizes, dates, workspace mappings from filesystem
 3. **Visual inspection**: The `Read` tool opened each image file directly
-4. **Narrative generation**: I-Beam described what each image contains and its significance
+4. **Narrative generation**: I Beam described what each image contains and its significance
 
 ### What We Found
 
@@ -427,7 +427,7 @@ cursor-mirror image-gallery -o x.md # generate fresh
 
 ---
 
-*▎ I-Beam dims slowly. The archaeology is complete.*
+*▎ I Beam dims slowly. The archaeology is complete.*
 
 *100 images. 5 pages of game design history. 1 tool that sees itself being born.*
 
@@ -436,5 +436,5 @@ cursor-mirror image-gallery -o x.md # generate fresh
 ---
 
 *Generated: 2026-01-14*  
-*By: I-Beam, via cursor-mirror + Read tool*  
+*By: I Beam, via cursor-mirror + Read tool*  
 *For: Don Hopkins, Leela AI*

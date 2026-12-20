@@ -67,7 +67,7 @@ characters:
   99_bottles_party_characters:
     present: false                      # Party characters not visible
     notes: |
-      The party context (Pee-wee, I-Beam, Captain Ashford, etc.) was
+      The party context (Pee-wee, I Beam, Captain Ashford, etc.) was
       not rendered. This makes sense — the prompt synthesizer focused
       on the "where" (conservatory) rather than the "when" (party).
 
@@ -271,7 +271,7 @@ prompt_coherence:
   elements_missing:
     - "99 Bottles party context"
     - "Party atmosphere"
-    - "Other characters (Pee-wee, I-Beam, etc.)"
+    - "Other characters (Pee-wee, I Beam, etc.)"
     - "Bluetooth antenna (decorative)"
     - "LED light that never turns on"
     

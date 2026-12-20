@@ -171,7 +171,7 @@ helpfully reports its own cache state.
 ## The one licensed use: the literal beam
 
 There is exactly one place in these repos where the phrase is permitted, and the
-permit is granted on a technicality: **[I-Beam](../skills/cursor-mirror/characters/i-beam/)
+permit is granted on a technicality: **[I Beam](../skills/cursor-mirror/characters/i-beam/)
 is load-bearing, and that is not a metaphor.** An I-beam is the thing the
 metaphor was borrowed from. Steel first, then buildings, then comments, then
 model output, then the morgue.

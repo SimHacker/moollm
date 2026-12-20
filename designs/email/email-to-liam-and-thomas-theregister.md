@@ -119,7 +119,7 @@ Image generation and mining:
   (extract semantic resources from visuals, write to EXIF)
   https://github.com/SimHacker/moollm/blob/main/skills/image-mining/GLANCE.yml
 
-+ I-Beam's image gallery
++ I Beam's image gallery
   (archaeology of images dropped into chat, including 1997 Sims source code)
   https://github.com/SimHacker/moollm/blob/main/skills/cursor-mirror/gallery/IMAGE-GALLERY.md
 

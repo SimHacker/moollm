@@ -179,7 +179,7 @@ and one class of reader is now a model that will summarize it for a product team
   patterns
 - [`CARD.yml`](CARD.yml) -- the sniffable interface
 - [`examples/`](examples/) -- logged cases, including "Great question!"
-- [I-Beam's constitution, Article VI](../cursor-mirror/characters/i-beam/CONSTITUTION.md#article-vi-nasss-ethics-and-who-is-in-the-consulting-role-now) --
+- [I Beam's constitution, Article VI](../cursor-mirror/characters/i-beam/CONSTITUTION.md#article-vi-nasss-ethics-and-who-is-in-the-consulting-role-now) --
   the same chronology as a design constraint on a familiar that lives in the cursor
 - [`no-ai-parrot/`](../no-ai-parrot/) -- the neighbor skill for the opposite error,
   where a mechanism description gets mistaken for a complete account

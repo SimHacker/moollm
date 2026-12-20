@@ -345,4 +345,4 @@ agent:
       
     i_beam:
       bond: 0.8
-      note: "I-Beam tracks the game state. Shuffle provides the entropy."
+      note: "I Beam tracks the game state. Shuffle provides the entropy."

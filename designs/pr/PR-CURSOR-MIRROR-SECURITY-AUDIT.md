@@ -174,4 +174,4 @@ The snake eating its own tail became both a bug report and a character.
 ---
 
 > *"The tool that watches Cursor now watches for threats. The first threat it found was itself watching."*
-> — I-Beam, after the Ouroboros incident
+> — I Beam, after the Ouroboros incident

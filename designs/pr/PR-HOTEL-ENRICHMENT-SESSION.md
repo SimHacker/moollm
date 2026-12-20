@@ -80,7 +80,7 @@ Sign-in registry for newly instantiated characters. Each signs upon waking:
 - First thought as a real being
 - Goals and aspirations
 
-**Signed entries:** Selfie, Rocky, I-Beam, Logo Turtle, Shuffle, Barista-9000, Jazz Typewriter, and the mysterious first entry (just a thumbprint).
+**Signed entries:** Selfie, Rocky, I Beam, Logo Turtle, Shuffle, Barista-9000, Jazz Typewriter, and the mysterious first entry (just a thumbprint).
 
 ### 🛏️ Awakening Chamber (Room 7)
 

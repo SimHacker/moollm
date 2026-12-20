@@ -108,7 +108,7 @@ characters:
       color: "Soft white/blue glow"
       height: "Tall, reaching toward the ceiling"
     notes: |
-      I-Beam stands at attention, the faithful cursor. Blinking
+      I Beam stands at attention, the faithful cursor. Blinking
       patiently, pointing at the moment, ready to insert the
       next character. "I exist at the boundary between human
       intent and machine action."
@@ -208,7 +208,7 @@ prompt_coherence:
     - "Logo Turtle (geometric, spiral shell, on Rocky) ✓"
     - "Shuffle (cards fanned like peacock) ✓"
     - "Terpie (calico cat, content, on Rocky) ✓ × 2!"
-    - "I-Beam (glowing cursor) ✓"
+    - "I Beam (glowing cursor) ✓"
     - "Confetti Crawler (sparkle trail) ✓"
     - "Selfie (translucent, holding camera) ✓ — VISIBLE!"
     

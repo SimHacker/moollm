@@ -339,7 +339,7 @@ seeds:
     integration: |
       This seed connects the Conservatory to Room 3's mirrors.
       The Disco Ball of Connections can illuminate these patterns.
-      I-Beam can narrate the tree's growth.
+      I Beam can narrate the tree's growth.
       
   mirror_seed:
     name: "Mirror Seed"

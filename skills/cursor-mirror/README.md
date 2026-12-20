@@ -188,19 +188,19 @@ feeds back into Cursor and benefits its users, including us.
 | "Can I recover that chat?" | `export-chat @1 --yaml` → full transcript |
 | "What did I do last night?" | `grep`, `thinking`, `tools` → write it up as a skill |
 
-## I-Beam: Ask Those Questions in Chat
+## I Beam: Ask Those Questions in Chat
 
 You don't have to learn the commands. cursor-mirror is integrated into the
-MOOLLM adventure universe through **[I-Beam](characters/i-beam/README.md)** — a character
+MOOLLM adventure universe through **[I Beam](characters/i-beam/README.md)** — a character
 (a tall, blinking text cursor embodied; every platform has one) who provides
-the natural-language interface. Nobody anthropomorphizes I-Beam, because
-I-Beam is just a cursor. That you can talk to. And that talks back. And that
+the natural-language interface. Nobody anthropomorphizes I Beam, because
+I Beam is just a cursor. That you can talk to. And that talks back. And that
 can change the world. Ask the left column of that table in plain
-chat, and I-Beam performs the right column for you: composing the queries,
+chat, and I Beam performs the right column for you: composing the queries,
 eliding the boring, highlighting what matters, and remembering your goals
 across questions.
 
-I-Beam has a personality and is the **anti-Clippy** — more trippy than
+I Beam has a personality and is the **anti-Clippy** — more trippy than
 Clippy: it never interrupts, it
 only answers when summoned, and it shows its work — every answer comes with
 the commands it ran, so you learn the CLI by watching. It advertises its
@@ -243,7 +243,7 @@ The details live in `docs/` — the README you're reading is the trailhead:
 | [docs/SELF-ANALYSIS.md](docs/SELF-ANALYSIS.md) | cursor-mirror analyzing the 18-hour session that created it |
 | [docs/CASE-STUDY-CONFETTI-CRAWLER.md](docs/CASE-STUDY-CONFETTI-CRAWLER.md) | Play-learn-lift in action: why the LLM failed on prose, how inspection found the gaps, how the sister script fixed it |
 | [characters/i-beam/README.md](characters/i-beam/README.md) | The anti-Clippy, the all-reflecting I-of-the-pyramid of attention: the adventure-universe character that wraps the CLI in conversation — personality, advertised services, canon (NOT a person), trainable by demonstration or by asking |
-| [characters/i-beam/CONSTITUTION.md](characters/i-beam/CONSTITUTION.md) | Why I-Beam is shaped this way, from the record rather than from Clippy contempt: ten articles out of Shneiderman, Maes, Selker's COACH, Nass, Lanier, Wright and Papert, each with the rule it produces and what it forbids |
+| [characters/i-beam/CONSTITUTION.md](characters/i-beam/CONSTITUTION.md) | Why I Beam is shaped this way, from the record rather than from Clippy contempt: ten articles out of Shneiderman, Maes, Selker's COACH, Nass, Lanier, Wright and Papert, each with the rule it produces and what it forbids |
 | [characters/i-beam/CHARACTER.yml](characters/i-beam/CHARACTER.yml) / [PRONOUNS.md](characters/i-beam/PRONOUNS.md) | The familiar itself, and why a cursor takes `it` without anybody having to argue about it |
 | [docs/MOOLLM-INTEGRATION.md](docs/MOOLLM-INTEGRATION.md) | Boot optimization, kernel drivers, probe caches, advisory files |
 | [docs/ZIZEK-GERMAN-TOILET.md](docs/ZIZEK-GERMAN-TOILET.md) | Three bowls, three software souls: why cursor-mirror is the Inschpektor |

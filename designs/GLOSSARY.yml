@@ -223,7 +223,7 @@ wings:
         origin: "MOOLLM + emulation, sharing the m — llmulation with a filesystem under it"
         means: "Llmulation whose state lives in rooms on disk, so the world persists between calls, diffs, and can be read by the player without asking the model."
         kid: "The AI runs the world, but the world is saved in folders, so it's still there tomorrow."
-        deep: "The difference between chatting a game and having one. Pure llmulation is ephemeral: it lives in the context window and dies with it, and you cannot check it because there is nothing to check. Moollmulation checkpoints into files, so the save file is a directory, the undo is git, the diff is the changelog of a world, and the player can inspect the state the model was working from. That is what makes an llmulated world an artifact rather than a performance, and it is the operational-legibility half of the bargain in Article I of I-Beam's constitution."
+        deep: "The difference between chatting a game and having one. Pure llmulation is ephemeral: it lives in the context window and dies with it, and you cannot check it because there is nothing to check. Moollmulation checkpoints into files, so the save file is a directory, the undo is git, the diff is the changelog of a world, and the player can inspect the state the model was working from. That is what makes an llmulated world an artifact rather than a performance, and it is the operational-legibility half of the bargain in Article I of I Beam's constitution."
         ambiguity: "Say it out loud before deciding it is too silly. The seam is the shared m, same as MOOLLMNEMONIC."
         k_lines: [LLMULATION, MOOLLM, ROOM, MOOLLMNEMONIC]
         see_also:
@@ -550,7 +550,7 @@ wings:
             - { at: 0.75, name: APPLIANCE, sign: "used, but only for what a pre-LLM model of tools suggests; a fancy search box" }
             - { at: 1.0, name: TYPEWRITER, sign: "'just autocomplete' — mechanism substituted for capability; everything strange left on the table" }
           physics: "Both ends are free and the middle is paid for in experience. You reach INSTRUMENT by predicting failures out loud and being wrong about them in public, which is why the middle cannot be handed to anyone in a tutorial."
-          note: "The two errors are symmetrical: anthropomorphism OVERCREDITS, reductionism UNDERUSES. Article X of I-Beam's constitution is this hall stated as a design constraint, and the interface's job is to make the difference visible rather than to conceal it behind a personality or deny it exists."
+          note: "The two errors are symmetrical: anthropomorphism OVERCREDITS, reductionism UNDERUSES. Article X of I Beam's constitution is this hall stated as a design constraint, and the interface's job is to make the difference visible rather than to conceal it behind a personality or deny it exists."
         k_lines: [LLMULATION, SIMULATOR-EFFECT, HUMANSPLAINING, SLOP, BITIC-LITERATURE, HALLS-AND-ROOMS]
         see_also:
           repo: [AXES-NOT-CAMPS.md, PRETEND-INTELLIGENCE.md, ../skills/no-ai-parrot/, ../skills/cursor-mirror/characters/i-beam/CONSTITUTION.md]

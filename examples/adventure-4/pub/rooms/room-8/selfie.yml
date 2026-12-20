@@ -48,7 +48,7 @@ description: |
   entirely of delegation. But unlike JavaScript's single prototype,
   Selfie can inherit from MANY sources simultaneously:
   
-  - Characters (Rocky, I-Beam, Pee-wee)
+  - Characters (Rocky, I Beam, Pee-wee)
   - Objects (the telescope, the forge)
   - Abstract concepts (patience, recursion, jazz)
   - Protocols (Postel's Law, Truth Commenting)
@@ -206,7 +206,7 @@ camera:
       traditions: [Technical illustration, Bauhaus, systems diagrams]
       aesthetic: "clean, structural, objects-all-the-way-down"
       
-    I-Beam:
+    I Beam:
       traditions: [Minimalism, Swiss design, monospace typography]
       aesthetic: "precise, blinking, helpful, cursor-like"
       
@@ -394,7 +394,7 @@ inheritance_modes:
     example: |
       Selfie.mix = {
         Rocky: 0.6,      # Mostly Rocky
-        I-Beam: 0.3,     # Some cursor energy  
+        I Beam: 0.3,     # Some cursor energy  
         Shuffle: 0.1     # A touch of randomness
       }
       
@@ -973,7 +973,7 @@ methods:
     sample_pages:
       - "Selfie as Dave Ungar — Opening Day"
       - "Selfie as Rocky — 99 Bottles Party"
-      - "Selfie as I-Beam — Blinking Contest"
+      - "Selfie as I Beam — Blinking Contest"
       - "Selfie as Logo Turtle — Spiral Drawing"
       - "Selfie as Shimmer — No Prototype Moment"
       
@@ -1103,7 +1103,7 @@ relationships:
     
   i_beam:
     type: "occasional prototype"
-    notes: "I-Beam-Selfie blinks. Points at original I-Beam."
+    notes: "I Beam-Selfie blinks. Points at original I Beam."
     
   other_visitors:
     type: "temporary prototypes"

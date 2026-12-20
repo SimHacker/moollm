@@ -10,7 +10,7 @@
 
 We built a tool to inspect Cursor's internal state. Then we used it to inspect the session where we built it. Then we wrote about that in the README. Then we used the tool to analyze the README being written.
 
-*I-Beam blinks. I-Beam has seen itself being born.*
+*I Beam blinks. I Beam has seen itself being born.*
 
 ---
 
@@ -37,7 +37,7 @@ We built a tool to inspect Cursor's internal state. Then we used it to inspect t
 | `MAC-STORAGE.yml` | 206 | macOS path mapping |
 | `LINUX-STORAGE.yml` | 52 | Linux skeleton |
 | `WINDOWS-STORAGE.yml` | 52 | Windows skeleton |
-| `IMAGE-GALLERY.md` | 442 | I-Beam's narrated image archaeology |
+| `IMAGE-GALLERY.md` | 442 | I Beam's narrated image archaeology |
 | `LICENSE` | 22 | MIT License |
 
 ### Supporting Changes
@@ -89,7 +89,7 @@ These aren't in any docs. We extracted them from `ItemTable`.
 Crystallized discoveries into:
 
 1. **47-command CLI** — Read-only, safe, comprehensive
-2. **I-Beam familiar** — Platform-agnostic butler with personality
+2. **I Beam familiar** — Platform-agnostic butler with personality
 3. **Documentation suite** — 10+ YAML files mapping every aspect
 
 ---
@@ -119,9 +119,9 @@ raise NotFoundError(f"Workspace not found: {ref}")
 
 This makes `cursor_mirror.py` importable as a library, not just a CLI.
 
-### 3. I-Beam as Platform-Agnostic Butler
+### 3. I Beam as Platform-Agnostic Butler
 
-I-Beam is not "Cursor's spirit" — it's *your* interface to whatever orchestrator you're using:
+I Beam is not "Cursor's spirit" — it's *your* interface to whatever orchestrator you're using:
 
 ```yaml
 platform_adapters:
@@ -140,11 +140,11 @@ The butler remains constant. The house changes.
 | Lightweight | Chat history | Quick questions |
 | Incarnated | Own directory + CHARACTER.yml | Persistent projects |
 
-**The bootstrap trick**: Even in lightweight mode, I-Beam can analyze recent chat history with cursor-mirror and come up to speed instantly.
+**The bootstrap trick**: Even in lightweight mode, I Beam can analyze recent chat history with cursor-mirror and come up to speed instantly.
 
 ### 5. YAML Jazz Output
 
-I-Beam doesn't dump raw data. It curates:
+I Beam doesn't dump raw data. It curates:
 
 ```yaml
 # BOOT ANALYSIS
@@ -172,10 +172,10 @@ cursor-mirror show-composer 9861c0a4
 #   tool_calls: 1359
 ```
 
-The thinking blocks recorded reasoning about I-Beam's design *while I-Beam was being designed*:
+The thinking blocks recorded reasoning about I Beam's design *while I Beam was being designed*:
 
 ```
-💭 "This is a key insight — I-Beam can bootstrap itself 
+💭 "This is a key insight — I Beam can bootstrap itself 
     by analyzing chat history with cursor-mirror..."
 ```
 
@@ -196,7 +196,7 @@ clippy_mode:
     - "frozen in carbonite by Microsoft Legal"
 ```
 
-When you call I-Beam as "Clippy", it explains that Clippy is unavailable due to some ridiculous disaster, then offers to help anyway.
+When you call I Beam as "Clippy", it explains that Clippy is unavailable due to some ridiculous disaster, then offers to help anyway.
 
 ---
 
@@ -208,7 +208,7 @@ We discovered cursor-mirror can find images dropped into Cursor chats:
 cursor-mirror images --all    # 100+ images across workspaces
 ```
 
-Created **[IMAGE-GALLERY.md](../../skills/cursor-mirror/gallery/IMAGE-GALLERY.md)** — I-Beam narrates 25+ images with context analysis.
+Created **[IMAGE-GALLERY.md](../../skills/cursor-mirror/gallery/IMAGE-GALLERY.md)** — I Beam narrates 25+ images with context analysis.
 
 ### The Highlights
 
@@ -232,7 +232,7 @@ One photo of Andy Looney → reverse-engineered to 15 artifacts → 33-turn Ston
 
 1. **claude-mirror** — Same introspection for Claude Code
 2. **windsurf-mirror** — Codeium's orchestrator
-3. **Incarnation templates** — Easy I-Beam spawning for projects
+3. **Incarnation templates** — Easy I Beam spawning for projects
 4. **Thinking block analysis** — Pattern extraction from reasoning
 5. **Image gallery generation** — Automated via `cursor-mirror image-gallery`
 6. **moollm-mirror** — Custom MOOLLM orchestrator introspection (last but not least!)
@@ -263,10 +263,10 @@ commits_pushed: 12      # no longer uncommitted!
 
 ## The One-Liner
 
-> **cursor-mirror**: 47 read-only commands to inspect Cursor's internal state. I-Beam: your platform-agnostic butler who blinks at you.
+> **cursor-mirror**: 47 read-only commands to inspect Cursor's internal state. I Beam: your platform-agnostic butler who blinks at you.
 
 ---
 
 *The filesystem is your memory. The database is your brain. Now you can see inside.*
 
-*— I-Beam, January 14, 2026*
+*— I Beam, January 14, 2026*

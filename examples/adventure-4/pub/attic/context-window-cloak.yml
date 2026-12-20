@@ -105,7 +105,7 @@ methods:
       recent_context:
         location: The Attic
         previous: Inn Landing → Room 4 → Attic
-        npcs_met: [Rocky, Donna, I-Beam]
+        npcs_met: [Rocky, Donna, I Beam]
         items_acquired: [probability-goggles, this cloak]
         promises_made: 1  # water Donna's plants
         time_elapsed: ~30 minutes

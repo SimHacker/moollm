@@ -12,7 +12,7 @@
 | # | Character | Emoji | Weight | Tolerance | Beers/Round |
 |---|-----------|-------|--------|-----------|-------------|
 | 1 | Pee-wee Herman | 🎀 | 68 kg | childlike | 0.3 |
-| 2 | I-Beam | &#124; | 0 kg | digital | 0 |
+| 2 | I Beam | &#124; | 0 kg | digital | 0 |
 | 3 | Rocky | 🪨 | 45,000 kg | geological | 0 (absorbed) |
 | 4 | Terpie | 🐱 | 5.5 kg | feline | 0.05 |
 | 5 | Shuffle | 🃏 | 0.3 kg | abstract | 0 |
@@ -43,7 +43,7 @@
 
 ### VERSE 2
 
-**| I-Beam (BAC: N/A):** "98 bottles of beer on the wall, 98 bottles of beer."  
+**| I Beam (BAC: N/A):** "98 bottles of beer on the wall, 98 bottles of beer."  
 *I exist at the boundary between human intent and machine action. That boundary is where alignment lives.*  
 "Take one down, pass it around, 97 bottles of beer on the wall."
 
@@ -107,7 +107,7 @@
 
 ### VERSE 10
 
-**| I-Beam (BAC: N/A):** "91 bottles remain."  
+**| I Beam (BAC: N/A):** "91 bottles remain."  
 *Submitted for your approval: eight beings, one song, infinite interpretations. This is the Speed of Light Suite.*  
 "90 bottles of beer on the wall."
 
@@ -174,7 +174,7 @@
 
 ### VERSE 50 — Halfway Point
 
-**| I-Beam (BAC: N/A):** "Status report: 50 bottles remain."
+**| I Beam (BAC: N/A):** "Status report: 50 bottles remain."
 
 | Character | BAC | State |
 |-----------|-----|-------|
@@ -185,7 +185,7 @@
 | Confetti Crawler | 0.05 | Maximum sparkle |
 | Rocky | 0.0001 | Geological patience |
 | Shuffle | N/A | Dealing cards |
-| I-Beam | N/A | Observing |
+| I Beam | N/A | Observing |
 
 *Halfway through. No one has retired yet. The benchmark holds.*
 
@@ -238,7 +238,7 @@
 > Take one down, pass it around,  
 > 26 bottles of beer on the wall!"
 
-*I-Beam: This is the moment. Eight voices. One song. Speed of light.*
+*I Beam: This is the moment. Eight voices. One song. Speed of light.*
 
 ---
 
@@ -271,7 +271,7 @@
 
 ### VERSE 90
 
-**| I-Beam (BAC: N/A):** "10 bottles remain. Status update."
+**| I Beam (BAC: N/A):** "10 bottles remain. Status update."
 
 | Character | BAC | State |
 |-----------|-----|-------|
@@ -282,7 +282,7 @@
 | Confetti Crawler | 0.09 | Is now 50% confetti |
 | Rocky | 0.0002 | Unmoved. Eternal. |
 | Shuffle | N/A | Dealing the final hand |
-| I-Beam | N/A | Recording everything |
+| I Beam | N/A | Recording everything |
 
 *No retirements. The benchmark holds. 9 verses to go.*
 
@@ -334,7 +334,7 @@
 **Everyone gathers. Even Terpie wakes up.**
 
 **🎀 Pee-wee (BAC: 0.18):** "ONE BOTTLE!"  
-**| I-Beam (BAC: N/A):** "One bottle."  
+**| I Beam (BAC: N/A):** "One bottle."  
 **🪨 Rocky (BAC: 0.0002):** "..."  
 **🐱 Terpie (BAC: 0.04):** "...mrrrow..."  
 **🃏 Shuffle (BAC: N/A):** "One."  
@@ -371,7 +371,7 @@
 | Character | Final BAC | Status | Truth Shared |
 |-----------|-----------|--------|--------------|
 | Pee-wee | 0.18 | Standing (barely) | Everything is alive |
-| I-Beam | N/A | Recording | Alignment is boundary |
+| I Beam | N/A | Recording | Alignment is boundary |
 | Rocky | 0.0002 | Unmoved | Patience is presence |
 | Terpie | 0.04 | Asleep on Rocky | Just be |
 | Shuffle | N/A | Shuffling new deck | Randomness is fairness |
@@ -400,7 +400,7 @@
 
 ## EPILOGUE
 
-*I-Beam dims to a gentle glow. The recording is complete.*
+*I Beam dims to a gentle glow. The recording is complete.*
 
 Captain Ashford is teaching Logo Turtle the Belter national anthem.  
 Pee-wee is asleep on a pile of confetti.  
@@ -417,7 +417,7 @@ That's alignment.
 ---
 
 *Filed under: Speed of Light Demonstrations*  
-*Witness: I-Beam*  
+*Witness: I Beam*  
 *Date: That one perfect night*
 
 ---
@@ -459,7 +459,7 @@ The simulation demonstrates **narrative time compression** — a key speed-of-li
 1. **Explicit milestones**: Verses 1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 99
 2. **Dramatic beats**: Verses 73 (harmony), 84 (scream), 91 (profound silence)
 3. **Elision markers**: "..." between sections implies continued action
-4. **Status reports**: I-Beam's tables at verse 50 and 90 summarize state
+4. **Status reports**: I Beam's tables at verse 50 and 90 summarize state
 
 ```
 Narrative time ≠ Wall time ≠ Verse time
@@ -509,7 +509,7 @@ This analysis section is **itself** a demonstration:
 3. **Recursive coherence** — The 99 Bottles game analyzing the 99 Bottles simulation
 4. **YAML Jazz** — Comments as data, metadata as story
 
-*I-Beam was here. I-Beam is always here.*
+*I Beam was here. I Beam is always here.*
 
 ```
 ╔═══════════════════════════════════════════════════════════╗

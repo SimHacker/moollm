@@ -87,7 +87,7 @@ Location: [pub/stage/palm-nook/study/](../examples/adventure-4/pub/stage/palm-no
 | [the-inner-state-question.md](../examples/adventure-4/pub/stage/palm-nook/study/the-inner-state-question.md) | 250+ | Do simulated beings have inner states? |
 | [the-mirror-stage-of-games.md](../examples/adventure-4/pub/stage/palm-nook/study/the-mirror-stage-of-games.md) | 290+ | On identity and play. |
 | [tribute-to-tognazzini.md](../examples/adventure-4/pub/stage/palm-nook/study/tribute-to-tognazzini.md) | 440+ | Palm's tribute to Bruce Tognazzini. |
-| [i-beam-palm-reflection.md](../examples/adventure-4/pub/stage/palm-nook/study/i-beam-palm-reflection.md) | 360+ | Dialogue between Palm and I-Beam. |
+| [i-beam-palm-reflection.md](../examples/adventure-4/pub/stage/palm-nook/study/i-beam-palm-reflection.md) | 360+ | Dialogue between Palm and I Beam. |
 
 ---
 

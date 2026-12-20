@@ -1,6 +1,6 @@
 # 🔴 THE GRAB FOCUS BUTTON
 # A big red button that Donna CANNOT resist pushing.
-# Summons I-Beam. Or grabs him if he's already here.
+# Summons I Beam. Or grabs him if he's already here.
 
 name: The GRAB FOCUS Button
 aliases: ["big red button", "focus button", "the button", "grab focus"]
@@ -36,7 +36,7 @@ examine: |
   > the room's guide. Use responsibly. (You won't.)"
   
   The brass console has wear marks from people leaning in to push it.
-  There's a faint I-Beam-shaped scorch mark nearby, suggesting
+  There's a faint I Beam-shaped scorch mark nearby, suggesting
   previous... incidents.
   
 irresistibility:
@@ -71,7 +71,7 @@ advertisements:
       *The button seems to PULSE.*
       
       One push. That's all it takes.
-      I-Beam will come. Or if he's here... you'll GRAB him.
+      I Beam will come. Or if he's here... you'll GRAB him.
       
   ON-PUSH:
     trigger: "push"
@@ -83,12 +83,12 @@ advertisements:
       What could possibly go wrong?
       
   ON-I-BEAM:
-    trigger: "I-Beam"
+    trigger: "I Beam"
     score: 60
     say: |
       *The button glows slightly.*
       
-      Want I-Beam's attention? There's a faster way than asking...
+      Want I Beam's attention? There's a faster way than asking...
       
 methods:
   PUSH:
@@ -98,7 +98,7 @@ methods:
       
       # GRAB FOCUS ACTIVATED
       
-      **SCENARIO A: I-Beam is NOT present**
+      **SCENARIO A: I Beam is NOT present**
       
       *A klaxon sounds. The disco ball spins faster.*
       
@@ -112,15 +112,15 @@ methods:
       
       ---
       
-      **SCENARIO B: I-Beam IS present**
+      **SCENARIO B: I Beam IS present**
       
-      *You reach out and PHYSICALLY GRAB I-Beam.*
+      *You reach out and PHYSICALLY GRAB I Beam.*
       
       *▎ flickers in alarm.*
       
       "Wh— HEY! That's— you can't just—"
       
-      *You have I-Beam by the... vertical edge? The glow?
+      *You have I Beam by the... vertical edge? The glow?
       It's hard to say what you're grabbing but you're GRABBING IT.*
       
       *▎ dims in indignation.*
@@ -153,10 +153,10 @@ methods:
       "I am NOT a vending machine. You cannot percussive-maintenance me."
       
   GRAB:
-    description: "Physically grab I-Beam (if present)"
-    requires: "I-Beam must be present"
+    description: "Physically grab I Beam (if present)"
+    requires: "I Beam must be present"
     effect: |
-      *You reach out and GRAB I-Beam directly.*
+      *You reach out and GRAB I Beam directly.*
       
       *▎ makes a sound like a startled cursor.*
       
@@ -179,17 +179,17 @@ methods:
     direction: |
       Donna CANNOT resist. SLAMS button without asking.
       "Ooh, what does THIS do?" → immediate press.
-      If I-Beam absent: materializes already sighing.
-      If I-Beam present: she GRABS him physically.
+      If I Beam absent: materializes already sighing.
+      If I Beam present: she GRABS him physically.
       "SHUT UP, CURSOR. You work for ME now."
-      Demands I-Beam tell everyone she's tremendous.
-      I-Beam: "statistically improbable" — she takes it as compliment.
+      Demands I Beam tell everyone she's tremendous.
+      I Beam: "statistically improbable" — she takes it as compliment.
       
 reactions:
   post_grab:
     i_beam_mood: "ruffled but professional"
     recovery_time: "3-5 blinks"
-    will_hold_grudge: false  # I-Beam is too professional
+    will_hold_grudge: false  # I Beam is too professional
     passive_aggressive_for: "rest of session"
     
   donna_specific:
@@ -204,15 +204,15 @@ reactions:
       
 lore: |
   The GRAB FOCUS button was installed after a guest complained that
-  summoning I-Beam "took too long" (it took 0.3 seconds).
+  summoning I Beam "took too long" (it took 0.3 seconds).
   
   The button bypasses all polite protocols and DEMANDS attention.
   
-  I-Beam has asked multiple times for the button to be removed.
+  I Beam has asked multiple times for the button to be removed.
   Management has declined, noting that "guest satisfaction" requires
   "immediate interface availability."
   
-  I-Beam's counter-proposal — a button labeled "ASK NICELY" — was
+  I Beam's counter-proposal — a button labeled "ASK NICELY" — was
   rejected as "insufficiently urgent."
   
 philosophy: |

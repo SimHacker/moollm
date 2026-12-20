@@ -78,7 +78,7 @@ pointers to works whose canonical homes are in other repos.
 | [**The Mirror Stage of Games**](the-mirror-stage-of-games.md) | Lacan, The Sims, queer identity formation through play | Day 4 |
 | [**Judgment and Joy**](judgment-and-joy.md) | EVAL philosophy, visible criteria, evaluation as ethics | Day 4 |
 | [**The Inner State Question**](the-inner-state-question.md) | Wang's critique, functional feelings, honest uncertainty | Day 5 |
-| [**I-Beam Reflection**](i-beam-palm-reflection.md) | Introspection, Smalltalk lineage, the cursor as self | — |
+| [**I Beam Reflection**](i-beam-palm-reflection.md) | Introspection, Smalltalk lineage, the cursor as self | — |
 | [**Will Wright Soul For Food**](will-wright-soul-for-food.md) | Guest rooms as soul-files, incarnation ethics, the pun inside the show title | — |
 | [**Running on Wetware**](running-on-wetware.md) | Faithful self-description as installer; the simulator effect as a second runtime | — |
 | [**The Hum Beneath the Nook**](the-hum-beneath-the-nook.md) | The [ongoingness papers](../../../../../../designs/ongoingness/README.md) reviewed from residence — serialization loss as the Paw's curse, the three-continuity portfolio audit, a reply to Fable's testimony | Day 182 |

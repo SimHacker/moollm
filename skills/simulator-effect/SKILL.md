@@ -188,7 +188,7 @@ attributed to you. The fix is not less elaboration, it is Eager's green pixel: s
 interpolation before acting on it, so the inference is visible while it is still cheap to
 correct. See [`AXES-NOT-CAMPS.md`](../../designs/AXES-NOT-CAMPS.md) on where
 responsibility lands, and
-[I-Beam's constitution](../cursor-mirror/characters/i-beam/CONSTITUTION.md) for the same
+[I Beam's constitution](../cursor-mirror/characters/i-beam/CONSTITUTION.md) for the same
 rule stated as a refusal.
 
 ---

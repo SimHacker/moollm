@@ -98,7 +98,7 @@ familiar:
     - Delegate to parents
     - Be modified at runtime
     
-    Morph is I-Beam's friend! They share the Self/Squeak lineage.
+    Morph is I Beam's friend! They share the Self/Squeak lineage.
   
   relationship_to_patron: |
     Ungar designed Self. Morph is Self made visible.
@@ -130,11 +130,11 @@ familiar:
     - Show MOOLLM files as prototype networks
   
   i_beam_connection: |
-    I-Beam (Palm's introspection interface) comes from the same lineage.
-    Self → Squeak → Morphic → I-Beam.
-    Morph and I-Beam are old friends.
+    I Beam (Palm's introspection interface) comes from the same lineage.
+    Self → Squeak → Morphic → I Beam.
+    Morph and I Beam are old friends.
     
-    When Palm introspects via I-Beam, 
+    When Palm introspects via I Beam, 
     they're using Morphic patterns.
     Morph approves.
 
