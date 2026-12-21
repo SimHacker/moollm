@@ -392,7 +392,12 @@ TypeScript module with a command-line wrapper, so programs and agents get the sa
 scraping, pattern recognition, input transformation, state machines, expect scripts,
 testing and benchmarking, and snapshot setup and restore scripts. That's your "applications
 as users of data" one level up: the application's abilities become data too, a module
-anyone can use, not something locked inside its window.
+anyone can use, not something you can only reach through its window.
+
+Angels are also users of applications, the ones that were never designed to be used by
+anything but a person at the screen: no API, no scripting, no accessibility support. An angel
+reads their screens and works their controls the way a person would, and so gives them the
+programming interface, and the accessibility, they never had.
 
 Parts of this run in the Machine Room now, and the rest is the plan for making them one
 system. There is one adapter interface for a machine: its clock in its own ticks, its screens
