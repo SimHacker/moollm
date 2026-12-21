@@ -20,7 +20,7 @@ separate. (Kurtenbach and Buxton later measured the same effect in marking menus
 the pies were spinning at Sun years before.)
 
 **Go deeper:**
-Hopkins, ["The Design and Implementation of Pie Menus" (Dr. Dobb's Journal, Dec 1991)](https://donhopkins.medium.com/the-design-and-implementation-of-pie-menus-d54c02de5079) ·
+Hopkins, ["The Design and Implementation of Pie Menus" (Dr. Dobb's Journal, Dec 1991)](https://donhopkins.medium.com/the-design-and-implementation-of-pie-menus-80db1e1b5293) ·
 [Gesture Space (Medium)](https://medium.com/@donhopkins/gesture-space-842e3cdc7102)
 
 **Sources:**

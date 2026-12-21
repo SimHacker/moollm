@@ -21,7 +21,7 @@ confirmation by where you end, not how you got there. Recognizers that judge
 trajectories punish hesitation — which is punishing thought.
 
 **Go deeper:**
-[The Design and Implementation of Pie Menus (DDJ 1991)](https://donhopkins.medium.com/the-design-and-implementation-of-pie-menus-d54c02de5079) ·
+[The Design and Implementation of Pie Menus (DDJ 1991)](https://donhopkins.medium.com/the-design-and-implementation-of-pie-menus-80db1e1b5293) ·
 [Gesture Space (Medium)](https://medium.com/@donhopkins/gesture-space-842e3cdc7102)
 
 **Sources:**
