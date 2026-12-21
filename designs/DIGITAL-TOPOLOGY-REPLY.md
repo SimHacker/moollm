@@ -36,9 +36,9 @@ Each line links to its section.
   Programs, data and history in one repository. Clone it and you have all of it.
 - [Files aren't enough. Agreed.](#files-are-not-sufficient-agreed) Git adds history, links
   and authorship. Governance is the part still open.
-- [Old computers, kept as files.](#the-machine-room-the-same-rule-for-old-software) A PDP-10
-  running ITS, a SPARCstation running NeWS, a PDP-7 running PIXIE, an Apple ][, all in a
-  web page, with snapshots
+- [Old computers, operating systems, GUIs and apps, kept as files.](#the-machine-room-the-same-rule-for-old-software)
+  A PDP-10 running ITS, a SPARCstation running SunOS with the NeWS window system, a PDP-7
+  running PIXIE, an Apple ][ running Little Computer People, all in a web page, with snapshots
   you can download and source pinned to what runs.
 - [A wizard does magic and leaves. An angel stays.](#screen-angels-applications-that-work-for-you)
   Screen angels watch over you, show their work, can be undone, and serve you, not the app's
