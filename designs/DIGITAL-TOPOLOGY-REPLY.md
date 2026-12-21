@@ -430,7 +430,8 @@ Screen angels come from that line of work. Morgan Dixon and James Fogarty's
 Washington, recovers an application's widgets from its pixels alone and adds behaviour to
 programs without their source. Dixon also proposed a public exchange, run like Wikipedia,
 where people would write, share and improve Prefab wrappers for each application. The
-`angels/` collection in git is meant to be that: one directory per machine, application or
+[collection of screen angels](https://github.com/SimHacker/MicropolisCore/tree/main/apps/screen-angel/skills/screen-angel/angels)
+in git is meant to be that: one directory per machine, application or
 task, anyone can fork it, and improvements come back as pull requests. Prefab and Triggers
 inspired my aQuery proposal of 2013, a
 jQuery-like selector and event library for the accessibility trees and pixels of desktop
