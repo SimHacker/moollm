@@ -425,6 +425,15 @@ each action, and propose a readable program: which text is a parameter, what eac
 for, which repetitions are loops. The person reads it, runs it against a snapshot, and
 corrects it.
 
+Screen angels come from that line of work. Morgan Dixon and James Fogarty's
+[Prefab](https://doi.org/10.1145/1753326.1753554) (CHI 2010), at the University of
+Washington, recovers an application's widgets from its pixels alone and adds behaviour to
+programs without their source. Prefab and Triggers inspired my aQuery proposal of 2013, a
+jQuery-like selector and event library for the accessibility trees and pixels of desktop
+applications
+([the proposal and its history](https://github.com/SimHacker/MicropolisCore/tree/main/apps/screen-angel/sources)),
+and aQuery became the design and implementation of Screen Angel.
+
 ## Where the hobby model ended up
 
 The "hobby model" Will described in 1996 had two parts. One was add-ons: like pieces for a
