@@ -24,9 +24,10 @@ Each line links to its section.
 - [A state that criminalizes queer people now owns The Sims.](#who-owns-the-souls-now) In a
   2022 survey, 43% of players identified as LGBTQIA+. The question isn't whether the new owners
   will be kind. It's who holds the boundary.
-- [Packs can stay. Families should be able to leave.](#where-the-hobby-model-ended-up) Players
-  stayed with The Sims 4 because "their hundreds of dollars of packs were in The Sims 4, and
-  so were their families."
+- [The expansion packs can stay. The families should be able to leave.](#where-the-hobby-model-ended-up)
+  Packs are possessions you bought; families are people you made. Players stayed with The
+  Sims 4 because "their hundreds of dollars of packs were in The Sims 4, and so were their
+  families."
 - [Soul City is where they can go.](#soul-city-wills-idea-held-in-files) Characters as plain
   files in git, readable by people, programs and language models, and impossible to foreclose
   because there's no single copy to seize.
@@ -452,16 +453,16 @@ The documentary ends by noting that the hobby model was Maxis's plan before EA o
 that "what Electronic Arts did was make it bigger." It made the add-ons bigger and left out
 the part that would let what you made leave.
 
-"And so were their families" is the problem Soul City exists to solve. Packs are things you
-bought, and they can stay where you bought them. Will learned that the hard way: the 1991
-Oakland Hills firestorm burned his house down, his family got out safe, and rebuilding a life
-out of replaced things is part of where The Sims came from. A family is something you made: people with
-names, histories, relationships and stories, often played over years. Today they can only
-live in the save files of the game they were made in, so leaving the game means leaving
-them. Soul City is the place they can go instead: a family read out of a save, kept as plain
-files in git with its history, and carried across into Tiny Life, an indie life sim already in
-the family, or whatever comes
-next, without asking the publisher.
+"And so were their families" is the problem Soul City exists to solve. Expansion packs and the
+other add-ons are material possessions, things you bought, and they can stay where you bought
+them. Will learned that the hard way: the 1991 Oakland Hills firestorm burned his house down,
+his family got out safe, and rebuilding a life out of replaced things is part of where The Sims
+came from. A family is something you made: people with names, histories, relationships and
+stories, often played over years. Today they can only live in the save files of the game they
+were made in, so leaving the game means leaving them. Soul City is the place they can go
+instead: a family read out of a save, kept as plain files in git with its history, and carried
+across into Tiny Life, an indie life sim already in the family, or whatever comes next, without
+asking the publisher.
 
 ## Why these are one thing
 
