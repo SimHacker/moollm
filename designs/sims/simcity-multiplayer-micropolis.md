@@ -1,11 +1,10 @@
 # SimCity Multiplayer & Micropolis → MOOLLM
 
-> *Collaborative Constructionist Education*
-> *"SimCity is ideal for collaborative play, and constructionist education"* — Don Hopkins
+Collaborative constructionist education. In Don Hopkins' words, "SimCity is ideal for collaborative play, and constructionist education".
 
 ## The Vision
 
-SimCity isn't just a game — it's a platform for **constructionist education** as envisioned by Seymour Papert and Alan Kay. Don Hopkins developed multiple versions pushing this vision:
+SimCity can serve as a platform for constructionist education (learning by building things), as Seymour Papert and Alan Kay envisioned it. Don Hopkins developed several versions of SimCity to pursue this:
 
 | Version | Year | Platform | Key Innovation |
 |---------|------|----------|----------------|
@@ -13,6 +12,8 @@ SimCity isn't just a game — it's a platform for **constructionist education** 
 | **OLPC Micropolis** | 2007-2008 | XO-1/Sugar | Educational, open source (GPLv3) |
 | **Micropolis Web** | 2008+ | TurboGears/Flash | Server-based, browser client |
 | **Micropolis WASM/Svelte** | Ongoing | Browser | Modern web stack |
+
+The table uses these abbreviations: OLPC is One Laptop Per Child, a project that built low-cost laptops for children (the XO-1 is its laptop), and Sugar is the learning environment that ran on them. Micropolis is the open source version of SimCity.
 
 ---
 
@@ -49,7 +50,7 @@ SimCityNet
 
 > "It's a cooperative game instead of a competitive game. We're all sharing the same money, trying to achieve the same goals. If somebody does something that pisses you off, you're going to be mad at them, and won't play with them. That will play out at a higher level than the game."
 
-**MOOLLM Parallel:** The pub is a shared space. Characters share resources. Actions affect everyone. Social consequences emerge from gameplay.
+**MOOLLM Parallel:** The pub (the setting of MOOLLM's example adventure) is a shared space. Characters share resources. Actions affect everyone. Social consequences emerge from gameplay.
 
 ### Voting Mechanics
 
@@ -116,8 +117,8 @@ newspaper_interface:
     - embedded_maps: "Before/after overlays"
 ```
 
-**MOOLLM Parallel:** 
-- Session logs ARE the newspaper
+**MOOLLM Parallel:**
+- Session logs are the newspaper
 - [`marathon-session.md`](../../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md) is a living journal
 - Palm's essays are player-written content
 - Events generate narrative opportunities
@@ -141,7 +142,7 @@ Alan Kay provided feedback that shaped MOOLLM's design philosophy:
 **MOOLLM Response:**
 
 ```yaml
-# MOOLLM's skills ARE the rules, readable and writable
+# MOOLLM's skills are the rules, readable and writable
 
 # skills/needs/SKILL.md - the "assumptions" are visible
 decay_patterns:
@@ -164,7 +165,7 @@ find_best_action:
 
 > "Robot Odyssey... I thought was a brilliant concept when the TLC people brought it to me at Atari in the early 80s. The big problem with Robot Odyssey was that the circuits-programming didn't scale to the game. They really needed to move to something like an object-oriented event-driven Logo with symbolic scripting."
 
-**MOOLLM Response:** Skills ARE the symbolic scripting language. Characters ARE programmable robots. The LLM IS the interpreter that scales.
+**MOOLLM Response:** Skills are the symbolic scripting language, characters are programmable robots, and the LLM is an interpreter that scales.
 
 ---
 
@@ -202,7 +203,7 @@ graph TD
     end
 ```
 
-**MOOLLM Parallel:** This is exactly the architecture MOOLLM uses:
+**MOOLLM Parallel:** MOOLLM uses the same architecture:
 - Browser client (could be Svelte)
 - Python/LLM server
 - YAML/filesystem as the simulation state
@@ -210,7 +211,7 @@ graph TD
 
 ### Plugin Robots: PacBot
 
-Don created plugin agents — programmable characters:
+Don created plugin agents, which are programmable characters:
 
 ```python
 # PacBot: A plugin agent that eats traffic
@@ -231,10 +232,10 @@ class PacBot(Agent):
             return self.follow_road()
 ```
 
-**MOOLLM Parallel:** 
-- Characters ARE programmable agents
+**MOOLLM Parallel:**
+- Characters are programmable agents
 - Cats prowl and mark territory
-- Dogs scare grues
+- Dogs scare grues (the monsters that lurk in dark rooms, as in Zork)
 - The LLM interprets behavior descriptions
 
 ---
@@ -292,7 +293,7 @@ monster_behavior:
     - else: random_walk
 ```
 
-**MOOLLM Parallel:** Skills ARE the visual program, but in prose:
+**MOOLLM Parallel:** Skills are the program, written in prose instead of visually:
 
 ```markdown
 ## skills/monster/SKILL.md
@@ -300,10 +301,10 @@ monster_behavior:
 ### MONSTER-BEHAVIOR
 
 When the monster acts:
-1. **Sense** — Look for nearby buildings
-2. **Move** — Head toward the largest structure
-3. **Destroy** — Crush anything underfoot
-4. **Roar** — Occasionally terrify citizens
+1. Sense: look for nearby buildings.
+2. Move: head toward the largest structure.
+3. Destroy: crush anything underfoot.
+4. Roar: occasionally terrify citizens.
 
 The monster can be reprogrammed by editing this skill.
 ```
@@ -343,11 +344,11 @@ creative_writing:
     - future_vision: "Plan and persuade"
 ```
 
-**MOOLLM Parallel:** 
+**MOOLLM Parallel:**
 - Palm writes philosophical essays
 - Session logs capture narrative
 - Characters debate and vote
-- Language IS the interface
+- Language is the interface
 
 ---
 
@@ -355,19 +356,19 @@ creative_writing:
 
 Don Hopkins tells the full story of how SimCity became open source Micropolis:
 
-**[Open Sourcing SimCity](https://donhopkins.medium.com/open-sourcing-simcity-58470a275446)** — the complete account of convincing EA to release the code under GPLv3 for the OLPC project.
+[Open Sourcing SimCity](https://donhopkins.medium.com/open-sourcing-simcity-58470a275446) is the complete account of convincing EA to release the code under GPLv3 for the OLPC project.
 
 Chaim Gingold also tells the story in his PhD thesis *Play Design*:
 
 > "Will Wright and I eventually talked them [EA] into actually making it open source in 2008."
 
 Key arguments:
-1. **Educational value** — Constructionist learning platform
-2. **OLPC mission** — Reaching children worldwide
-3. **Legacy preservation** — Classic game lives on
-4. **Community benefit** — Enables modification and study
+1. Educational value: a constructionist learning platform.
+2. OLPC mission: reaching children worldwide.
+3. Legacy preservation: the classic game lives on.
+4. Community benefit: it enables modification and study.
 
-**MOOLLM Parallel:** MOOLLM is open source from day one. The philosophy is baked in, not retrofitted.
+**MOOLLM Parallel:** MOOLLM has been open source from the start, so the philosophy was part of the design from the beginning.
 
 ---
 
@@ -394,8 +395,8 @@ facebook_integration:
 
 > "Slow the game down a lot, so your Facebook wall will let your friends vote on things."
 
-**MOOLLM Parallel:** 
-- The pub guest book IS social persistence
+**MOOLLM Parallel:**
+- The pub guest book is the social persistence
 - Characters can be summoned from the guest book
 - Sessions can span days with async participation
 
@@ -422,27 +423,27 @@ facebook_integration:
 
 ### From SimCityNet
 
-1. **Cooperation over competition** — Shared resources, shared consequences
-2. **Voting for expensive actions** — Group decisions on major changes
-3. **Multiple communication channels** — Text, overlay, presence
+1. Cooperation over competition: shared resources, shared consequences.
+2. Voting for expensive actions: group decisions on major changes.
+3. Multiple communication channels: text, overlay, presence.
 
 ### From OLPC Micropolis
 
-1. **Activities, not applications** — Sessions, not programs
-2. **Journaling everything** — Filesystem IS the journal
-3. **Tools of expression** — Writing as primary interface
+1. Activities, not applications: sessions, not programs.
+2. Journaling everything: the filesystem is the journal.
+3. Tools of expression: writing as the primary interface.
 
 ### From Alan Kay
 
-1. **Open the hood** — All rules visible and editable
-2. **Symbolic scripting** — Skills as readable programs
-3. **Scalable programming** — LLM handles complexity
+1. Open the hood: all rules visible and editable.
+2. Symbolic scripting: skills as readable programs.
+3. Scalable programming: the LLM handles complexity.
 
 ### From Visual Programming Vision
 
-1. **Agents as tools** — Characters carry capabilities
-2. **Behavior as prose** — Skills describe action
-3. **Plug-in architecture** — Extensible by design
+1. Agents as tools: characters carry capabilities.
+2. Behavior as prose: skills describe action.
+3. Plug-in architecture: extensible by design.
 
 ---
 
@@ -451,10 +452,10 @@ facebook_integration:
 ### Don Hopkins' Micropolis Materials
 
 - [Micropolis GitHub Repository](https://github.com/SimHacker/micropolis)
-- [PLAN.txt](https://github.com/SimHacker/micropolis/blob/master/micropolis-activity/PLAN.txt) — Development roadmap
-- [OLPC-Notes.txt](https://github.com/SimHacker/micropolis/blob/master/MicropolisCore/OLPC-Notes.txt) — Sugar integration notes
-- [TurboGears server](https://github.com/SimHacker/micropolis/blob/master/turbogears/) — Web server code
-- [OpenLaszlo client](https://github.com/SimHacker/micropolis/blob/master/laszlo/) — Flash client code
+- [PLAN.txt](https://github.com/SimHacker/micropolis/blob/master/micropolis-activity/PLAN.txt): Development roadmap
+- [OLPC-Notes.txt](https://github.com/SimHacker/micropolis/blob/master/MicropolisCore/OLPC-Notes.txt): Sugar integration notes
+- [TurboGears server](https://github.com/SimHacker/micropolis/blob/master/turbogears/): Web server code
+- [OpenLaszlo client](https://github.com/SimHacker/micropolis/blob/master/laszlo/): Flash client code
 
 ### Videos
 
@@ -467,13 +468,13 @@ facebook_integration:
 - [SimCityNet at InterCHI '93](http://www.art.net/~hopkins/Don/simcity/simcitynet.html)
 - [Multi Player SimCity Announcement](http://www.art.net/~hopkins/Don/simcity/simcity-announcement.txt)
 - [Educational SimCity for Linux Proposal (2002)](https://web.archive.org/web/20110611185928/http://www.donhopkins.com/drupal/node/24)
-- [Open Sourcing SimCity](https://donhopkins.medium.com/open-sourcing-simcity-58470a275446) — Don Hopkins' account of the full story
+- [Open Sourcing SimCity](https://donhopkins.medium.com/open-sourcing-simcity-58470a275446): Don Hopkins' account of the full story
 
 ### Related Projects
 
-- [Snap!](https://snap.berkeley.edu/) — Visual programming by Jens Mönig
-- [Sugar](https://sugarlabs.org/) — OLPC learning platform
-- [Robot Odyssey](https://en.wikipedia.org/wiki/Robot_Odyssey) — Warren Robinett's classic
+- [Snap!](https://snap.berkeley.edu/): Visual programming by Jens Mönig
+- [Sugar](https://sugarlabs.org/): OLPC learning platform
+- [Robot Odyssey](https://en.wikipedia.org/wiki/Robot_Odyssey): Warren Robinett's classic
 
 ---
 
@@ -490,7 +491,7 @@ The open-sourcing of SimCity began with this email from Don Hopkins to Will Wrig
 >
 > *"I know this is futile, but I'm asking anyway... Is it possible for EA to release a version of SimCity classic for the 'One Laptop Per Child' project?"*
 >
-> —Don Hopkins
+> (Don Hopkins)
 
 ### Will Wright's Endorsement (December 2006)
 
@@ -503,9 +504,9 @@ Two weeks later, Will forwarded it up the chain at EA:
 >
 > *"Rod, Scott, Don — I'd really like to see this happen, it seems like a very worthwhile project at no risk to us. Please let me know what I can do to move it forward if it hits a snag."*
 > 
-> —Will Wright
+> (Will Wright)
 
-**MOOLLM Parallel:** Will's approach — enable experimentation at no risk — mirrors MOOLLM's permissive prototyping. Skill experiments cost nothing but imagination.
+**MOOLLM Parallel:** Will's approach, enabling experimentation at no risk, matches MOOLLM's permissive prototyping. Skill experiments cost nothing but imagination.
 
 ---
 
@@ -516,14 +517,14 @@ Planning discussions with Walter Bender (OLPC co-founder):
 > *"Since I've been working on this project a long time, I have a bunch of old ideas and notes about stuff I'd love to do with SimCity, a lot of which is much easier to do now that the technology has matured."*
 
 Key planning points:
-- **Journaling/Storytelling** as primary educational angle
-- **The Sims Exchange** as model for player publishing
-- **"Massively Single-Player"** games concept from Spore
-- **Original SimCity simplicity** — "rang like a bell"
+- Journaling and storytelling as the primary educational angle
+- The Sims Exchange as a model for player publishing
+- The "Massively Single-Player" games concept from Spore
+- The simplicity of the original SimCity, which "rang like a bell"
 
 > *"I think the original version of SimCity rang like a bell, and has this wonderful approachable simplicity that was lost in the later more advanced versions. I've been careful not to do anything that breaks the original algorithms and game play."*
 
-**MOOLLM Parallel:** The commitment to not breaking what works. Skills extend the framework without modifying its core philosophy.
+**MOOLLM Parallel:** MOOLLM also commits to not breaking what works. Skills extend the framework without changing its core philosophy.
 
 ---
 
@@ -549,7 +550,7 @@ People Don reached out to for the OLPC project:
 
 | Person | Affiliation | Relevance to MOOLLM |
 |--------|-------------|---------------------|
-| **Mike Perry** | Maxis | SimCity ActiveX control, practical API design |
+| Mike Perry | Maxis | SimCity ActiveX control, practical API design |
 | **Ted Selker** | MIT Media Lab | OLPC involvement, demonstrated multi-player to sponsors |
 | **Upmanu Lall** | Columbia Earth Science | Educational simulation, experiment design |
 | **Eric Scharff** | UCAR | Open source software PhD, simulation uses |
@@ -581,7 +582,7 @@ Tools of Expression
 Journaling
 ├── SimCity: Chronicle all activities
 ├── Events: Script writers handle and respond
-└── MOOLLM: Filesystem IS the journal
+└── MOOLLM: Filesystem is the journal
 
 Recoverability
 ├── SimCity: Checkpoint, rewind, replay edits
@@ -632,7 +633,7 @@ RIGHT EDGE: People
 
 ### Network City Sharing: "What-If?" Trees
 
-Revolutionary design for branching histories:
+A design for branching histories:
 
 ```yaml
 # The What-If History Tree Concept
@@ -670,7 +671,7 @@ branching_history:
 
 ---
 
-### Newspaper/Publishing Metaphor
+### Newspaper and Publishing
 
 Detailed design for the print/publish interface:
 
@@ -709,7 +710,7 @@ newspaper_interface:
 **MOOLLM Parallel:**
 - Session logs AS newspapers
 - Characters as reporters
-- Debates with voting (pie table)
+- Debates with voting (at the pie table in the pub)
 - Palm's essays as player publications
 
 ---
@@ -761,12 +762,12 @@ From Don's notes on why scriptability matters:
 
 Educational uses envisioned:
 
-1. **Configure experiments** — Set up controlled conditions
-2. **Run simulations** — Execute systematically
-3. **Collect data** — Log all variables
-4. **Export to spreadsheets** — Analyze with other tools
-5. **Stimulate discussion** — Results provoke questions
-6. **Understand systems** — Learn complex dynamics
+1. Configure experiments: set up controlled conditions.
+2. Run simulations: execute them systematically.
+3. Collect data: log all variables.
+4. Export to spreadsheets: analyze with other tools.
+5. Stimulate discussion: results provoke questions.
+6. Understand systems: learn complex dynamics.
 
 **MOOLLM Parallel:**
 - Skills as scriptable behaviors
@@ -807,7 +808,7 @@ high_speed_ui:
 
 > *"When it's running so fast, it's extremely important to keep your fire department fully funded, because fires can spread through the whole city in the blink of an eye!"*
 
-**MOOLLM Parallel:** Speed of light simulation — 33 turns in one call. Real-time response. Multiple views on same data.
+**MOOLLM Parallel:** Speed of light simulation runs 33 turns in one call. It also gives real-time response and multiple views of the same data.
 
 ---
 
@@ -825,9 +826,9 @@ Posted to comp.theory.cell-automata at 5:37 AM after playing all night:
 >
 > *"SimCity is absolutely the most amazing game I've seen on the Macintosh to date! The graphics and animation are beautiful. I'll leave it at that — mere text cannot do it justice."*
 >
-> — Don Hopkins, December 26, 1989, 5:37 AM
+> (Don Hopkins, December 26, 1989, 5:37 AM)
 
-**MOOLLM Connection:** This early-morning wonder led to 35+ years of development, from SimCityNet to The Sims to MOOLLM. The same sense of "it's actually running WHILE you're constructing it" applies to MOOLLM's live sessions.
+**MOOLLM Connection:** That early-morning session led to 35+ years of development, from SimCityNet to The Sims to MOOLLM. The same quality, "it's actually running WHILE you're constructing it", applies to MOOLLM's live sessions.
 
 ---
 
@@ -835,35 +836,35 @@ Posted to comp.theory.cell-automata at 5:37 AM after playing all night:
 
 What Don wanted to accomplish with the web-based Micropolis:
 
-**Core Goal:**
+Core goal:
 > *"Faithfully reconstruct the original game experience in the web browser as free open software written in JavaScript, that runs on or offline, and has a few improvements. And to build a web site where the community can gather together, share their content, debate in their forums, document in their wikis, and build and explore each other's cities on the map of their Earth."*
 
-**Stretch Goals:**
+Stretch goals:
 1. Open up the game, modularize and document it
 2. Enable modders to create content: buildings, scenarios, disasters, vehicles, monsters
 3. 3D visualization with Minecraft/Lego-style building tools
 4. Scale into social, collaborative, democratic multi-player
 5. Fully develop educational potential via Piaget, Papert, Kay, Nelson, Lall
 
-**Technology Stack (2014):**
+Technology stack (2014):
 JavaScript, HTML5, Canvas, WebGL, WebRTC, Node.js, GitHub
 
-**MOOLLM Today:** The same vision, but with LLMs as the interpreter instead of JavaScript. YAML instead of JSON. Prose instead of code. The "community gathering place" is now the pub; the "cities" are adventures; the "modding" is skill creation.
+**MOOLLM Today:** The same vision, with an LLM as the interpreter instead of JavaScript, YAML instead of JSON, and prose instead of code. The "community gathering place" is now the pub; the "cities" are adventures; the "modding" is skill creation.
 
 ---
 
 ### On Appreciation and Support
 
-This project represents significant personal investment — time, energy, money, and decades of accumulated knowledge. The work speaks for itself. It's not built for profit but for the joy of creation and the hope that it advances human-computer interaction.
+This project represents significant personal investment of time, energy, money and decades of accumulated knowledge. It isn't built for profit but for the joy of creating it and the hope that it advances human-computer interaction.
 
 If you find value in these ideas, the best support is:
-- **Using them** — Fork the repo, run your own adventures
-- **Extending them** — Write skills, create characters, build worlds
-- **Sharing them** — Tell others who might benefit
-- **Contributing** — [Patreon](https://www.patreon.com/DonHopkins) donations, institutional support
+- Using them: fork the repo and run your own adventures
+- Extending them: write skills, create characters, build worlds
+- Sharing them: tell others who might benefit
+- Contributing: [Patreon](https://www.patreon.com/DonHopkins) donations, institutional support
 
 > *"For the past 35 years, this simulated city has been my home, school and work."*
-> — Don Hopkins
+> (Don Hopkins)
 
 ---
 
@@ -871,7 +872,7 @@ If you find value in these ideas, the best support is:
 
 For the colorful history of The Sims team, BBC documentary correspondence, ethical frameworks, and the books that shaped the game, see:
 
-**→ [sims-team-history.md](./sims-team-history.md)**
+See [sims-team-history.md](./sims-team-history.md).
 
 Includes:
 - The path from SimCity to The Sims (1989-2000)
@@ -886,17 +887,17 @@ Includes:
 
 ## See Also
 
-- [sims-team-history.md](./sims-team-history.md) — The Sims team, BBC documentary, ethical lessons
-- [MOOLLM-EVAL-INCARNATE-FRAMEWORK.md](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#simcity-the-sims-and-the-simulator-effect) — SimCity in context
-- [sims-design-index.md](./sims-design-index.md) — All Sims influences
-- [sims-pie-menus.md](./sims-pie-menus.md) — Pie menu interfaces
-- [don-hopkins-projects.md](../don-hopkins-projects.md) — Full project lineage
-- [skills/party/](../../skills/party/) — Voting and group decisions
-- [skills/speed-of-light/](../../skills/speed-of-light/) — Fast simulation
-- [skills/session-log/](../../skills/session-log/) — Journaling activities
+- [sims-team-history.md](./sims-team-history.md): The Sims team, BBC documentary, ethical lessons
+- [MOOLLM-EVAL-INCARNATE-FRAMEWORK.md](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#simcity-the-sims-and-the-simulator-effect): SimCity in context
+- [sims-design-index.md](./sims-design-index.md): All Sims influences
+- [sims-pie-menus.md](./sims-pie-menus.md): Pie menu interfaces
+- [don-hopkins-projects.md](../don-hopkins-projects.md): Full project lineage
+- [skills/party/](../../skills/party/): Voting and group decisions
+- [skills/speed-of-light/](../../skills/speed-of-light/): Fast simulation
+- [skills/session-log/](../../skills/session-log/): Journaling activities
 
 ---
 
-*"One of the most wonderful possibilities about this venture is that it will bring together very fluent designers from many worlds of computing in the service of the children. We should really try to pull this off!"* — Alan Kay
+"One of the most wonderful possibilities about this venture is that it will bring together very fluent designers from many worlds of computing in the service of the children. We should really try to pull this off!" (Alan Kay)
 
-*"I'd really like to see this happen, it seems like a very worthwhile project at no risk to us."* — Will Wright
+"I'd really like to see this happen, it seems like a very worthwhile project at no risk to us." (Will Wright)

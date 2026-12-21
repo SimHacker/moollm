@@ -1,23 +1,23 @@
 # MOOLLM Eval Incarnate Framework
 
-> **This document has moved.**
+This document has moved.
 
 ---
 
 ## New Location
 
-**[designs/eval/EVAL-INCARNATE-FRAMEWORK.md](./eval/EVAL-INCARNATE-FRAMEWORK.md)**
+[designs/eval/EVAL-INCARNATE-FRAMEWORK.md](./eval/EVAL-INCARNATE-FRAMEWORK.md)
 
 ---
 
 The framework document has been reorganized and expanded. The new version includes:
 
-- **Start Here** section for quick onboarding
-- **Guided reading paths** for different goals
-- **Expanded Empathic Suite** with dovetailing diagram
-- **Boundary Types, Tardis Pattern, Vehicles** sections
-- **Full intellectual lineage** (14 detailed entries)
-- **PostScript lineage** documents
+- A Start Here section for quick onboarding
+- Guided reading paths for different goals
+- An expanded Empathic Suite section with a diagram of how its parts fit together
+- Sections on Boundary Types, the Tardis Pattern and Vehicles
+- The full intellectual lineage (14 detailed entries)
+- PostScript lineage documents
 
 ## Quick Links
 
@@ -31,9 +31,9 @@ The framework document has been reorganized and expanded. The new version includ
 
 ## Related Documents
 
-- [LINGUISTIC-MOTHERBOARD.md](./postscript/LINGUISTIC-MOTHERBOARD.md) — PostScript → NeWS → MOOLLM
-- [BRIAN-REID-POSTSCRIPT-HISTORY.md](./postscript/BRIAN-REID-POSTSCRIPT-HISTORY.md) — 1985 definitive history
+- [LINGUISTIC-MOTHERBOARD.md](./postscript/LINGUISTIC-MOTHERBOARD.md): PostScript, NeWS, MOOLLM
+- [BRIAN-REID-POSTSCRIPT-HISTORY.md](./postscript/BRIAN-REID-POSTSCRIPT-HISTORY.md): the 1985 history of PostScript
 
 ---
 
-**Skills are programs. The LLM is `eval()`. Empathy is the interface.**
+In this framework, skills are programs, the LLM evaluates them as `eval()` does, and empathy is the interface.

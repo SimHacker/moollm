@@ -93,7 +93,7 @@ What matters is that the fast path is derived from the same declaration as the s
 nothing has to be written twice and the two can't drift apart. A dual interface comes from one
 MIDL declaration, and the adventure compiler starts from one YAML tree. Compiling that tree
 produces a browsable artifact that needs no model at runtime. The
-[tagsonomy compiler](webtop/hyperties/LINK-RESOLUTION.md#the-build-step-is-the-whole-trick)
+[tagsonomy compiler](webtop/hyperties/LINK-RESOLUTION.md#the-build-step)
 design does the same for links and categories: a model proposes titles, tags and categories at
 build time, and the build turns them into a static artifact that can be navigated without a
 model. MIDL did the equivalent for interfaces about thirty years earlier.

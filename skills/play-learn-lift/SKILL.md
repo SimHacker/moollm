@@ -17,17 +17,17 @@ tags: [moollm, methodology, pedagogy, workflow, learning]
 The three-stage journey from curiosity to mastery to teaching. The core MOOLLM methodology.
 
 This is **programming by demonstration**
-([Cypher, *Watch What I Do*, MIT Press 1993](http://acypher.com/wwid/)) —
-except the demonstrator is you and the recording is your own session
+([Cypher, *Watch What I Do*, MIT Press 1993](http://acypher.com/wwid/)),
+except that the demonstrator is you and the recording is your own session
 transcript. Do the thing once (PLAY), inspect how you actually did it with
 [cursor-mirror](../cursor-mirror/) (LEARN), and lift the procedure into a
 reusable skill (LIFT). Worked example, end to end:
-[the Prestoration](../../designs/prestoration/) — one performed PDF
-correction, introspected from its transcript, lifted into
+[the Prestoration](../../designs/prestoration/), where one performed PDF
+correction was introspected from its transcript and lifted into
 [change-name](../change-name/).
 
 > [!TIP]
-> **This IS the methodology.** Every other skill is an expression of `PLAY-LEARN-LIFT`. Start here.
+> **This is the methodology.** Every other skill is an expression of `PLAY-LEARN-LIFT`. Start here.
 
 ---
 
@@ -55,17 +55,17 @@ Most learning is backwards:
 - ❌ Master before sharing
 - ❌ Fear mistakes
 
-PLAY-LEARN-LIFT inverts it:
-- ✅ **Do first**, understand emerges
+PLAY-LEARN-LIFT reverses this:
+- ✅ **Do first**, and understanding emerges
 - ✅ **Share while learning**, teaching accelerates mastery
-- ✅ **Mistakes are features**, not bugs
+- ✅ **Mistakes are expected**, not bugs
 
 ---
 
 ## Philosophy
 
 > **"Low floor, high ceiling, wide walls"**
-> — Seymour Papert / Mitch Resnick
+> (Seymour Papert / Mitch Resnick)
 
 | Principle | Meaning |
 |-----------|---------|
@@ -77,13 +77,13 @@ Papert's constructionism anchors PLAY: build first, learn by making, then share 
 
 ### Failure-Friendly
 
-MOOLLM is unbreakable by design. Files remain transparent and inspectable. State can always be recovered. Experimentation is not just allowed but encouraged. Git acts as your safety net, catching every fall.
+MOOLLM is unbreakable by design. Files remain transparent and inspectable. State can always be recovered. Experimentation is not just allowed but encouraged. Git acts as your safety net.
 
 ---
 
 ## Each Stage in Detail
 
-### 🎮 PLAY
+### PLAY
 
 > *"What if I just..."*
 
@@ -93,9 +93,9 @@ MOOLLM is unbreakable by design. Files remain transparent and inspectable. State
 - "Oops" is learning data
 - Everything is reversible (git, append-only logs)
 
-**Capture everything**: Even dead ends teach something.
+**Capture everything**: even dead ends teach something.
 
-### 📚 LEARN
+### LEARN
 
 > *"I noticed you do this often..."*
 
@@ -105,7 +105,7 @@ MOOLLM is unbreakable by design. Files remain transparent and inspectable. State
 - Knowledge deepens organically
 - The "aha!" moments
 
-**Document patterns**: Future-you will thank present-you.
+**Document patterns**, so that your future self can use them.
 
 #### LEARN Sub-Phases (Platform-Legible Self-Eval)
 
@@ -113,13 +113,13 @@ When LEARN involves potential rule changes or skill upgrades, use explicit sub-p
 
 | Phase | Action | Gate |
 |-------|--------|------|
-| **OBSERVE** | Collect traces, note patterns, analyze behavior | None — always safe |
+| **OBSERVE** | Collect traces, note patterns, analyze behavior | None, always safe |
 | **PROPOSE** | Draft changes, describe rationale, show diff | Review checkpoint |
 | **COMMIT** | Apply changes after human approval | Human commit required |
 
-This separation makes self-evaluation "platform-legible" — automated systems can see that observation is separate from action, and rule changes require explicit human approval. The agent never modifies its own rules unilaterally.
+This separation makes self-evaluation "platform-legible": automated systems can see that observation is separate from action, and rule changes require explicit human approval. The agent never modifies its own rules unilaterally.
 
-### 🚀 LIFT
+### LIFT
 
 > *"Here's what I learned..."*
 
@@ -129,7 +129,7 @@ This separation makes self-evaluation "platform-legible" — automated systems c
 - Community grows stronger
 - Everyone rises together
 
-**Share the journey**: The path matters, not just the destination.
+**Share the journey**: the path matters as well as the destination.
 
 #### LIFT Provenance (Audit-Friendly Upgrades)
 
@@ -146,45 +146,45 @@ provenance:
 
 This makes upgrades audit-friendly: anyone can trace back to the original observations, see who approved the lift, and understand why the pattern was worth crystallizing.
 
-#### LIFT is earned — dogfood the concrete before you abstract the generic
+#### LIFT is earned: use the concrete before you abstract the generic
 
 The most common way LIFT goes wrong is **lifting too early**: extracting a clean, generic skill from
-a shape you have only *imagined*, not *used*. You end up with a beautiful abstraction that fits
-nothing, because you abstracted before the concrete instance told you what it was actually for.
+a shape you have only *imagined*, not *used*. The result is an abstraction that fits nothing,
+because you abstracted before the concrete instance showed what it was for.
 
-The gate: **use the specific thing first; let it teach you the general thing.**
+The gate: **use the specific thing first, and let it teach you the general thing.**
 
 - Build and run the **concrete instance** in a real playground (e.g. a `repo-show`) before you try to
-  extract the **generic** (a reusable `show` skill). The generic is a *reward you earn* by using the
-  specific, not a starting assumption.
-- **Intentional scheduling.** Schedule the dogfooding as a deliberate PLAY/LEARN step — don't lift
-  reactively the moment something looks reusable. Give it enough real use to reveal its seams,
-  defaults, and failure modes. Then lift.
+  extract the **generic** (a reusable `show` skill). The generic is earned by using the
+  specific, not assumed at the start.
+- **Intentional scheduling.** Schedule the dogfooding (using the thing yourself) as a deliberate
+  PLAY/LEARN step. Don't lift reactively the moment something looks reusable. Give it enough real
+  use to reveal its seams, defaults, and failure modes. Then lift.
 - **Where lifted things go.** Fundamental, reusable *core* and *designs* belong in the **public,
   shared library** (MOOLLM skills) so others can build on them. Instance-specific glue stays in the
-  playground. LIFT is precisely the act of moving proven core *down* into the shared layer.
+  playground. LIFT is the act of moving proven core *down* into the shared layer.
 
 **LIFT readiness checklist** (all should be true before extracting a generic skill):
 
-- [ ] The concrete instance has been **used in anger** more than once (not just written).
-- [ ] Use surfaced at least one **surprise** — a default, seam, or failure the design didn't predict.
+- [ ] The concrete instance has been **used for real work** more than once (not just written).
+- [ ] Use surfaced at least one **surprise**: a default, seam, or failure the design didn't predict.
 - [ ] You can name **what it's good for** (and what it isn't) from experience, not intention.
-- [ ] The generic would serve a **second, real** caller — not a hypothetical one.
+- [ ] The generic would serve a **second, real** caller, not a hypothetical one.
 - [ ] Provenance (above) can point at actual logs, not plans.
 
-> **Premature LIFT is Lift-Learn-Play in disguise.** If you can't yet say what the thing is *from
+> **Premature LIFT is Lift-Learn-Play in the wrong order.** If you can't yet say what the thing is *from
 > having used it*, you're still in PLAY. Stay there a little longer.
 
-**Lineage — Oliver Steele's *Instance-First Development* (2004).** This gate is the methodology twin
-of Steele's essay [*Classes and Prototypes*](https://blog.osteele.com/2004/03/classes-and-prototypes/):
+**Lineage: Oliver Steele's *Instance-First Development* (2004).** This gate follows the same
+methodology as Steele's essay [*Classes and Prototypes*](https://blog.osteele.com/2004/03/classes-and-prototypes/):
 > *"one implements functionality for a single instance, and then refactors the instance into a class
 > that supports multiple instances… This avoids premature abstraction… It's easier to generalize
 > from two examples than from one."*
-OpenLaszlo made the transition seamless via the **Instance Substitution Principle** — an instance can
+OpenLaszlo made the transition seamless via the **Instance Substitution Principle**: an instance can
 be replaced by its own definition without changing semantics, because class-member and instance-member
-definitions are *syntactically parallel* (prototype-based, à la Self). LIFT is exactly that refactor:
-you earn the class by using the instance. Steele notes it's **orthogonal to test-driven development** —
-both implement the specific first, then generalize.
+definitions are *syntactically parallel* (prototype-based, as in Self). LIFT is that refactor:
+you earn the class by using the instance. Steele notes it is **orthogonal to test-driven development**,
+since both implement the specific first, then generalize.
 
 ---
 
@@ -198,7 +198,7 @@ After LIFT, you discover new areas to PLAY in:
 PLAY → LEARN → LIFT → (inspire) → PLAY → ...
 ```
 
-The pun is deliberate: **jazz** is free exploration (PLAY), and **standards** are both jazz classics everyone knows AND the reusable patterns you crystallize (LIFT). The learning happens in between!
+The wordplay is deliberate: **jazz** is free exploration (PLAY), and **standards** means both the jazz classics everyone knows and the reusable patterns you crystallize (LIFT). The learning happens in between.
 
 - Teaching reveals gaps in your own understanding
 - Helping others sparks new questions
@@ -226,7 +226,7 @@ Edgebox's probe -> analyze -> call flow is an operational PLL precedent: PLAY pr
 
 ## The Three Sister Directories
 
-Every skill embodies PLL through three implementation directories:
+Every skill follows PLL through three implementation directories:
 
 | Sister | Role | PLL Phase | What Lives Here |
 |--------|------|-----------|-----------------|
@@ -247,17 +247,17 @@ PLAY with templates → LEARN from examples → LIFT into scripts
 
 ### Why This Matters
 
-- **Templates** are prompts for exploration — they invite the LLM to instantiate
-- **Examples** capture what works — they're templates that have been played with
-- **Scripts** automate what repeats — they're the ultimate LIFT product
+- **Templates** are prompts for exploration: they invite the LLM to instantiate them
+- **Examples** capture what works: they're templates that have been played with
+- **Scripts** automate what repeats: they're the end product of LIFT
 
-This is why MOOLLM skills have this structure. It's not arbitrary — it's PLL crystallized into filesystem layout.
+This is why MOOLLM skills have this structure. It follows from PLL and is laid out in the filesystem.
 
 See also:
-- [MOOPMAP.md](../../designs/MOOPMAP.md) — The semantic pyramid, with three sisters at the base
-- [sister-script/](../sister-script/) — Automation born from documentation
-- [cursor-mirror/](../cursor-mirror/) — Python structured for LLM comprehension (sniffable-python exemplar)
-- [no-ai-slop/examples/](../no-ai-slop/examples/) — Anti-patterns documented as learning material
+- [MOOPMAP.md](../../designs/MOOPMAP.md): the semantic pyramid, with three sisters at the base
+- [sister-script/](../sister-script/): automation born from documentation
+- [cursor-mirror/](../cursor-mirror/): Python structured for LLM comprehension (an example of sniffable-python)
+- [no-ai-slop/examples/](../no-ai-slop/examples/): anti-patterns documented as learning material
 
 ---
 
@@ -300,7 +300,7 @@ See: [PROTOCOLS.yml#PLAY-LEARN-LIFT](../../PROTOCOLS.yml)
 
 ## The Intertwingularity
 
-PLL is the methodology. Other skills are its expressions.
+(Intertwingularity is Ted Nelson's word for how everything is interconnected.) PLL is the methodology. Other skills are its expressions.
 
 ```mermaid
 graph TD

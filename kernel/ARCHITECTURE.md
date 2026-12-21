@@ -51,7 +51,7 @@ Smart orchestrators (such as MOOCO, MOOLLM's own orchestrator, and other custom 
 
 ### The Magic Dictionary Analogy
 
-Smart orchestrators work like the magic dictionaries of NeWS PostScript.
+Smart orchestrators work like the magic dictionaries of NeWS PostScript: ordinary-looking data that the system backs.
 
 In NeWS (the Network extensible Window System, Sun's PostScript-based window system), PostScript dictionaries such as `processes`, `canvases` and `events` looked like normal data structures but were backed by the window system. Reading from them queried the system; writing to them made system calls. The code didn't need to know this; it only read and wrote dictionaries.
 
@@ -350,7 +350,7 @@ An advertisement is an event handler, but the event doesn't have to exist as a f
 - A concept                # Player feels lonely → pet_cat scores higher
 - A delegated method       # Another skill routes a message here
 - A need state             # Hunger > 0.7 activates food-related ads
-- Just... a message        # No file, no YAML, just intent
+- A plain message          # No file, no YAML, just intent
 ```
 
 The handler can choose whether to write the event down:
@@ -552,4 +552,4 @@ See also `designs/MOO-HERITAGE.md` for the full analysis, including the MOO and 
 
 ---
 
-The kernel is kept small and predictable so that the interesting behavior lives in skills.
+The kernel is kept small and predictable, and application behavior is defined in skills.

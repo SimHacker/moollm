@@ -1,19 +1,18 @@
 # SimAntics Virtual Machine → MOOLLM
 
-> *The visual programming language inside The Sims*
-> *Skills are programs. The LLM is the VM.*
+SimAntics is the visual programming language inside The Sims. In MOOLLM, skills are programs and the LLM is the virtual machine (VM) that runs them.
 
-## The Insight
+## The Idea
 
-SimAntics was The Sims' secret weapon: a visual programming language embedded in the game engine. Every object's behavior — how a Sim uses a toilet, how a refrigerator dispenses food, how a phone connects calls — was written in SimAntics "tree code."
+SimAntics was a visual programming language built into the game engine. Every object's behavior was written in it as "tree code": how a Sim uses a toilet, how a refrigerator dispenses food, how a phone connects calls.
 
-MOOLLM takes this further: **skills are programs, the LLM is the virtual machine.**
+MOOLLM goes a step further: skills are programs, and the LLM is the virtual machine.
 
 ---
 
 ## Tree Code
 
-**Sims:** Behaviors were "trees" — branching decision structures:
+**Sims:** Behaviors were "trees": branching decision structures:
 
 ```
 IF person.bladder < 20
@@ -38,13 +37,13 @@ When bladder need is critical:
 5. Apply comfort buff if successful
 ```
 
-The structure is the same — conditional behavior trees. The syntax is prose instead of nodes.
+The structure is the same: conditional behavior trees. The syntax is prose instead of nodes.
 
 ---
 
 ## Tree Tables
 
-**Sims:** Every object had a "tree table" — a registry of available interactions:
+**Sims:** Every object had a "tree table", a registry of its available interactions:
 
 | Tree ID | Name | Type | Guard |
 |---------|------|------|-------|
@@ -90,7 +89,7 @@ Same pattern: a registry of what this object can do, with guards controlling ava
 | `Create Object` | Spawn new object |
 | `Relationship` | Modify social bonds |
 
-**MOOLLM:** LLM-native primitives are semantic:
+**MOOLLM:** The primitives are semantic, in terms the LLM understands:
 
 | MOOLLM Concept | Function |
 |----------------|----------|
@@ -103,7 +102,7 @@ Same pattern: a registry of what this object can do, with guards controlling ava
 | Create `.yml` file | Spawn new entity |
 | Update `relationships:` | Modify social bonds |
 
-SimAntics had 150 primitives because they were hardcoded. MOOLLM has *infinite* primitives because the LLM can understand any operation described in prose.
+SimAntics had 150 primitives because they were hardcoded. MOOLLM has no fixed set, because the LLM can understand any operation described in prose.
 
 ---
 
@@ -173,7 +172,7 @@ result:
   narrative: "Palm finds relief at the facilities."
 ```
 
-Or simply: the LLM continues the narrative, implying success or failure through what happens next.
+Or the LLM continues the narrative, and what happens next shows whether the action succeeded or failed.
 
 ---
 
@@ -199,7 +198,7 @@ SERVE-DRINK:
     garnish: optional string
 ```
 
-Or implicit through context — "serve the usual" means the LLM knows what "usual" means for this customer.
+Or implicit through context: given "serve the usual", the LLM knows what "usual" means for this customer.
 
 ---
 
@@ -213,7 +212,7 @@ IF person.age >= 18
   allow_drink
 ```
 
-**MOOLLM:** [Comment Intelligence](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#comment-intelligence). Comments are first-class:
+**MOOLLM:** [Comment Intelligence](../eval/EVAL-INCARNATE-FRAMEWORK.md#comment-intelligence). Comments are part of the program:
 
 ```yaml
 # Only adults may order from the bar
@@ -223,7 +222,7 @@ access:
   # Note: age_check is responsibility of budtender
 ```
 
-Comments aren't ignored — they're context that shapes LLM behavior.
+The LLM doesn't ignore comments. They are context that shapes its behavior.
 
 ---
 
@@ -313,7 +312,7 @@ BREAKPOINT at "Cook Food" line 12
 3. The LLM explains its reasoning
 4. Check [return-stack](../../skills/return-stack/) for decision history
 
-No formal breakpoints — the LLM can always explain itself.
+There are no formal breakpoints, but the LLM can explain its own reasoning.
 
 ---
 
@@ -322,7 +321,7 @@ No formal breakpoints — the LLM can always explain itself.
 | SimAntics VM | MOOLLM LLM |
 |--------------|------------|
 | Interprets tree nodes | Interprets prose skills |
-| ~150 hardcoded primitives | Infinite semantic operations |
+| ~150 hardcoded primitives | Open-ended semantic operations |
 | Compiled behavior files | YAML + Markdown files |
 | Type-checked parameters | Context-understood arguments |
 | Stack-based execution | Narrative-based flow |
@@ -334,9 +333,9 @@ No formal breakpoints — the LLM can always explain itself.
 
 ## The Evolution
 
-SimAntics was revolutionary for 1997 — a visual programming language accessible to designers, not just programmers. Objects could have complex behaviors without C++ code.
+In 1997 SimAntics was a new thing: a visual programming language that designers could use, not just programmers. Objects could have complex behaviors without C++ code.
 
-MOOLLM completes the evolution:
+MOOLLM continues the sequence:
 
 ```
 1997: Visual programming (SimAntics)
@@ -346,7 +345,7 @@ MOOLLM completes the evolution:
 2026: Skills as prose programs (MOOLLM)
 ```
 
-The final step: you don't need visual tools OR programming syntax. You write what you want in prose. The LLM understands.
+The latest step needs neither visual tools nor programming syntax. You write what you want in prose, and the LLM interprets it.
 
 ---
 
@@ -378,14 +377,14 @@ Tree: Use Toilet (ID: 127)
 
 When a character needs to use the toilet:
 
-1. **Check need** — Only proceed if bladder need is pressing
-2. **Navigate** — Route to bathroom, check toilet availability
-3. **Wait if occupied** — Queue a brief wait, retry
-4. **Use facility** — Describe the action appropriately
-5. **Update state**:
-   - Set bladder need to satisfied
-   - Increase toilet cleanliness debt
-6. **Narrate exit** — Character resumes activities
+1. Check need: only proceed if the bladder need is pressing.
+2. Navigate: route to the bathroom and check whether the toilet is available.
+3. Wait if occupied: queue a brief wait, then retry.
+4. Use the facility: describe the action appropriately.
+5. Update state:
+   - Set the bladder need to satisfied
+   - Increase the toilet's cleanliness debt
+6. Narrate the exit: the character resumes other activities.
 
 ### State Changes
 
@@ -395,37 +394,35 @@ after:
   toilet.cleanliness: -10
 ```
 
-The logic is identical. The expression is human.
+The logic is the same. It is written in a form people can read.
 
 ---
 
 ## Why This Matters
 
-SimAntics proved that:
-1. Complex behaviors can emerge from simple primitives
-2. Non-programmers can author interactive content
-3. The simulation is in the *composition*, not the engine
+SimAntics showed three things:
+1. Complex behaviors can come from simple primitives.
+2. Non-programmers can author interactive content.
+3. The simulation lives in the composition of trees, not in the engine.
 
-MOOLLM inherits all of this:
-1. Complex behaviors emerge from simple skill invocations
-2. Anyone who can write prose can author skills
-3. The simulation emerges from *skill composition* in natural language
+MOOLLM keeps all three:
+1. Complex behaviors come from simple skill invocations.
+2. Anyone who can write prose can author skills.
+3. The simulation comes from composing skills in natural language.
 
-SimAntics was the proto-LLM for objects. MOOLLM is the realized vision.
+SimAntics let designers give objects behavior without writing C++, and MOOLLM does the same with prose and an LLM.
 
 ---
 
 ## See Also
 
-- [MOOLLM-EVAL-INCARNATE-FRAMEWORK.md](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md) — Full architecture
-- [skills/action-queue/](../../skills/action-queue/) — Action execution
-- [skills/return-stack/](../../skills/return-stack/) — Execution tracing
-- [skills/card/](../../skills/card/) — Method advertisements (tree tables)
-- [sims-find-best-action.md](./sims-find-best-action.md) — Autonomy algorithm
-- [sims-happy-friends-home.md](./sims-happy-friends-home.md) — The design that needed SimAntics
+- [MOOLLM-EVAL-INCARNATE-FRAMEWORK.md](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md): the full architecture
+- [skills/action-queue/](../../skills/action-queue/): action execution
+- [skills/return-stack/](../../skills/return-stack/): execution tracing
+- [skills/card/](../../skills/card/): method advertisements (tree tables)
+- [sims-find-best-action.md](./sims-find-best-action.md): the autonomy algorithm
+- [sims-happy-friends-home.md](./sims-happy-friends-home.md): the design that needed SimAntics
 
 ---
 
-*"SimAntics Programming Primitives Subroutines Return Values Parameters Comments Tree Properties Tree Tracing Tree Debugging Tree Breakpoints"*
-
-Every one of these exists in MOOLLM — as natural language.
+The SimAntics features covered above (programming, primitives, subroutines, return values, parameters, comments, tree properties, tree tracing, tree debugging, tree breakpoints) each have a counterpart in MOOLLM, written in natural language.

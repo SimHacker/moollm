@@ -230,7 +230,7 @@ Soul City is meant to be a place like Simopolis.
 | Character rendering and animation | In progress, live | [VitaMoo](https://github.com/SimHacker/MicropolisCore/tree/main/packages/vitamoo), [vitamoo.space](https://vitamoo.space) |
 | Reading the Sims control panel from the screen | Built; not yet checked against a real frame | [sims1 bridge](https://github.com/SimHacker/MicropolisCore/tree/main/apps/screen-angel/modules/soul-angel/bridges/sims1) |
 | Character, mind mirror, incarnation skills | Built | moollm [`skills/`](https://github.com/SimHacker/moollm/tree/main/skills) |
-| L4: `ContentIndex` for VitaMoo, `CHARACTER.yml` emitter, `sims-uplift` CLI | Planned (roadmap 0.1–0.4) | [roadmap Phase 0](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/soul-city-uplift-roadmap.md#phase-0--end-to-end-uplift-of-one-save-file-12-weeks) |
+| L4: `ContentIndex` for VitaMoo, `CHARACTER.yml` emitter, `sims-uplift` CLI | Planned (roadmap 0.1–0.4) | [roadmap Phase 0](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/soul-city-uplift-roadmap.md#phase-0-end-to-end-uplift-of-one-save-file-12-weeks) |
 | Companion app, SPR2 export, write-back, git overlay | Planned (0.5–0.8) | same |
 | Content registry | Planned (0.9) | [sims-content-registry.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/sims-content-registry.md) |
 | Soul Album, album server, StoryMaker graph | Specified | [SOUL-ALBUM.yml](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/modules/soul-angel/SOUL-ALBUM.yml), [family-album-as-storymaker.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/family-album-as-storymaker.md) |

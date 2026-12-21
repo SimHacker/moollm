@@ -183,12 +183,12 @@ the rest of this document takes its vocabulary:
 > At this point in history, I think it's best to skip the "component technology" middleman and
 > integrate extensions directly into the JavaScript engine itself.
 
-— [HN 12975257](https://news.ycombinator.com/item?id=12975257), archived at
+Source: [HN 12975257](https://news.ycombinator.com/item?id=12975257), archived at
 [`designs/object-system/sources/2016-com-synopsis.md`](../designs/object-system/sources/2016-com-synopsis.md).
-Ten years later, that is what the kernel does: there is no component ABI, no IDL (interface definition language) and no plugin loader.
+Ten years later, the kernel works that way: there is no component ABI, no IDL (interface definition language) and no plugin loader.
 A skill is a directory, and the compiled result is a closure the host's JavaScript engine can run directly. From COM we kept the
 [dual-interface design](../designs/DIRECTORY-AS-IUNKNOWN.md#dual-interfaces-a-fast-path-and-a-slow-path-from-one-declaration)
-(a fast path and a slow path from one declaration); the component layer is what the quoted sentence drops.
+(a fast path and a slow path from one declaration), and dropped the component layer, as the quoted sentence says.
 
 Following [Vanessa Freudenberg's SqueakJS work](https://freudenbergs.de/vanessa/publications/Freudenberg-2014-SqueakJS.pdf), we compile to JavaScript, not WebAssembly. JavaScript engines are highly optimized, JavaScript runs everywhere, and debugging JavaScript is much easier than debugging WASM. SqueakJS showed this by running a complete Smalltalk system in plain JavaScript, without Emscripten or WASM.
 
@@ -545,7 +545,7 @@ SEND aF001 methodA arg1 arg2
 | `SEND obj method` | `queryInterface(path, iid)` |
 | Shell interpreter | LLM + JS runtime |
 
-### Why This Matters
+### What this shows
 
 1. Proof of concept: Sun shipped this, and it worked.
 2. Not novel: we are combining ideas that have already worked, not inventing new ones.

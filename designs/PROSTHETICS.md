@@ -128,21 +128,21 @@ it belongs to.
 | K-lines | a name reactivating a state | filenames, citations, dated correspondence |
 | Level-bands, P-trees | attention you cannot inspect | the fog, the torches, the ladder of resolutions |
 
-The last two aren't faculties, and calling them faculties would be tidy and false.
+The last two aren't faculties, and calling them faculties would be tidy but inaccurate.
 Model-skepticism and community are conditions: the model you absorbed, and the group you are in.
 They fail from outside in, which is why the remedies are structural rather than mental.
 
 ## The distinguishing question
 
-Whose loop is this closing?
+The question is whose loop the device is closing.
 
 A prosthetic needs no purpose of its own and should not have one. The setpoint stays with the
 person; the device is like eyeglasses, which have no opinions. That answers the standing
 objection in [TELEOLOGY.md](TELEOLOGY.md): there is no autopoietic closure here (no
 self-maintaining system with its own purposes) and no subjective unity, and neither absence is a
-defect. A machine that claimed its own purposes would be the zombie the objection warns about.
+defect. A machine that claimed its own purposes would be the "zombie" the objection warns about.
 
-So the test isn't whether someone is inside. It is whose loop closes. This stack can answer for
+So the test is whose loop closes, not whether someone is inside. This stack can answer for
 a mechanical reason, not a moral one: the motives are in YAML, in git, with an author and a
 timestamp, and you can change them. When purpose is a coordinate you can print, any frame can be
 asked what it is for ([korz purpose-dimension](korz/korz-prime/examples/purpose-dimension.md)).
@@ -175,7 +175,7 @@ do. That rule is stated as a lint in
 [AXES-NOT-CAMPS](AXES-NOT-CAMPS.md) uses it to dissolve a well-known opposition between two
 camps.
 
-The diagnostic is the same in every row, and it isn't about features: who set the setpoint. That
+The diagnostic is the same in every row, and it isn't about features. It asks who set the setpoint. That
 is why the anger at a folding thread that started this line of work was justified and not just
 irritation. Twenty minutes spent assembling a view is destroyed because the product's loop closes
 on engagement and yours closes on reading.
@@ -207,22 +207,22 @@ on engagement and yours closes on reading.
 
 ## Repo shows: writing and performing at once
 
-The register for a repo show, meaning a live show built around a repository and performed from
-it, is better illustrated by one clip than it might seem.
+A repo show is a live show built around a repository and performed from it. One video clip
+illustrates the approach.
 
 Bill O'Reilly's teleprompter failure ([1.8 million views](https://www.youtube.com/watch?v=vu2NK5REvWM)):
 *"I'll write it and we'll do it live."* Then the countdown, five, four, three, and the live read
 is clean.
 
-His competence was never in question; the script was. He could do it without the prompter, and a
-repo show makes the same bet. The preparation is the repo, so you can improvise on air because
-the material is already loaded. You don't need a script if the material is on disk.
+The script failed, not his competence. He could do it without the prompter, and a repo show
+makes the same bet. The preparation is the repo, so the presenter can improvise on air because
+the material is already loaded. A script isn't needed if the material is on disk.
 
 Writing and performing become one act. "I'll write it and we'll do it live" describes the whole
-format: the artifact is written during the show, and the show is the writing. That is why the
-center of the work is a repository and not a video file.
+format: the artifact is written during the show. That is why the center of the work is a
+repository and not a video file.
 
-The failure is part of the content. For the same reason, the negative results, the unmet
+The failure is part of the content. The negative results, the unmet
 requests, and the pages annotated as wrong years later are kept in these repos on purpose.
 
 See also: [GITHUB-AS-MMORPG.md](GITHUB-AS-MMORPG.md) (the mechanics this page reads as

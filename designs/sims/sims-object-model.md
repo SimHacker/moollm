@@ -471,7 +471,7 @@ Separation of:
 
 ## See Also
 
-- [MOOLLM-EVAL-INCARNATE-FRAMEWORK.md](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#cardyml-the-skill-interface) — CARD.yml as object interface
+- [MOOLLM-EVAL-INCARNATE-FRAMEWORK.md](../eval/EVAL-INCARNATE-FRAMEWORK.md#cardyml-the-skill-interface) — CARD.yml as object interface
 - [skills/room/](../../skills/room/) — Room and containment
 - [sims-portable-objects.md](./sims-portable-objects.md) — Carrying, inventory, containment
 - [sims-simantics-vm.md](./sims-simantics-vm.md) — Object behaviors

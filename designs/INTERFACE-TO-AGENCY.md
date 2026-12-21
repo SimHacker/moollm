@@ -77,8 +77,8 @@ generalizes. With a shared interface it runs both ways.
 
 |                   | Person to agent                                      | Agent to person                                                              |
 | ----------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------- |
-| **Demonstration** | you do it by hand; the agent watches and generalizes | the agent does it through the same visible controls; you watch and learn how |
-| **Dictation**     | you say what you want; the agent proposes the edit   | the agent says what it did or wants to do, pointing at what changed          |
+| Demonstration | you do it by hand; the agent watches and generalizes | the agent does it through the same visible controls; you watch and learn how |
+| Dictation         | you say what you want; the agent proposes the edit   | the agent says what it did or wants to do, pointing at what changed          |
 
 
 All four need the same condition: one interface that both parties can see and operate. Hide the
@@ -147,11 +147,11 @@ tasks, or undo and replay act at the wrong level.
 
 ## Where this sits
 
-- [DIRECTORY-AS-IUNKNOWN.md](./DIRECTORY-AS-IUNKNOWN.md) — the mechanism: a directory as an interface-bearing object
-- [skills/design-sense/masters/ben-shneiderman.md](../skills/design-sense/masters/ben-shneiderman.md) — his votes and vetoes as a loadable head
-- Brad Myers, intelligent interaction techniques proposal, [arXiv:2609.16295](https://arxiv.org/abs/2609.16295) (2026), and *Pick, Click, Flick! The Story of Interaction Techniques* ([ixtbook.com](https://www.ixtbook.com)) — a related argument made from inside the interaction technique
-- Allen Cypher (ed.), *Watch What I Do: Programming by Demonstration*, MIT Press, 1993, full text at [acypher.com/wwid](http://acypher.com/wwid/) — the book the two-direction claim extends
-- [skills/design-sense/lenses/direct-manipulation.md](../skills/design-sense/lenses/direct-manipulation.md) — the lens
-- [skills/cursor-mirror/characters/i-beam/CONSTITUTION.md](../skills/cursor-mirror/characters/i-beam/CONSTITUTION.md) — the anti-Clippy constitution, which is this argument applied to one character
-- [skills/representation-ethics/](../skills/representation-ethics/) — consent records as files
-- [AGENTS-DEBATE-1997.md](./AGENTS-DEBATE-1997.md) — the 1997 debate from the published record: both positions, the people who shaped it, and two lines of work that answer the question from the floor
+- [DIRECTORY-AS-IUNKNOWN.md](./DIRECTORY-AS-IUNKNOWN.md): the mechanism, a directory as an object that carries an interface
+- [skills/design-sense/masters/ben-shneiderman.md](../skills/design-sense/masters/ben-shneiderman.md): his votes and vetoes as a head the model can load
+- Brad Myers, intelligent interaction techniques proposal, [arXiv:2609.16295](https://arxiv.org/abs/2609.16295) (2026), and *Pick, Click, Flick! The Story of Interaction Techniques* ([ixtbook.com](https://www.ixtbook.com)): a related argument made from inside the interaction technique
+- Allen Cypher (ed.), *Watch What I Do: Programming by Demonstration*, MIT Press, 1993, full text at [acypher.com/wwid](http://acypher.com/wwid/): the book the two-direction claim extends
+- [skills/design-sense/lenses/direct-manipulation.md](../skills/design-sense/lenses/direct-manipulation.md): the lens
+- [skills/cursor-mirror/characters/i-beam/CONSTITUTION.md](../skills/cursor-mirror/characters/i-beam/CONSTITUTION.md): the anti-Clippy constitution, which is this argument applied to one character
+- [skills/representation-ethics/](../skills/representation-ethics/): consent records as files
+- [AGENTS-DEBATE-1997.md](./AGENTS-DEBATE-1997.md): the 1997 debate from the published record: both positions, the people who shaped it, and two lines of work that answer the question from the floor

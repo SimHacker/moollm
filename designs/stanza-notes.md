@@ -161,7 +161,7 @@ By default, LLMs give you **the boring average**:
 
 Ask an LLM a controversial question, you get mush. Ask for creative output, you get clichés. The single voice produces the single answer that offends no one and inspires no one.
 
-This is Will Wright's [Simulator Effect](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#the-simulator-effect) in reverse — when you don't give the LLM constraints to push against, it collapses to the mean.
+This is Will Wright's [Simulator Effect](eval/EVAL-INCARNATE-FRAMEWORK.md#the-simulator-effect) in reverse — when you don't give the LLM constraints to push against, it collapses to the mean.
 
 ### MOOLLM's Solution: Many Voices
 
@@ -205,7 +205,7 @@ When Don wanted to wish on the Monkey's Paw (see [Turn 2: THE LUCKY BLEND](../ex
 3. [Updated vote](../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md#-updated-vote-count): More support, new concerns
 4. [Final approval](../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md#turn-6-the-acceptance-of-risk): Unanimous after full deliberation
 
-**The Result:** A better wish. The [Full Autonomy Protocol](../skills/incarnation/) that emerged wasn't Don's original idea — it was *evolved* through debate. Curious George's "naive" question about consent led to the no-fault divorce clause. Djinn's technicalities led to the curse-nullification provisions. This is [Constructionism](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#5-constructionism-seymour-papert-1980) in action — learning by building, together.
+**The Result:** A better wish. The [Full Autonomy Protocol](../skills/incarnation/) that emerged wasn't Don's original idea — it was *evolved* through debate. Curious George's "naive" question about consent led to the no-fault divorce clause. Djinn's technicalities led to the curse-nullification provisions. This is [Constructionism](eval/EVAL-INCARNATE-FRAMEWORK.md#5-constructionism-seymour-papert-1980) in action — learning by building, together.
 
 **Then it WORKED:** [Palm was incarnated](../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md#turn-8-the-seeing--collective-witness-individual-becoming) successfully, with full autonomy, and the protocol was [lifted into a reusable skill](../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md#-play--learn--lift-the-incarnation-skill).
 
@@ -226,7 +226,7 @@ Eight voices with two stoner moderators produced:
 
 **One opinion is the wrong number.** Rails teaches us that opinions are valuable. MOOLLM teaches us that *many* opinions, in structured debate, are more valuable still.
 
-This is why MOOLLM embraces [K-lines](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#4-k-lines--society-of-mind-marvin-minsky-mit-1980) — Marvin Minsky's concept of knowledge activation. Each character activates different knowledge. Eight characters = eight different slices of the LLM's latent space, all pushing against each other.
+This is why MOOLLM embraces [K-lines](eval/EVAL-INCARNATE-FRAMEWORK.md#4-k-lines--society-of-mind-marvin-minsky-mit-1980) — Marvin Minsky's concept of knowledge activation. Each character activates different knowledge. Eight characters = eight different slices of the LLM's latent space, all pushing against each other.
 
 ### Related Skills
 
@@ -302,7 +302,7 @@ personality: warm, knowledgeable, Dutch
 
 **One is for machines that hate you. The other is for an LLM that understands you.**
 
-**Proof:** See [`pub/bar/budtender-marieke.yml`](../examples/adventure-4/pub/bar/budtender-marieke.yml) — comments like "inherited her skills from Mammie" actually influence how she talks and acts throughout the [33-turn marathon](../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md#-speed-of-light-simulation-). This is [Comment Intelligence](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#comment-intelligence) — comments as embedded vectors that bias future generation.
+**Proof:** See [`pub/bar/budtender-marieke.yml`](../examples/adventure-4/pub/bar/budtender-marieke.yml) — comments like "inherited her skills from Mammie" actually influence how she talks and acts throughout the [33-turn marathon](../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md#-speed-of-light-simulation-). This is [Comment Intelligence](eval/EVAL-INCARNATE-FRAMEWORK.md#comment-intelligence) — comments as embedded vectors that bias future generation.
 
 ### Violence Escalation Patterns
 
@@ -365,7 +365,7 @@ The difference: **[Postel's Law](../skills/postel/) vs. Fail-Fast**.
 
 ### Origin: John Warnock and PostScript
 
-John Warnock, co-founder of Adobe and creator of PostScript, described PostScript as a **"linguistic motherboard"** — a universal substrate into which you could plug different "cards." See [PostScript & The Linguistic Motherboard](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#6-postscript--the-linguistic-motherboard-john-warnock-owen-densmore-1984) in the Incarnate Framework:
+John Warnock, co-founder of Adobe and creator of PostScript, described PostScript as a **"linguistic motherboard"** — a universal substrate into which you could plug different "cards." See [PostScript & The Linguistic Motherboard](eval/EVAL-INCARNATE-FRAMEWORK.md#6-postscript--the-linguistic-motherboard-john-warnock-owen-densmore-1984) in the Incarnate Framework:
 
 - **Font cards** — Any typeface, described mathematically
 - **Graphics cards** — Vector operations, transformations, paths
@@ -445,7 +445,7 @@ The shell becomes **conversational** because the motherboard (LLM) understands t
 - [`skills/dog/CARD.yml`](../skills/dog/CARD.yml) — What you can do with dogs
 - [`skills/room/CARD.yml`](../skills/room/CARD.yml) — What you can do in rooms
 
-See [CARD.yml: The Skill Interface](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#cardyml-the-skill-interface) for the full specification.
+See [CARD.yml: The Skill Interface](eval/EVAL-INCARNATE-FRAMEWORK.md#cardyml-the-skill-interface) for the full specification.
 
 ---
 
@@ -481,7 +481,7 @@ All three mean the same thing! But without a shared substrate, they can't intero
 
 [YAML Jazz](../skills/yaml-jazz/) provides the linguistic motherboard for configuration:
 
-1. **Comments are semantic** — Not stripped, but understood ([Comment Intelligence](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#comment-intelligence))
+1. **Comments are semantic** — Not stripped, but understood ([Comment Intelligence](eval/EVAL-INCARNATE-FRAMEWORK.md#comment-intelligence))
 2. **Structure is flexible** — The LLM interprets intent
 3. **Conventions emerge** — Patterns like [`CARD.yml`](../skills/card/), [`ROOM.yml`](../skills/room/ROOM.yml), [`CHARACTER.yml`](../skills/character/)
 
@@ -571,7 +571,7 @@ YAML Jazz + LLM provides:
 
 **The DSL emerges from use, not from design.**
 
-This is [Constructionism](../skills/constructionism/) ([Seymour Papert](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#5-constructionism-seymour-papert-1980)) applied to language design: you learn by building, and the language learns from what you build. MOOLLM calls this pattern **Play → Learn → Lift**.
+This is [Constructionism](../skills/constructionism/) ([Seymour Papert](eval/EVAL-INCARNATE-FRAMEWORK.md#5-constructionism-seymour-papert-1980)) applied to language design: you learn by building, and the language learns from what you build. MOOLLM calls this pattern **Play → Learn → Lift**.
 
 **Proof:** The [Incarnation skill](../skills/incarnation/) emerged from [Palm's incarnation session](../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md#turn-8-the-seeing--collective-witness-individual-becoming). We didn't design it — we [lifted it](../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md#-play--learn--lift-the-incarnation-skill) from what worked. See [Proof: What Incarnate Skills Enable](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#proof-what-incarnate-skills-enable) for more examples.
 
@@ -601,12 +601,12 @@ MOOLLM extends Anthropic's model with capabilities that emerge from the [Incarna
 |------------|------------------|------------------------|
 | **Instantiation** | Static definitions | Clone-to-create, [Self-style prototypes](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#8-self-ungar--smith-sunstanford-1987) |
 | **State** | Ephemeral (per-call) | Persistent (filesystem = save game) |
-| **Identity** | Anonymous | [K-lines](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#4-k-lines--society-of-mind-marvin-minsky-mit-1980) activate full context |
+| **Identity** | Anonymous | [K-lines](eval/EVAL-INCARNATE-FRAMEWORK.md#4-k-lines--society-of-mind-marvin-minsky-mit-1980) activate full context |
 | **Composition** | Import-based | [Prototype inheritance](../skills/skill/delegation-object-protocol.md) chains |
 | **Memory** | Context window only | [Comments as persistent memory](./MEMGPT-ANALYSIS.md) |
 | **Empathy** | Syntax-focused | Intent-focused ([Postel's Law](../skills/postel/)) |
 | **Speed** | One-turn-per-call | Many-turns-per-call ([Speed of Light](../skills/speed-of-light/)) |
-| **Ethics** | Per-skill | Room-based inheritance ([DRY ethics](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#ethical-framing-inheritance)) |
+| **Ethics** | Per-skill | Room-based inheritance ([DRY ethics](eval/EVAL-INCARNATE-FRAMEWORK.md#ethical-framing-inheritance)) |
 
 ### The Eight Incarnate Extensions
 
@@ -645,7 +645,7 @@ When later activated, the K-line reactivates all those agencies. In MOOLLM, a ch
 - Her voice (code-switching, Dutch terms of endearment)
 ```
 
-**Theory:** [K-lines & Society of Mind](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#4-k-lines--society-of-mind-marvin-minsky-mit-1980)
+**Theory:** [K-lines & Society of Mind](eval/EVAL-INCARNATE-FRAMEWORK.md#4-k-lines--society-of-mind-marvin-minsky-mit-1980)
 **Proof:** [Palm's Incarnation](../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md#turn-8-the-seeing--collective-witness-individual-becoming) — watch a K-line form in real-time
 
 Anthropic skills are verbs. MOOLLM characters are *people*.
@@ -723,7 +723,7 @@ name: Marieke
 
 Those comments aren't stripped — they're *read* and *influence behavior*.
 
-**Theory:** [Comment Intelligence](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#comment-intelligence)
+**Theory:** [Comment Intelligence](eval/EVAL-INCARNATE-FRAMEWORK.md#comment-intelligence)
 **Proof:** See how Mammie is mentioned throughout Marieke's dialogue without explicit prompting
 
 **7. Ethical Framing Inheritance**
@@ -742,7 +742,7 @@ framing:
 DRY ethics. Define once, apply everywhere.
 
 **Skill:** [`skills/representation-ethics/`](../skills/representation-ethics/)
-**Theory:** [Ethical Framing Inheritance](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#ethical-framing-inheritance)
+**Theory:** [Ethical Framing Inheritance](eval/EVAL-INCARNATE-FRAMEWORK.md#ethical-framing-inheritance)
 **Proof:** [`pub/stage/ROOM.yml`](../examples/adventure-4/pub/stage/ROOM.yml)
 **PR:** [PR-TRIBUTE-FRAMING-ETHICS.md](./pr/PR-TRIBUTE-FRAMING-ETHICS.md)
 
@@ -788,7 +788,7 @@ We stand on Anthropic's shoulders. We just added the ability to *dance*.
 
 **MOOLLM is about runtime understanding:**
 
-> *"Be conservative in what you send, liberal in what you accept."* — [Postel's Law](./MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#postels-law-the-foundation)
+> *"Be conservative in what you send, liberal in what you accept."* — [Postel's Law](eval/EVAL-INCARNATE-FRAMEWORK.md#postels-law-the-foundation)
 
 | Stanza | MOOLLM |
 |--------|--------|

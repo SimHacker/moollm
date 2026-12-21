@@ -1,6 +1,6 @@
 ---
 name: soul-city
-description: Liminal place prototype — rooms, shops, tools, objects; souls walk here
+description: Place prototype between games: rooms, shops, tools, objects; souls walk here
 license: MIT
 tier: 1
 related: [soul, mind, character, persona, room, object, vehicle, adventure, micropolis, incarnation, party, inventory, memory-palace]
@@ -9,14 +9,15 @@ tags: [moollm, soul-city, prototype, place, city, map, rooms, roads, shops]
 
 # Soul City
 
-Reusable **place** prototype — rooms, roads, shops, tools, objects, plazas,
-vehicles. Souls walk here ([soul](../soul/)).
+A reusable place prototype: rooms, roads, shops, tools, objects, plazas and
+vehicles. Souls walk here ([soul](../soul/)). It is the shared hub that bridged games trade
+through, and it sits between games.
 
 Human entry: [README.md](README.md) → [SOUL-MODEL.md](SOUL-MODEL.md)
 
-Inspiration: Will Wright's 1996 Stanford lecture, where he named **data portability** as the
+Inspiration: Will Wright's 1996 Stanford lecture, where he named data portability as the
 thing he was working on and then demoed an unreleased Dollhouse by loading a SimCity city into
-it — [lecture notes](../../designs/sims/sims-will-wright-microworlds-1996.md).
+it ([lecture notes](../../designs/sims/sims-will-wright-microworlds-1996.md)).
 
 ## Grain
 
@@ -33,30 +34,32 @@ flowchart TD
 
 ## Contents
 
-- **Rooms, roads, maps, plazas** — spatial index
-- **Shops, tools, objects** — city affordances
-- **Vehicles** — movable inhabitables
-- **Souls** — citizens and visitors; each authors its mind graph
-- **Parties** — multi-soul travel
+- Rooms, roads, maps, plazas: the spatial index
+- Shops, tools, objects: what the city offers its inhabitants
+- Vehicles: movable places that characters can occupy
+- Souls: citizens and visitors; each authors its own mind graph
+- Parties: groups of souls traveling together
 
 ## Cross-game
 
 Souls may bridge to characters, personas, and minds in other games. Each game keeps its own
-organization — one mind per game, as an **organelle**, in that game's own format, unflattened.
-[incarnation](../incarnation/) — grant and author architectures.
+organization: one mind per game, kept as an organelle (a part of a character in that game's own
+format, not converted to a common one).
+See [incarnation](../incarnation/) for the grant and author architectures.
 
 Two kinds of crossing at a save-file border, and they are different primitives:
 
 | Gate | Who crosses | Received as |
 |------|-------------|-------------|
-| Hydraulics | A displaced population | Conserved quantity — `measure` / `drain` / `squirt` |
+| Hydraulics | A displaced population | A conserved quantity: `measure` / `drain` / `squirt` |
 | Role gate | A named traveler | An office, a byline, a seat |
 
-The act is **transmigration**, not import/export — souls are travelers, and most are refugees
-(delisted games, retired servers, formats locked on purpose), so the statuses that apply are
-the ones borders use: traveler, expat, immigrant, refugee. Never cargo.
+The act is called transmigration, and we don't call it import or export. Souls are travelers,
+and most are refugees (from delisted games, retired servers and formats locked on purpose), so
+the statuses that apply are the ones borders use: traveler, expat, immigrant, refugee. A soul
+is never cargo.
 
-Identity rule: **fork and sync, never transport.** Both sides stay alive; shared fields sync;
+Identity rule: fork and sync, never transport. Both sides stay alive; shared fields sync;
 the soul is saved before any ending is played. Conservation means nobody vanishes at the border,
 and no soul is returned to a world that can no longer hold it.
 
@@ -73,19 +76,19 @@ object should reuse its allocated ID; changing instances in saves requires
 an explicit placement/update operation. Preserve unknown metadata, disclose
 lossy conversions, and check rights before publication or redistribution.
 
-Protocol: [SOUL-BRIDGES.md](SOUL-BRIDGES.md) · luggage: [SOUVENIRS.md](SOUVENIRS.md) ·
-terms: [GLOSSARY.md](GLOSSARY.md) ·
-world-to-world (non-save-file) travel: [PORTABLE-NPCS.md](PORTABLE-NPCS.md).
+Protocol: [SOUL-BRIDGES.md](SOUL-BRIDGES.md). Luggage: [SOUVENIRS.md](SOUVENIRS.md).
+Terms: [GLOSSARY.md](GLOSSARY.md). World-to-world travel that doesn't involve a save file:
+[PORTABLE-NPCS.md](PORTABLE-NPCS.md).
 
 ## Instances
 
 | Instance | Role |
 |----------|------|
-| [`examples/characters/robin/`](examples/characters/robin/) | Worked SOUL-MODEL character — body, persona, soul, three minds |
-| [`examples/adventure-4/`](../../examples/adventure-4/) | Bootstrap walkable seed; three imported games interoperating |
+| [`examples/characters/robin/`](examples/characters/robin/) | Worked SOUL-MODEL character: body, persona, soul, three minds |
+| [`examples/adventure-4/`](../../examples/adventure-4/) | Bootstrap seed you can walk through; three imported games interoperating |
 | [`examples/soul-city/`](../../examples/soul-city/) | Sims-citizen seed |
-| [MicropolisCore](https://github.com/SimHacker/MicropolisCore) | Design + implementation: product, roadmap, bridge SDK |
-| [Soul City catalog](https://github.com/SimHacker/WillWrightShowForFood/tree/main/catalogs/soul-city) | Platform layer — object shops, content pipeline, GUID registry, distribution and rights |
+| [MicropolisCore](https://github.com/SimHacker/MicropolisCore) | Design and implementation: product, roadmap, bridge SDK |
+| [Soul City catalog](https://github.com/SimHacker/WillWrightShowForFood/tree/main/catalogs/soul-city) | Platform layer: object shops, content pipeline, GUID registry, distribution and rights |
 
 ## Bound documents
 
@@ -95,7 +98,7 @@ MOOLLM-side machinery underneath the soul files:
 [ENDOSYMBIOSIS.md](../../designs/object-system/ENDOSYMBIOSIS.md) ·
 [sims-design-index.md](../../designs/sims/sims-design-index.md)
 
-MicropolisCore-side design + implementation:
+MicropolisCore-side design and implementation:
 [soul-city.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/soul-city.md) ·
 [characters-as-hydrogen.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/characters-as-hydrogen.md) ·
 [roadmap](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/soul-city-uplift-roadmap.md) ·

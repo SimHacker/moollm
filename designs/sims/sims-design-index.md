@@ -1,17 +1,10 @@
 # The Sims → MOOLLM Design Index
 
-> *How The Sims architecture influences MOOLLM*
-
-> *Chris Trottier, Will Wright, Jim Mackraz, Jamie Doornbos, Eric Bowman, Patrick J Barrett III, Don Hopkins → MOOLLM*
+How the architecture of The Sims influences MOOLLM. The people whose work it draws on: Chris Trottier, Will Wright, Jim Mackraz, Jamie Doornbos, Eric Bowman, Patrick J Barrett III and Don Hopkins.
 
 ## The Inheritance
 
-The Sims (1997-2000) solved hard problems in human simulation:
-- How do you make characters feel alive?
-- How do you balance player control with autonomy?
-- How do you make simulation feel like storytelling?
-
-MOOLLM inherits these solutions, translated for the LLM era.
+The Sims (1997-2000) had to solve three problems in simulating people: making characters feel alive, balancing player control with the characters' own autonomy, and making a simulation work as storytelling. MOOLLM reuses these solutions, translated for LLMs.
 
 ---
 
@@ -21,12 +14,12 @@ MOOLLM inherits these solutions, translated for the LLM era.
 
 | Document | Sims Concept | MOOLLM Application |
 |----------|--------------|-------------------|
-| [sims-will-wright-microworlds-1996.md](./sims-will-wright-microworlds-1996.md) | Will Wright's Stanford lecture | Toys vs games, distributed AI, Trurl's vision |
-| [MEDIUM-RESCUE.md](./MEDIUM-RESCUE.md) | Getting the writing off Medium | Article layers 1996/2000/2023, Wayback archaeology, Edith |
+| [sims-will-wright-microworlds-1996.md](./sims-will-wright-microworlds-1996.md) | Will Wright's Stanford lecture | Toys versus games, distributed AI, Trurl's vision (the machine in Stanislaw Lem's story that builds a whole kingdom inside a box) |
+| [MEDIUM-RESCUE.md](./MEDIUM-RESCUE.md) | Getting the writing off Medium | Article layers 1996/2000/2023, recovery from the Wayback Machine, Edith |
 | [sims-maxis-requirements.md](./sims-maxis-requirements.md) | Seven Points of Sim | Core design principles |
 | [sims-happy-friends-home.md](./sims-happy-friends-home.md) | Project X proposal | Three Pillars, plug-ins |
 | [sims-find-best-action.md](./sims-find-best-action.md) | Autonomy algorithm | Action queue, advertisements |
-| [sims-astrology.md](./sims-astrology.md) | Astrillogical Signs discovery | K-lines, Simulator Effect, implication over simulation |
+| [sims-astrology.md](./sims-astrology.md) | Astrillogical Signs discovery | K-lines, the Simulator Effect, implication over simulation |
 
 ### System-Specific Documents
 
@@ -57,15 +50,20 @@ MOOLLM inherits these solutions, translated for the LLM era.
 
 | Document | Covers | Key MOOLLM Mappings |
 |----------|--------|---------------------|
-| [../ethics/GENERATIVE-AGENTS-SMALLVILLE.md](../ethics/GENERATIVE-AGENTS-SMALLVILLE.md) | Stanford's "Generative Agents" (2023) — The Sims meets LLMs | Memory, reflection, emergence, ethical scaffolding |
+| [../ethics/GENERATIVE-AGENTS-SMALLVILLE.md](../ethics/GENERATIVE-AGENTS-SMALLVILLE.md) | Stanford's "Generative Agents" (2023), The Sims with LLMs | Memory, reflection, emergence, ethical scaffolding |
 
-**Note:** Park & Bernstein's "Generative Agents" work explicitly draws from The Sims. Their Smallville is essentially the Sims architecture with LLMs replacing Simantics. This realizes Will Wright's 1996 microworlds vision 27 years later.
+**Note:** Park & Bernstein's "Generative Agents" work explicitly draws from The Sims. Their Smallville has the Sims architecture with LLMs in place of SimAntics, which carries out Will Wright's 1996 microworlds vision 27 years later.
+
+### More Documents
+
+| Document | Covers | Key MOOLLM Mappings |
+|----------|--------|---------------------|
 | [sims-team-history.md](./sims-team-history.md) | Team credits, naming saga, Maxis/EA timeline | Ethics, books, legacy |
 | [sims-inclusivity.md](./sims-inclusivity.md) | LGBTQ+, gender, tolerance | Representation ethics |
 | [sims-queer-identity-formation.md](./sims-queer-identity-formation.md) | "Did The Sims Make You Gay?" video essay | Identity, mirror stage, Lacan, Althusser |
 | [sims-tiny-life.md](./sims-tiny-life.md) | Indie Sims-like, pixel art, modding | Community, abstraction, solo dev |
-| [sims-0-the-missing-game.md](./sims-0-the-missing-game.md) | LCP 1985 to The Sims 2000 | The dropped LCP sequel, Alter Ego, Jones, Tamagotchi, Creatures shipping export in 1996 |
-| [pkd/](../pkd/) — moved out of this folder | Philip K. Dick, 1963/1965/1969/1977 | Layouts as rule sets, the aftermarket, the incompatible-doll wager, the watching mind, captured purpose, the regression of form |
+| [sims-0-the-missing-game.md](./sims-0-the-missing-game.md) | LCP 1985 to The Sims 2000 | The dropped LCP sequel, Alter Ego, Jones, Tamagotchi, the game Creatures shipping character export in 1996 |
+| [pkd/](../pkd/) (moved out of this folder) | Philip K. Dick, 1963/1965/1969/1977 | Layouts as rule sets, the aftermarket, the incompatible-doll wager, the watching mind, captured purpose, the regression of form |
 
 ---
 
@@ -128,7 +126,7 @@ MOOLLM inherits these solutions, translated for the LLM era.
 | **Masking (McCloud)** | Abstract characters, rich world |
 | **Simulator Effect** | Player imagination completes simulation |
 | **Astrillogical Effect** | Perceived effect exceeds computed effect (zodiac = K-line) |
-| **Society of Mind** | [skills/society-of-mind/](../../skills/society-of-mind/) — Minsky's agents, Sims motives |
+| **Society of Mind** | [skills/society-of-mind/](../../skills/society-of-mind/): Minsky's agents, Sims motives |
 | **Constructionism** | Play → Learn → Lift |
 | **Procedural rhetoric** | Values encoded in mechanics |
 | **Fan Simulation** | Ethical character representation |
@@ -151,36 +149,31 @@ MOOLLM inherits these solutions, translated for the LLM era.
 
 ### 1. SimAntics → Skills
 
-**Before:** Visual programming nodes
-**After:** Prose instructions in Markdown
+Before: visual programming nodes. After: prose instructions in Markdown.
 
-Both are "programs" for character behavior. The interpreter changed from a custom VM to an LLM.
+Both are programs for character behavior. The interpreter changed from a custom VM to an LLM.
 
 ### 2. Object Model → YAML Files
 
-**Before:** Binary resources with GUIDs
-**After:** Text files with paths
+Before: binary resources with GUIDs. After: text files with paths.
 
 Both define objects with properties and behaviors. The format changed from binary to human-readable.
 
 ### 3. Numeric Motives → Semantic Needs
 
-**Before:** `hunger = 45` (numeric)
-**After:** `hunger: moderate, satisfied by breakfast` (semantic)
+Before: `hunger = 45` (numeric). After: `hunger: moderate, satisfied by breakfast` (semantic).
 
 Both track character motivation. The representation changed from numbers to meaning.
 
 ### 4. Tree Tracing → Conversation
 
-**Before:** Step through nodes in debugger
-**After:** Ask LLM "why did this happen?"
+Before: step through nodes in a debugger. After: ask the LLM "why did this happen?"
 
 Both enable understanding causality. The interface changed from visual to verbal.
 
 ### 5. Animation → Description
 
-**Before:** 3D mesh + motion data
-**After:** "Palm crossed the room, tail swinging"
+Before: 3D mesh and motion data. After: "Palm crossed the room, tail swinging"
 
 Both communicate action. The medium changed from visual to prose.
 
@@ -188,30 +181,30 @@ Both communicate action. The medium changed from visual to prose.
 
 ## The Preserved Principles
 
-These principles survive from Sims → MOOLLM:
+These principles carry over from The Sims to MOOLLM:
 
-1. **Characters have inner lives** — Needs, personality, goals
-2. **Behavior emerges from motivation** — Not scripted, but driven
-3. **Space shapes behavior** — Rooms, routing, accessibility
-4. **Time matters** — Decay, schedules, crises
-5. **Social dynamics are core** — Relationships, groups, reputation
-6. **The world is inspectable** — No hidden state
-7. **The world is editable** — Change anything
-8. **Autonomy + Control** — Balance player agency with character agency
+1. Characters have inner lives: needs, personality, goals.
+2. Behavior comes from motivation. It isn't scripted.
+3. Space shapes behavior: rooms, routing, accessibility.
+4. Time matters: decay, schedules, crises.
+5. Social dynamics are central: relationships, groups, reputation.
+6. The world is inspectable, with no hidden state.
+7. The world is editable: any part can be changed.
+8. Autonomy and control are balanced: player agency alongside character agency.
 
 ---
 
 ## The New Capabilities
 
-MOOLLM adds what Sims couldn't have:
+MOOLLM adds what The Sims couldn't have:
 
-1. **Natural language understanding** — No predefined options
-2. **Arbitrary reasoning** — Any logic, no tree required
-3. **Real dialogue** — Not icons, actual words
-4. **Meta-cognition** — Characters can reflect on themselves
-5. **Prose as visualization** — Description as rich as graphics
-6. **Infinite primitives** — Any operation describable in English
-7. **Speed of light** — 33 turns in one call
+1. Natural language understanding, with no predefined options.
+2. Arbitrary reasoning: any logic, with no tree required.
+3. Real dialogue in actual words, not icons.
+4. Meta-cognition: characters can reflect on themselves.
+5. Prose as visualization: description can be as rich as graphics.
+6. Unlimited primitives: any operation that can be described in English.
+7. Speed of light: 33 turns in one call.
 
 ---
 
@@ -219,8 +212,8 @@ MOOLLM adds what Sims couldn't have:
 
 ```
 1987: Jeff Braun and Will Wright co-found Maxis
-1989: SimCity — City simulation, emergent behavior
-1989: Don Hopkins plays SimCity at 5:37 AM, forever inspired
+1989: SimCity, a city simulation with emergent behavior
+1989: Don Hopkins plays SimCity at 5:37 AM and is inspired by it
 1993: SimCityNet demonstrated at InterCHI '93
 1995: Project X proposal begins
 1996: Happy-Friends-Home document
@@ -229,7 +222,7 @@ MOOLLM adds what Sims couldn't have:
 1997: Find Best Action algorithm
 1997: Don joins The Sims team at Maxis
 1998-1999: SimAntics development, The Naming Saga
-2000: The Sims ships — 16 million copies
+2000: The Sims ships, 16 million copies
 2000-2020: Expansion packs, sequels, spin-offs
 2002: The Sims Online
 2004: The Sims 2
@@ -245,7 +238,7 @@ MOOLLM adds what Sims couldn't have:
 2022-2024: LLM capabilities mature
 2024: Life by You cancelled
 2025: BBC Documentary on The Sims
-2025-2026: MOOLLM — Sims architecture meets LLM
+2025-2026: MOOLLM, the Sims architecture with LLMs
 ```
 
 ---
@@ -261,7 +254,7 @@ MOOLLM adds what Sims couldn't have:
 | **Jim Mackraz** | "Will Whisperer" / "Tricky Bit" | Development Director, CTG Team Leader; Amiga OS lead dev, Amazon Kindle Fire director |
 | **Jamie Doornbos** | "Soul of the Sims" | Lead programmer, SimAntics |
 | **Eric Bowman** | "Bobo" | C++ architecture |
-| **Don Hopkins** | — | Pie menus, animation, tools |
+| **Don Hopkins** | none listed | Pie menus, animation, tools |
 | **Patrick J Barrett III** | "Sim Brains" | SimAntics programmer |
 | **Ocean Quigley** | "Holodeck" | 3D art director |
 | **Charles London** | "Make It Blue" | Zen art director |
@@ -278,7 +271,7 @@ MOOLLM adds what Sims couldn't have:
 | **Ken Perlin** | Procedural graphics | Noise, spline reticulation |
 | **Scott McCloud** | Comics theory | Masking, empathy, abstraction |
 | **Stanislaw Lem** | Sci-fi, systems | Cyberiad, consciousness |
-| **Philip K Dick** | Sci-fi, paranoia | Perky Pat → The Sims |
+| **Philip K Dick** | Sci-fi, paranoia | Perky Pat, the layout doll in his novel, leading to The Sims |
 | **Alan Kay** | OOP, education | Constructionism, "open the hood" |
 | **Walter Bender** | OLPC, Sugar | Journaling, activities |
 | **Seymour Papert** | Constructionism | Play → Learn → Lift |
@@ -287,37 +280,37 @@ MOOLLM adds what Sims couldn't have:
 
 ## See Also
 
-- [MOOLLM-EVAL-INCARNATE-FRAMEWORK.md](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#simcity-the-sims-and-the-simulator-effect) — Full Sims analysis
-- [The Simulator Effect](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#the-simulator-effect) — Will Wright's insight
-- [marathon-session.md](../../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md) — Sims principles in action
+- [MOOLLM-EVAL-INCARNATE-FRAMEWORK.md](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#simcity-the-sims-and-the-simulator-effect): the full Sims analysis
+- [The Simulator Effect](../eval/EVAL-INCARNATE-FRAMEWORK.md#the-simulator-effect): Will Wright's idea
+- [marathon-session.md](../../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md): Sims principles used in a session
 
 ---
 
 ## Reading Order
 
 **For newcomers to The Sims:**
-1. [sims-will-wright-microworlds-1996.md](./sims-will-wright-microworlds-1996.md) — Will Wright explains everything
-2. [sims-maxis-requirements.md](./sims-maxis-requirements.md) — Philosophy
-3. [sims-happy-friends-home.md](./sims-happy-friends-home.md) — Original vision
-4. [sims-find-best-action.md](./sims-find-best-action.md) — Core algorithm
+1. [sims-will-wright-microworlds-1996.md](./sims-will-wright-microworlds-1996.md) (Will Wright's own explanation)
+2. [sims-maxis-requirements.md](./sims-maxis-requirements.md) (philosophy)
+3. [sims-happy-friends-home.md](./sims-happy-friends-home.md) (the original vision)
+4. [sims-find-best-action.md](./sims-find-best-action.md) (the core algorithm)
 
 **For system-specific deep dives:**
-1. [sims-simantics-vm.md](./sims-simantics-vm.md) — Behavior system
-2. [sims-personality-motives.md](./sims-personality-motives.md) — Character modeling
-3. [sims-social-system.md](./sims-social-system.md) — Relationships
+1. [sims-simantics-vm.md](./sims-simantics-vm.md) (the behavior system)
+2. [sims-personality-motives.md](./sims-personality-motives.md) (character modeling)
+3. [sims-social-system.md](./sims-social-system.md) (relationships)
 
 **For implementation details:**
-1. [sims-object-model.md](./sims-object-model.md) — Data structures
-2. [sims-room-spatial.md](./sims-room-spatial.md) — World structure
-3. [sims-edith-editor.md](./sims-edith-editor.md) — Debugging
-4. [sims-portable-objects.md](./sims-portable-objects.md) — Containment
-5. [sims-services-economy.md](./sims-services-economy.md) — Economy
+1. [sims-object-model.md](./sims-object-model.md) (data structures)
+2. [sims-room-spatial.md](./sims-room-spatial.md) (world structure)
+3. [sims-edith-editor.md](./sims-edith-editor.md) (debugging)
+4. [sims-portable-objects.md](./sims-portable-objects.md) (containment)
+5. [sims-services-economy.md](./sims-services-economy.md) (economy)
 
 **For context and history:**
-1. [sims-team-history.md](./sims-team-history.md) — Maxis/EA timeline, personnel
-2. [sims-inclusivity.md](./sims-inclusivity.md) — Gender and identity
-3. [sims-tiny-life.md](./sims-tiny-life.md) — Indie Sims alternatives
+1. [sims-team-history.md](./sims-team-history.md) (Maxis/EA timeline, personnel)
+2. [sims-inclusivity.md](./sims-inclusivity.md) (gender and identity)
+3. [sims-tiny-life.md](./sims-tiny-life.md) (indie Sims alternatives)
 
 ---
 
-*"The Sims was about simulating humanity. MOOLLM is about understanding it."*
+The Sims was about simulating people. MOOLLM is about understanding them.
