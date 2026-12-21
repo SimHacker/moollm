@@ -41,7 +41,7 @@ Each line links to its section.
   system and HyperLook, a PDP-7 running PIXIE, an Apple ][ running Little Computer People, all
   in a web page, with their disks, data and save files, snapshots you can download, and source
   pinned to what runs.
-- [A wizard does its work once and leaves. An angel stays.](#screen-angels-applications-that-work-for-you)
+- [A wizard does its magic work once and leaves. An angel stays.](#screen-angels-applications-that-work-for-you)
   Screen angels watch over you, show their work, can be undone, and serve you, not the app's
   owner.
 - [Show an angel what to do.](#screen-angels-applications-that-work-for-you) Programming by
