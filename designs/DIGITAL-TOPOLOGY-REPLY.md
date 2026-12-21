@@ -432,7 +432,9 @@ programs without their source. Prefab and Triggers inspired my aQuery proposal o
 jQuery-like selector and event library for the accessibility trees and pixels of desktop
 applications
 ([the proposal and its history](https://github.com/SimHacker/MicropolisCore/tree/main/apps/screen-angel/sources)),
-and aQuery became the design and implementation of Screen Angel.
+and aQuery became the design and implementation of Screen Angel: an Electron app whose native
+extensions give it screen snapshots and video capture, and the platform's APIs for
+accessibility, window management and desktop integration, all driven from TypeScript.
 
 ## Where the hobby model ended up
 
