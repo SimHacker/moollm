@@ -364,8 +364,9 @@ you can't see into or undo, and disappears; MFC's AppWizard wrote your program's
 and was gone. An angel stays with you, shows what it's doing, can be undone, and serves your
 needs, not the application's or its company's.
 
-There isn't one. Each machine in the Machine Room has its own: the Apple ][ angel reads the
-screen and types for you, and the SPARCstation's recipes are the same kind of thing. There
+There isn't just one angel; there are many, each for something particular. In the Machine
+Room, the Apple ][ angel reads the screen and types for you, and the SPARCstation's recipes and
+the PDP-10's program table do the same kind of work in other forms. There
 can be angels for input and output devices, operating systems, window systems, applications,
 tasks that cross applications, and interfaces people make themselves. Following HyperCard and
 HyperLook, angels are made and edited in the same world as what they help: build an
