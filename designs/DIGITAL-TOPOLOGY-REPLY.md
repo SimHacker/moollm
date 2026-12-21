@@ -28,9 +28,10 @@ Each line links to its section.
   Packs are possessions you bought; families are people you made. Players stayed with The
   Sims 4 because "their hundreds of dollars of packs were in The Sims 4, and so were their
   families."
-- [Soul City is where they can go.](#soul-city-wills-idea-held-in-files) Characters as plain
-  files in git, readable by people, programs and language models, and impossible to foreclose
-  because there's no single copy to seize.
+- [Soul City is where they go between games.](#soul-city-wills-idea-held-in-files) A place in
+  between, where characters can stay a while and then move on into other games. They're kept as
+  plain files in git, readable by people, programs and language models, and impossible to
+  foreclose because there's no single copy to seize.
 - [In moollm, the application is a file too.](#moollm-the-application-is-a-file-too)
   Programs, data and history in one repository. Clone it and you have all of it.
 - [Files aren't enough. Agreed.](#files-are-not-sufficient-agreed) Git adds history, links
@@ -459,10 +460,10 @@ them. Will learned that the hard way: the 1991 Oakland Hills firestorm burned hi
 his family got out safe, and rebuilding a life out of replaced things is part of where The Sims
 came from. A family is something you made: people with names, histories, relationships and
 stories, often played over years. Today they can only live in the save files of the game they
-were made in, so leaving the game means leaving them. Soul City is the place they can go
-instead: a family read out of a save, kept as plain files in git with its history, and carried
-across into Tiny Life, an indie life sim already in the family, or whatever comes next, without
-asking the publisher.
+were made in, so leaving the game means leaving them. Soul City is the place between games they
+can go instead: a family read out of a save, kept as plain files in git with its history, and
+carried across into Tiny Life, an indie life sim already in the family, or whatever comes next,
+without asking the publisher.
 
 ## Why these are one thing
 
