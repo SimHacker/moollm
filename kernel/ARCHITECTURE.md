@@ -1,22 +1,22 @@
 # MOOLLM Kernel Architecture
 
-> *"The orchestrator is the Operating System. The LLM is the Coherence Engine. The Repo is the Microworld."*
+MOOLLM treats the orchestrator (the program that runs the model and its tools) as the operating system, the LLM as the coherence engine (described [below](#the-coherence-engine)), and the repository as the microworld the characters and objects live in.
 
 ---
 
 ## Overview
 
-This document captures the **philosophy and design rationale** behind the MOOLLM kernel. The kernel itself (`kernel/`) contains lean operational files; this document explains *why* they work the way they do.
+This document explains the design of the MOOLLM kernel and the reasons for it. The kernel itself (`kernel/`) holds short operational files; this document explains why they work the way they do.
 
-**Current workflow:** Don uses Copilot in VS Code. Start with the
+Current workflow: Don uses Copilot in VS Code. Start with the
 [Copilot driver](drivers/copilot.yml). Cursor remains a supported host, but
 its session database, rules files, and inspection tools are not Copilot
 interfaces. Host capabilities must be checked in the current session.
 
-**See also:**
-- `README.md` — Kernel quick reference (this directory)
-- `drivers/README.md` — Driver structure
-- `../skills/skill/SKILL.md` — How skills relate to kernel
+See also:
+- `README.md`: kernel quick reference (this directory)
+- `drivers/README.md`: driver structure
+- `../skills/skill/SKILL.md`: how skills relate to the kernel
 
 ---
 
@@ -28,7 +28,7 @@ interfaces. Host capabilities must be checked in the current session.
 | Kernel protocols | Tool use, context selection, persistent state, repair, and logging conventions |
 | Model and host | Model inference, supplied context, tool execution, permissions, and session lifecycle |
 
-The kernel provides **infrastructure**, not **semantics**. It doesn't know what "rooms" or "soul chat" mean — that's userland's job.
+The kernel provides infrastructure, not meaning. It doesn't know what "rooms" or "soul chat" mean; skills (the userland) define those.
 
 ---
 
@@ -36,50 +36,50 @@ The kernel provides **infrastructure**, not **semantics**. It doesn't know what 
 
 ### The Core Distinction
 
-**Generic Orchestrators** (such as Copilot in VS Code, Cursor, and ChatGPT,
+Generic orchestrators (such as Copilot in VS Code, Cursor, and ChatGPT,
 without a MOOLLM-specific integration):
 - Cannot parse MOOLLM-specific files
 - Don't understand CARD.yml advertisements
 - Can't inject ambient skills automatically
 - The LLM must manually manage context
 
-**Smart Orchestrators** (like MOOCO, custom implementations):
+Smart orchestrators (such as MOOCO, MOOLLM's own orchestrator, and other custom implementations):
 - Parse CARD.yml advertisements directly
 - Inject ambient skills invisibly into context
-- Manage hot/cold/working-set operationally
-- Keep administrative infrastructure out of LLM's context window
+- Load and evict context according to the hot, cold and working-set records
+- Keep administrative bookkeeping out of the LLM's context window
 
 ### The Magic Dictionary Analogy
 
-Smart orchestrators work like **NeWS PostScript magic dictionaries**:
+Smart orchestrators work like the magic dictionaries of NeWS PostScript.
 
-In NeWS (Network extensible Window System), PostScript dictionaries like `processes`, `canvases`, and `events` appeared to be normal data structures but were actually backed by the window system. Reading from them triggered system queries; writing to them triggered system calls. The code didn't need to know — it just manipulated dictionaries.
+In NeWS (the Network extensible Window System, Sun's PostScript-based window system), PostScript dictionaries such as `processes`, `canvases` and `events` looked like normal data structures but were backed by the window system. Reading from them queried the system; writing to them made system calls. The code didn't need to know this; it only read and wrote dictionaries.
 
 Similarly, a smart MOOLLM orchestrator:
 - Reads `CARD.yml` advertisements and activates matching skills
 - Watches `hot.yml` / `working-set.yml` for context hints
 - Injects ambient skills without the LLM explicitly requesting them
-- Makes edits to these files "magically effect" orchestrator behavior
+- Changes its behavior when these files are edited
 
-The **same skill files work on both orchestrator types** — the mechanism adapts:
-- On generic orchestrators: LLM reads files manually, self-manages context
-- On smart orchestrators: Orchestrator reads files, injects automatically
+The same skill files work on both kinds of orchestrator; only the mechanism differs:
+- On generic orchestrators, the LLM reads the files itself and manages its own context.
+- On smart orchestrators, the orchestrator reads the files and injects them automatically.
 
 ### Advisory Mode vs Operational Mode
 
 | Feature | Generic (Advisory) | Smart (Operational) |
 |---------|-------------------|---------------------|
 | `hot.yml` | Documentation of what SHOULD be prioritized | Actually loaded into context |
-| `cold.yml` | Breadcrumbs for archaeology | Actually evicted from context |
+| `cold.yml` | Notes on what was dropped, for finding it again | Actually evicted from context |
 | `working-set.yml` | Self-documentation | Active context manifest |
 | Ambient skills | LLM must manually load | Injected invisibly |
 | CARD advertisements | Read on demand | Parsed and activated |
 
 ### Reverse Generation Pattern
 
-On generic orchestrators, these files can work **in reverse**:
+On generic orchestrators, these files can work in reverse:
 - Instead of commanding what to load, they record files explicitly read or requested
-- Generate them to reflect what the orchestrator's attention is focused on
+- They are written to show what the session is working on
 - These records are partial: they do not reveal the host's complete hidden context
 
 ---
@@ -88,26 +88,26 @@ On generic orchestrators, these files can work **in reverse**:
 
 ### What Drivers Do
 
-Drivers adapt the MOOLLM constitution to specific orchestrators — like OS drivers adapt to different hardware.
+Drivers adapt the MOOLLM constitution to specific orchestrators, in the way operating system drivers adapt to different hardware.
 
 A driver specifies:
-1. **Detection** — How to identify this orchestrator
-2. **Capabilities** — What features are available
-3. **Tools** — Mapping abstract operations to concrete tool names
-4. **Paths** — Where to store session files
-5. **Adaptations** — Fallbacks for unsupported features
-6. **Limits** — Token limits, file limits, etc.
+1. Detection: how to identify this orchestrator
+2. Capabilities: what features are available
+3. Tools: which concrete tool names carry out each abstract operation
+4. Paths: where to store session files
+5. Adaptations: fallbacks for unsupported features
+6. Limits: token limits, file limits and similar
 
 ### Driver Tiers
 
 | Tier | Description | Example |
 |------|-------------|---------|
-| 1 | Minimal — bare essentials | `generic.yml` |
-| 2 | Basic — read/write/terminal | Basic CLI |
-| 3 | Standard — search, some MCP | ChatGPT |
-| 4 | Advanced — file operations, search, execution; integrations vary | Copilot in VS Code, Cursor |
-| 5 | Premium — custom tools, full MCP | Claude Code, Antigravity |
-| 6 | Custom — full kernel control | MOOCO |
+| 1 | Minimal: only the essentials | `generic.yml` |
+| 2 | Basic: read, write, terminal | Basic CLI |
+| 3 | Standard: search, some MCP | ChatGPT |
+| 4 | Advanced: file operations, search, execution; integrations vary | Copilot in VS Code, Cursor |
+| 5 | Premium: custom tools, full MCP | Claude Code, Antigravity |
+| 6 | Custom: full kernel control | MOOCO |
 
 ### Capability Graceful Degradation
 
@@ -127,7 +127,7 @@ When a feature isn't available, drivers specify fallbacks:
 
 ### The Problem
 
-LLMs are stateless — they don't remember previous turns unless you include them in the prompt. The orchestrator must **assemble context** from:
+LLMs are stateless: they don't remember previous turns unless those turns are included in the prompt. The orchestrator has to assemble context from:
 - Conversation history
 - File contents
 - Search results
@@ -136,14 +136,14 @@ LLMs are stateless — they don't remember previous turns unless you include the
 
 ### MOOLLM's Approach
 
-The kernel provides **context assembly protocol** (`kernel/context-assembly-protocol.md`):
+The kernel provides a context assembly protocol (`kernel/context-assembly-protocol.md`):
 
-1. **Working Set** — Files currently relevant
-2. **Hot Cache** — High-priority items to keep loaded
-3. **Cold Cache** — Items recently evicted (breadcrumbs)
-4. **Summaries** — Compressed representations of large content
+1. Working set: files currently relevant
+2. Hot cache: high-priority items to keep loaded
+3. Cold cache: items recently evicted, with notes for finding them again
+4. Summaries: compressed versions of large content
 
-On generic orchestrators, these are **advisory** — the LLM consults them to remind itself what to load. On smart orchestrators, they're **operational** — the orchestrator reads them and assembles context automatically.
+On generic orchestrators these records are advisory: the LLM consults them to remind itself what to load. On smart orchestrators they are operational: the orchestrator reads them and assembles context automatically.
 
 ---
 
@@ -151,7 +151,7 @@ On generic orchestrators, these are **advisory** — the LLM consults them to re
 
 ### Hot/Cold Model
 
-Inspired by CPU cache hierarchies:
+The model is based on CPU cache hierarchies:
 
 | Record | Purpose | Copilot behavior |
 |--------|---------|------------------|
@@ -163,14 +163,14 @@ Inspired by CPU cache hierarchies:
 
 ### Resolution Hints
 
-Skills can declare **resolution levels** in their CARD.yml:
-- `activation_only` — Just check if skill applies
-- `summary` — Read CARD.yml header
-- `interface` — Read CARD.yml fully
-- `implementation` — Read SKILL.md
-- `full` — Read everything including README.md
+Skills can declare resolution levels in their CARD.yml:
+- `activation_only`: only check whether the skill applies
+- `summary`: read the CARD.yml header
+- `interface`: read all of CARD.yml
+- `implementation`: read SKILL.md
+- `full`: read everything, including README.md
 
-This lets the LLM (or orchestrator) know how deep to page in.
+This tells the LLM (or the orchestrator) how much of a skill to load.
 
 ---
 
@@ -178,10 +178,10 @@ This lets the LLM (or orchestrator) know how deep to page in.
 
 ### What Are Ambient Skills?
 
-Skills that should be **always present** in context, continuously influencing behavior. Examples:
-- `no-ai-slop` — Suppress filler language
-- `yaml-jazz` — Treat YAML comments as semantic data
-- `representation-ethics` — Guidelines for simulating real people
+Ambient skills are skills that should always be in context and apply to everything the model does. Examples:
+- `no-ai-slop`: suppress filler language
+- `yaml-jazz`: treat YAML comments as meaningful data
+- `representation-ethics`: guidelines for simulating real people
 
 ### The Injection Problem
 
@@ -195,11 +195,11 @@ On smart orchestrators:
 1. Orchestrator parses CARD.yml advertisements
 2. Finds skills with `type: AMBIENT`
 3. Injects them into every context assembly
-4. LLM never has to think about it
+4. The LLM doesn't have to manage them
 
 ### Same Files, Different Mechanism
 
-The beauty: **same CARD.yml works both ways**:
+The same CARD.yml works both ways:
 
 ```yaml
 # In any skill's CARD.yml
@@ -210,8 +210,8 @@ advertisements:
     resolution: summary    # Just the header
 ```
 
-- Generic orchestrator: LLM reads this, knows to keep it loaded
-- Smart orchestrator: Parses this, auto-injects skill
+- Generic orchestrator: the LLM reads this and knows to keep the skill loaded.
+- Smart orchestrator: the orchestrator parses this and injects the skill automatically.
 
 ---
 
@@ -285,38 +285,38 @@ be implemented and verified, not inferred from the presence of a driver.
 
 ## The Coherence Engine
 
-The LLM isn't just generating text. It's:
+Besides generating text, the LLM in MOOLLM does five jobs:
 
-1. **Computing Dependencies** — Figuring out what depends on what
-2. **Cross-Checking State** — Verifying consistency against rules
-3. **Refereeing Conflicts** — Resolving parallel agent disagreements
-4. **Orchestrating Simulations** — Running many characters per call
-5. **Maintaining Consistency** — Keeping the microworld coherent
+1. Computing dependencies: working out what depends on what
+2. Cross-checking state: checking consistency against rules
+3. Refereeing conflicts: resolving disagreements between agents working in parallel
+4. Orchestrating simulations: running many characters in one call
+5. Maintaining consistency: keeping the microworld coherent
 
-The kernel provides the **infrastructure** for this; skills provide the **semantics**.
+The kernel provides the infrastructure for this; skills provide the meaning.
 
 ---
 
-## The Universal Foundation: Agents All The Way Down
+## The foundation: agents made of agents
 
-This is the **most fundamental architectural principle** in MOOLLM. Everything else builds on this.
+This is the basic architectural principle of MOOLLM; everything else builds on it.
 
-### Self + Sims = MOOLLM's DNA
+### Self and The Sims
 
-MOOLLM's operating system layer combines two powerful ideas:
+MOOLLM's operating system layer combines ideas from two sources: the Self programming language (David Ungar and Randall Smith) and The Sims (Will Wright).
 
 | From Self (Ungar) | From The Sims (Wright) |
 |-------------------|------------------------|
 | Prototypes & delegation | Advertisements & scoring |
 | Slots (named references) | Needs/motives drive selection |
-| Message passing | Dithering for organic behavior |
+| Message passing | Dithering (random choice among the top few) for varied behavior |
 | Everything clones | Everything advertises |
 
-These aren't skill-specific features. They're the **microcode** everything runs on.
+These aren't features of skills in particular. Everything in MOOLLM is built on them.
 
 ### Advertisements Are Everywhere
 
-Skills have CARD files with advertisements — that's how skills work. But **any object, file, or YAML section can have advertisements**:
+Skills have CARD files with advertisements; that is how skills are found and chosen. But any object, file or YAML section can have advertisements:
 
 ```yaml
 # A room can advertise
@@ -342,7 +342,7 @@ inventory:
 
 ### Events Don't Require Reification
 
-An advertisement is an **event handler** — but the "event" doesn't have to exist as a file:
+An advertisement is an event handler, but the event doesn't have to exist as a file:
 
 ```yaml
 # The "event" can be:
@@ -353,25 +353,25 @@ An advertisement is an **event handler** — but the "event" doesn't have to exi
 - Just... a message        # No file, no YAML, just intent
 ```
 
-The handler can CHOOSE to materialize the event — or not:
+The handler can choose whether to write the event down:
 - Just respond (no file created)
-- Create YAML Jazz in same directory according to a schema
+- Create YAML Jazz (YAML whose comments carry meaning) in the same directory, following a schema
 - Route to an inbox subdirectory
 - Delegate to another skill
 - Multiple dispatch (fan out to several handlers)
 
 ### Advertisements as Lexically Scoped Agents
 
-An advertisement is a **lexically scoped agent** — bound to its directory context:
+An advertisement is a lexically scoped agent, bound to the directory it is in. It:
 
-- **Captures environment** (the directory, the object's state)
-- **Responds to patterns** (triggers)
-- **Can create side effects** (files, messages, state changes)
-- **Or just returns a value**
+- captures its environment (the directory, the object's state)
+- responds to patterns (triggers)
+- can create side effects (files, messages, state changes)
+- or just returns a value
 
-It's like a closure that receives messages and decides what to do.
+It works like a closure that receives messages and decides what to do.
 
-### Agents All The Way Down
+### Agents made of agents
 
 ```mermaid
 graph TB
@@ -392,22 +392,22 @@ graph TB
     style Handler fill:#fff3e0
 ```
 
-Every advertisement is a mini-agent. Every file containing advertisements is an agent. Every directory containing files is an agent. **Agents composed of agents** — Minsky's Society of Mind realized in filesystems.
+Every advertisement is a small agent. Every file containing advertisements is an agent. Every directory containing files is an agent. This is Marvin Minsky's Society of Mind (a mind built from many simple agents) implemented as a file system.
 
 ### Skills Are Just Directories
 
-Skills aren't special. They're directories that happen to have:
-1. `CARD.yml` (interface/advertisements)
+Skills aren't special. They're directories that have:
+1. `CARD.yml` (interface and advertisements)
 2. `SKILL.md` (detailed protocol)
-3. Inherit from the same prototype system everything uses
+3. inheritance from the same prototype system everything else uses
 
-**Anthropic skills embedded in MOOLLM gain all the nice things** that every directory and file already inherits:
+Anthropic skills placed in MOOLLM get the same features every directory and file already inherits:
 - Prototype inheritance (from `parents:`)
 - Advertisement discovery
 - Path variable resolution
 - Empathic linking
 
-We didn't invent prototypes and advertisements **just for skills**. They're for **everything**. Skills just happen to use them well.
+Prototypes and advertisements weren't added for skills; they apply to everything, and skills are one use of them.
 
 ### Universal Composition
 
@@ -434,7 +434,7 @@ graph TB
     style OS fill:#f5f5f5
 ```
 
-**Everything composes with everything else. Not just skills with skills.**
+Any of these can be combined with any other, not only skills with skills.
 
 ### The Heritage
 
@@ -444,12 +444,12 @@ graph TB
 | Slots | Self | Every file is a slot in a directory |
 | Delegation | Self | Resolution walks parent chain |
 | Advertisements | The Sims (Wright) | Any object can advertise capabilities |
-| Dithering | The Sims | Top-N + random for organic selection |
+| Dithering | The Sims | Random choice among the top N, for varied selection |
 | Needs/Motives | The Sims | Context scores advertisements |
 | Society of Mind | Minsky | Agents composed of agents |
 | Actor Model | Hewitt/Agha | Everything is message passing |
 
-**See also:** `designs/MOO-HERITAGE.md` for the full analysis including MOO/LambdaMOO lineage.
+See also `designs/MOO-HERITAGE.md` for the full analysis, including the MOO and LambdaMOO history.
 
 ---
 
@@ -466,21 +466,21 @@ graph TB
 - Prototypes and delegation
 - Objects clone, not instantiate
 - Everything is mutable
-- **Slots + messages = universal primitives** (see "Agents All The Way Down" above)
+- Slots and messages are the basic primitives (see [Agents made of agents](#agents-made-of-agents) above)
 
 ### From The Sims
 
 - Advertisements signal capabilities
 - Needs/motives score relevance
-- Dithering prevents robotic behavior
-- **Every object is an autonomous agent**
+- Dithering keeps behavior from being mechanically predictable
+- Every object is an autonomous agent
 
 ### From Minsky's Society of Mind
 
 - Mind as society of simple agents
 - Agents composed of agents
-- K-lines activate constellations
-- **The filesystem IS a distributed agent system**
+- K-lines (Minsky's term for a link that reactivates a set of agents that were active together) activate those sets
+- The file system is a distributed agent system
 
 ### From Robust-First Computing (Dave Ackley)
 
@@ -491,7 +491,7 @@ graph TB
 ### From Kay/Papert
 
 - Microworld as operating system
-- The repo IS the world
+- The repository is the world
 - Learning through exploration
 
 ### From NeWS
@@ -528,28 +528,28 @@ graph TB
 
 | Topic | Location |
 |-------|----------|
-| **Foundational** | |
+| Foundational | |
 | MOO/LambdaMOO heritage | `../designs/MOO-HERITAGE.md` |
 | Directory as object | `DIRECTORY-AS-OBJECT.md` |
 | Advertisement system | `../skills/advertisement/CARD.yml` |
-| **Kernel** | |
+| Kernel | |
 | Kernel quick reference | `README.md` |
 | Driver structure | `drivers/README.md` |
 | Context assembly | `context-assembly-protocol.md` |
 | Memory management | `memory-management-protocol.md` |
 | Naming conventions | `naming/NAMING.yml` |
-| **Skills** | |
+| Skills | |
 | Skill architecture | `../skills/skill/SKILL.md` |
 | CARD.yml format | `../skills/card/CARD.yml` |
-| **Startup and host-specific inspection** | |
+| Startup and host-specific inspection | |
 | Copilot capabilities and limits | [Copilot driver](drivers/copilot.yml) |
 | Cursor-only session inspection | [cursor-mirror](../skills/cursor-mirror/SKILL.md) |
 | Startup protocol | [bootstrap](../skills/bootstrap/CARD.yml) |
-| **Orchestrators** | |
+| Orchestrators | |
 | Copilot driver | [drivers/copilot.yml](drivers/copilot.yml) |
 | Cursor driver | [drivers/cursor.yml](drivers/cursor.yml) |
 | MOOCO orchestrator | Orchestrator architecture (see orchestrator docs) |
 
 ---
 
-*"Make the kernel boring so the skills can be exciting."*
+The kernel is kept small and predictable so that the interesting behavior lives in skills.

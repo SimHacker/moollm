@@ -1,11 +1,11 @@
 # Selfish COM: Implementation Guide
 
-> **Prerequisites:** Read [DIRECTORY-AS-OBJECT.md](./DIRECTORY-AS-OBJECT.md) first for the core concept.
+Read [DIRECTORY-AS-OBJECT.md](./DIRECTORY-AS-OBJECT.md) first for the core concept.
 
-This document provides detailed examples, code patterns, and transformation specs for implementing Selfish COM. It's intended for:
-- Developers building on this architecture
+Selfish COM is MOOLLM's object model: a directory is an object, as in Microsoft's Component Object Model (COM), whose interfaces are files in it, and objects inherit from prototypes as in the Self language. This document gives detailed examples, code patterns and transformation specifications for implementing it. It is for:
+- developers building on this architecture
 - LLM compilers generating code from YAML
-- Anyone who needs the full picture
+- anyone who needs the complete design
 
 ---
 
@@ -109,7 +109,7 @@ name: Bob the Guard
 tags: [guard, hostile]
 ```
 
-File objects CANNOT contain children. They implement exactly one interface.
+File objects cannot contain children. They implement exactly one interface.
 
 ### Type Declaration
 
@@ -123,7 +123,7 @@ File objects CANNOT contain children. They implement exactly one interface.
 
 ## Inheritance (Self-Style)
 
-> **Real example:** [don-hopkins/CHARACTER.yml](../examples/adventure-4/characters/real-people/don-hopkins/CHARACTER.yml) — Uses `inherits:` for prototype chain
+Real example: [don-hopkins/CHARACTER.yml](../examples/adventure-4/characters/real-people/don-hopkins/CHARACTER.yml), which uses `inherits:` for its prototype chain.
 
 ### Source YAML
 
@@ -167,32 +167,32 @@ home: ./ROOM.yml
 }
 ```
 
-**Compiler flattens inheritance. Runtime does simple property lookup.**
+The compiler flattens inheritance, so the runtime only does simple property lookup.
 
 ---
 
 ## Closure Compilation
 
-> **Live code:** [engine.js:181](../skills/adventure/engine.js#L181)
+Code: [engine.js:181](../skills/adventure/engine.js#L181)
 
 ### Why JavaScript (Not WASM)
 
-This section is the execution of a conclusion Don reached in 2016, at the end of the COM synopsis that
-the rest of this document borrows its vocabulary from:
+This section carries out a conclusion Don reached in 2016, at the end of the COM synopsis from which
+the rest of this document takes its vocabulary:
 
 > At this point in history, I think it's best to skip the "component technology" middleman and
 > integrate extensions directly into the JavaScript engine itself.
 
 — [HN 12975257](https://news.ycombinator.com/item?id=12975257), archived at
 [`designs/object-system/sources/2016-com-synopsis.md`](../designs/object-system/sources/2016-com-synopsis.md).
-Ten years on, that is what the kernel does: there is no component ABI, no IDL, and no plugin loader.
-A skill is a directory, and the compiled artifact is a closure the host engine already knows how to
-run. The [dual-interface reading](../designs/DIRECTORY-AS-IUNKNOWN.md#dual-interfaces-a-fast-path-and-a-slow-path-from-one-declaration)
-is what we kept from COM; the middleman is what the sentence above throws out.
+Ten years later, that is what the kernel does: there is no component ABI, no IDL (interface definition language) and no plugin loader.
+A skill is a directory, and the compiled result is a closure the host's JavaScript engine can run directly. From COM we kept the
+[dual-interface design](../designs/DIRECTORY-AS-IUNKNOWN.md#dual-interfaces-a-fast-path-and-a-slow-path-from-one-declaration)
+(a fast path and a slow path from one declaration); the component layer is what the quoted sentence drops.
 
-Following [Vanessa Freudenberg's SqueakJS insight](https://freudenbergs.de/vanessa/publications/Freudenberg-2014-SqueakJS.pdf): **compile to JavaScript, not WebAssembly**. JS engines are phenomenally optimized, JS runs everywhere, and debugging JS is far easier than debugging WASM. SqueakJS proved this by running a complete Smalltalk system in pure JS — not emscripten, not WASM, just JavaScript.
+Following [Vanessa Freudenberg's SqueakJS work](https://freudenbergs.de/vanessa/publications/Freudenberg-2014-SqueakJS.pdf), we compile to JavaScript, not WebAssembly. JavaScript engines are highly optimized, JavaScript runs everywhere, and debugging JavaScript is much easier than debugging WASM. SqueakJS showed this by running a complete Smalltalk system in plain JavaScript, without Emscripten or WASM.
 
-Our LLM compiler emits JS closures directly. The runtime `eval()`s them. No intermediate representation, no bytecode, no WASM compilation step.
+Our LLM compiler emits JavaScript closures directly, and the runtime runs them with `eval()`. There is no intermediate representation, no bytecode and no WASM compilation step.
 
 ### Closure Signature
 
@@ -210,13 +210,13 @@ All `_js` fields compile to bodies wrapped with:
 
 ### Transformation Example
 
-**Input (YAML):**
+Input (YAML):
 ```yaml
 unlock_condition: |
   Player has the red admin card AND has not triggered the alarm.
 ```
 
-**Output (YAML with compiled _js):**
+Output (YAML with compiled `_js`):
 ```yaml
 unlock_condition: |
   Player has the red admin card AND has not triggered the alarm.
@@ -224,7 +224,7 @@ unlock_condition_js: |
   return subject?.hasItem('red-admin-card') && !world.flags.alarm_triggered
 ```
 
-**Runtime wrapping:**
+Runtime wrapping:
 ```javascript
 const fn = eval(`(world, subject, verb, object) => {
   return subject?.hasItem('red-admin-card') && !world.flags.alarm_triggered
@@ -246,7 +246,7 @@ const fn = eval(`(world, subject, verb, object) => {
 
 ## Runtime Resolution
 
-> **Live code:** [engine.js:3083](../skills/adventure/engine.js#L3083)
+Code: [engine.js:3083](../skills/adventure/engine.js#L3083)
 
 ```javascript
 resolveText(obj, key, subject, verb, object) {
@@ -317,7 +317,7 @@ resolveText(obj, key, subject, verb, object) {
 
 The compiler omits fields not used by the target runtime:
 
-**Source (verbose):**
+Source (verbose):
 ```yaml
 object: red-key
 author_notes: "Design rationale..."      # Editor only
@@ -327,7 +327,7 @@ description: "A small red key"           # ✓ Used
 weight: 0.1                              # ✓ Used
 ```
 
-**Compiled (tree-shaken):**
+Compiled (tree-shaken):
 ```json
 {
   "id": "red-key",
@@ -416,7 +416,7 @@ INTERFACE_FILES = {f'{i.upper()}.YML' for i in INTERFACES}
 
 ## Example: Full Object Lifecycle
 
-> **Real file:** [pub/ROOM.yml](../examples/adventure-4/pub/ROOM.yml) — 930 lines, multiple interfaces, nested rooms
+Real file: [pub/ROOM.yml](../examples/adventure-4/pub/ROOM.yml), 930 lines, with multiple interfaces and nested rooms.
 
 ### 1. Author writes YAML
 
@@ -502,23 +502,23 @@ const canPass = world.resolveCondition(exit, 'guard', player, 'go', 'down');
 
 ---
 
-## Historical Proof: The Densmore-Rosenthal Patent (1991)
+## Prior art: the Densmore-Rosenthal patent (1991)
 
-This architecture isn't theoretical — **it was proven to work 35 years ago**.
+This architecture has been built before: Sun Microsystems implemented the same pattern 35 years ago.
 
 ### [US Patent 5187786A](https://patents.google.com/patent/US5187786A/en)
 
-**Title:** *"Method and apparatus for implementing a class hierarchy of objects in a hierarchical file system"*
+Title: *Method and apparatus for implementing a class hierarchy of objects in a hierarchical file system*
 
-**Inventors:** Owen M. Densmore, David S. H. Rosenthal (Sun Microsystems)
+Inventors: Owen M. Densmore, David S. H. Rosenthal (Sun Microsystems)
 
-**Filed:** April 5, 1991
+Filed: April 5, 1991
 
 ### What the Patent Describes
 
 From the patent abstract:
 
-> *"A method and apparatus for implementing object-oriented programming in a hierarchical file system... directories represent classes and class instances, files contain methods..."*
+> "A method and apparatus for implementing object-oriented programming in a hierarchical file system... directories represent classes and class instances, files contain methods..."
 
 Key mechanisms from the patent:
 
@@ -547,43 +547,43 @@ SEND aF001 methodA arg1 arg2
 
 ### Why This Matters
 
-1. **Proof of concept** — Sun shipped this. It worked.
-2. **Not novel** — We're combining proven ideas, not inventing
-3. **Filesystem IS viable** — Performance concerns are solvable
-4. **Prior art** — The core pattern is in the public domain (patent expired)
+1. Proof of concept: Sun shipped this, and it worked.
+2. Not novel: we are combining ideas that have already worked, not inventing new ones.
+3. The file system is viable as an object store: the performance concerns can be solved.
+4. Prior art: the core pattern is in the public domain (the patent has expired).
 
 ### Owen Densmore's Other Work
 
-Densmore also created **object.ps** for NeWS (Network extensible Window System):
+Densmore also wrote `object.ps` for NeWS (the Network extensible Window System, Sun's PostScript-based window system):
 - OOP implemented in PostScript
 - Dictionaries as objects/classes
 - Dictionary stack for dynamic scoping
 - All NeWS UI toolkits built on this
 
-The same insight: **the data structure IS the object, the interpreter IS the runtime**.
+It follows the same idea: the data structure is the object, and the interpreter is the runtime.
 
 ---
 
 ## See Also
 
-**Documentation:**
-- [DIRECTORY-AS-OBJECT.md](./DIRECTORY-AS-OBJECT.md) — Core concept overview
+Documentation:
+- [DIRECTORY-AS-OBJECT.md](./DIRECTORY-AS-OBJECT.md): core concept overview
 
-**Implementation:**
-- [engine.js](../skills/adventure/engine.js) — Runtime (4200 lines)
-  - [`compileJs()` L181](../skills/adventure/engine.js#L181) — Closure compilation
-  - [`resolveText()` L3083](../skills/adventure/engine.js#L3083) — Dynamic field resolution
-  - [`go()` L3154](../skills/adventure/engine.js#L3154) — Exit guards in action
-- [compile.py](../skills/adventure/compile.py) — Compiler (1150 lines)
+Implementation:
+- [engine.js](../skills/adventure/engine.js): runtime (4200 lines)
+  - [`compileJs()` L181](../skills/adventure/engine.js#L181): closure compilation
+  - [`resolveText()` L3083](../skills/adventure/engine.js#L3083): dynamic field resolution
+  - [`go()` L3154](../skills/adventure/engine.js#L3154): exit guards
+- [compile.py](../skills/adventure/compile.py): compiler (1150 lines)
 
-**Live Examples:**
-- [pub/ROOM.yml](../examples/adventure-4/pub/ROOM.yml) — Multi-interface directory (room + menu)
-- [don-hopkins/CHARACTER.yml](../examples/adventure-4/characters/real-people/don-hopkins/CHARACTER.yml) — Real inheritance example
-- [adventure-4/](../examples/adventure-4/) — Full adventure (96 rooms, 50+ characters)
+Examples:
+- [pub/ROOM.yml](../examples/adventure-4/pub/ROOM.yml): directory with multiple interfaces (room and menu)
+- [don-hopkins/CHARACTER.yml](../examples/adventure-4/characters/real-people/don-hopkins/CHARACTER.yml): inheritance example
+- [adventure-4/](../examples/adventure-4/): full adventure (96 rooms, 50+ characters)
 
-**Prior Art:**
-- [Densmore-Rosenthal Patent US5187786A](https://patents.google.com/patent/US5187786A/en) — 1991 proof this works
-- [Self Language](https://selflanguage.org/) — Prototypes without classes
-- [COM Documentation](https://learn.microsoft.com/en-us/windows/win32/com/component-object-model--com--portal) — Interface-based design
-- [SqueakJS Paper (PDF)](https://freudenbergs.de/vanessa/publications/Freudenberg-2014-SqueakJS.pdf) — Target JS, not WASM
-- [SqueakJS Live Demo](https://squeak.js.org/) — Smalltalk running in your browser right now
+Prior art:
+- [Densmore-Rosenthal Patent US5187786A](https://patents.google.com/patent/US5187786A/en): the 1991 implementation of this pattern
+- [Self Language](https://selflanguage.org/): prototypes without classes
+- [COM Documentation](https://learn.microsoft.com/en-us/windows/win32/com/component-object-model--com--portal): interface-based design
+- [SqueakJS Paper (PDF)](https://freudenbergs.de/vanessa/publications/Freudenberg-2014-SqueakJS.pdf): target JavaScript, not WASM
+- [SqueakJS Live Demo](https://squeak.js.org/): Smalltalk running in the browser

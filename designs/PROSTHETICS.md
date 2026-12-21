@@ -1,122 +1,126 @@
 # Prosthetics
 
-What this whole stack *is*, stated once. Five prosthetics, each for a different unreliable
-faculty, and one question that tells a prosthetic from a slot machine.
+This page states once what the projects in these repositories have in common. Each is a
+prosthetic: a device built for one unreliable mental faculty. There are five, and one question
+separates a prosthetic from a device that serves someone else's goals.
 
-Occasioned by Alan Kay's September 2026 Quora answer, where science appears as a heuristic
-prosthetic built because the unaided commonsense apparatus is poor — Kay's reading of Jerry
-Bruner's *Goedelisation* — and by the observation that everything in these repositories is
-the same kind of device pointed at a different weakness.
+The page was prompted by Alan Kay's September 2026 Quora answer. In it, Kay describes science as
+a heuristic prosthetic, built because the unaided commonsense apparatus is poor (his reading of
+Jerry Bruner's *Goedelisation*). Everything in these repositories is the same kind of device,
+aimed at a different weakness.
 
-Companions: [TELEOLOGY.md](TELEOLOGY.md) (whose setpoint, and where it lives) ·
+Companions: [TELEOLOGY.md](TELEOLOGY.md) (whose setpoint, meaning whose goal the system steers
+toward, and where it is stored) ·
 [../skills/design-sense/lenses/reasoning-is-not-science.md](../skills/design-sense/lenses/reasoning-is-not-science.md)
 (why the check has to be outside the reasoner)
 
 ## The definition, and the inversion that follows from it
 
-A prosthetic is a device built because a faculty is unreliable. Science is the canonical
-case: it had to be *invented*, which means the unaided version was not good enough, which
-means confidence in the unaided version is not a license to set the device down. **It is the
-symptom the device was built for.**
+A prosthetic is a device built because a faculty is unreliable. Science is the standard example.
+It had to be invented, so the unaided version was not good enough, so feeling confident in the
+unaided version is no reason to put the device down. That confidence is the symptom the device
+was built for.
 
-That inversion is the whole argument, and it recurs in every row below. Eyeglasses do not
-make you a careful observer; they make it possible to be one, and you still have to look.
+This inversion is the main argument of the page, and it applies to every row below. Eyeglasses
+don't make you a careful observer. They make it possible to be one, and you still have to look.
 
 ## The five
 
 | Repo | Prosthetic for | The failure it is aimed at |
 |---|---|---|
-| **moollm** | a **society of mind** | Thinking alone collapses into one voice. Your internal committee exists but its members are invisible, so the loudest agent wins and reports back as consensus |
-| **WillWrightShowForFood** | **memory of other people** | Recall launders credit toward whoever you spoke to last and away from whoever asked the good question. The most flattering faculty there is |
-| **webtop** | **attention** | You can see a paragraph and not a corpus; you forget your own path through it within a day; you have no way to record that you understood this and only glanced at that |
-| **MicropolisCore** | **model-skepticism** | A simulation teaches its assumptions as facts, and the player's imagination covers the seams. Your own simulator effect, aimed at the player |
-| **GitHub-as-MMORPG** | **community** | The room empties — peers die, retire, or fall out with you — and from inside it feels like the arguments are still going well |
+| moollm | a society of mind | Thinking alone collapses into one voice. Your internal committee exists but its members are invisible, so the loudest agent wins and reports back as consensus |
+| WillWrightShowForFood | memory of other people | Recall shifts credit toward whoever you spoke to last and away from whoever asked the good question. It is the most flattering faculty there is |
+| webtop | attention | You can see a paragraph but not a corpus; you forget your own path through it within a day; you have no way to record that you understood one part and only glanced at another |
+| MicropolisCore | model-skepticism | A simulation teaches its assumptions as facts, and the player's imagination fills the gaps. This is the simulator effect, aimed at the player |
+| GitHub-as-MMORPG | community | The group thins out as peers die, retire or fall out with you, and from inside it still feels as if the arguments are going well |
 
-### moollm — the parts that disagree, given addresses
+### moollm: the parts that disagree, each with an address
 
-The masters shelf with votes *and vetoes*, the adversarial ambient skills, the claim ledger
-that forces every incoming assertion to be confirmed, disputed, or sourced before a reply
-gets written. The mechanism is that disagreement becomes **addressable**: you cannot quietly
-lose an argument you never knew was happening, because the objector is a file.
+The masters shelf (a set of character files representing people whose views are consulted) with
+votes and vetoes, the adversarial ambient skills (skills that load on every task), and the claim
+ledger, which requires every incoming assertion to be confirmed, disputed or sourced before a
+reply is written. The mechanism is that disagreement becomes addressable: you can't lose an
+argument without noticing if you never knew it was happening, because the objector is a file.
 
-The operative detail is that it loads whether or not anyone asks. A prosthetic you can
-switch off when it disagrees with you is a crutch.
+The important detail is that these skills load whether or not anyone asks for them. A prosthetic
+you can switch off when it disagrees with you is a crutch.
 
-### WillWrightShowForFood — the correction no head produces
+### WillWrightShowForFood: a correction memory alone doesn't make
 
-Claims accumulate instead of overwriting; two dated observations that disagree stay a finding
-rather than a mess; portrayal standards, consent records with evidence, right-to-correct.
+Claims accumulate instead of overwriting each other. Two dated observations that disagree are
+kept as a finding rather than cleaned up. The archive also has portrayal standards, consent
+records with evidence, and a right to correct.
 
-The proof that it works is the one time it fired hardest. An entry in this archive credited
-a friend as the spark of open-source SimCity, and the archive is what forced that back to two
-audience members at a Long Now talk whose names had to be looked up. **An unaided memory does
-not produce that correction**, because nothing inside a head applies pressure to demote a
-friend in favor of two strangers who asked a good question in 2006.
+The clearest evidence that it works is the time it changed the record most. An entry in the
+archive credited a friend as the person who prompted open-source SimCity. The archive's own
+sources moved that credit back to two audience members at a Long Now talk, whose names had to be
+looked up. An unaided memory doesn't produce that correction, because nothing in a person's head
+pushes them to demote a friend in favor of two strangers who asked a good question in 2006.
 
-### webtop — the fovea, and the path you forget taking
+### webtop: where you focus, and the path you forget taking
 
-The ladder of resolutions, semantic zoom, reading cursors as characters with locations, the
-fog of war with memory, torches with authors and decay
+The ladder of resolutions (the same material summarized at several levels of detail), semantic
+zoom, reading cursors shown as characters with locations, a fog of war that remembers what has
+been seen, and torches (markers a reader places) with authors and decay
 ([webtop/READ-UNREAD.md](webtop/READ-UNREAD.md),
 [../skills/mind-mirror/HALLS-AND-ROOMS.md](../skills/mind-mirror/HALLS-AND-ROOMS.md)).
 
-Gwern's footnote supplies the engineering half — the author writes the rung they care about
-and the model fills the ladder. The harder half is the reader's verdicts written back into
-the world, which is what makes attention state an object with a location instead of a feeling.
+Gwern's footnote supplies the engineering half: the author writes the level of detail they care
+about and the model fills in the other levels. The harder half is writing the reader's verdicts
+back into the material, so that attention state becomes an object with a location instead of a
+feeling.
 
-### MicropolisCore — opening the model
+### MicropolisCore: opening the model
 
-Two audience members at a Long Now talk asked Will to open the source so the built-in rules
-and assumptions could be seen and changed, which is the same thing Kay had been criticizing
-SimCity for lacking. That is a prosthetic request: make the model inspectable, because a
-player who cannot see the assumptions absorbs them as facts.
+Two audience members at a Long Now talk asked Will Wright to open the source, so the built-in
+rules and assumptions could be seen and changed. Kay had been criticizing SimCity for lacking
+exactly that. It is a request for a prosthetic: make the model inspectable, because a player who
+can't see the assumptions absorbs them as facts.
 
-The eggs and the screen angel push it further — machine state made legible from outside, in
-light, where a camera can read it.
+The eggs and the screen angel (a device that shows machine state as light on a screen) go
+further: they make machine state readable from outside, as light a camera can read.
 
-### GitHub-as-MMORPG — the room that does not empty
+### GitHub-as-MMORPG: a group that keeps its members
 
-The mechanics are inventoried in [GITHUB-AS-MMORPG.md](GITHUB-AS-MMORPG.md): issues are
-quests, pull requests are proposals to merge one timeline into another argued in public,
-branches are parallel universes, forks are player-owned shards, teams are factions, Actions
-are NPCs that wake on a trigger. That document asks what you can *build* with them. This one
-asks what they *repair*.
+[GITHUB-AS-MMORPG.md](GITHUB-AS-MMORPG.md) lists the mechanics: issues are quests, pull requests
+are public proposals to merge one timeline into another, branches are parallel universes, forks
+are shards owned by players, teams are factions, and Actions are NPCs that wake on a trigger.
+That document asks what you can build with them. This one asks what they repair.
 
-**What they repair is the composition of the room.** The failure mode named in
+They repair who is in the group. The failure described in
 [reasoning-is-not-science](../skills/design-sense/lenses/reasoning-is-not-science.md) is that
-peers are replaced by an audience and the change is invisible from inside, because the
-arguments keep going well. Four of GitHub's mechanics are directly aimed at that:
+peers are replaced by an audience and the change can't be seen from inside, because the arguments
+keep going well. Four of GitHub's mechanics address that directly:
 
-- **Asynchrony** means you can join a conversation late, so the room is not the set of people
-  who happened to be free that evening.
-- **Public disagreement in writing** means neither party loses face to settle it, and the
-  settlement has a date on it.
-- **The artifact carries the state**, so nothing is lost when somebody leaves — the opposite
-  of an institution, where a retirement deletes a decade.
-- **Standing is cheap.** A stranger with a fork has the same access as a founder, which is
-  the same property `ROPE-ME-IN` needs when it grants invocation rights to anyone who can
-  quote the file: a check that only trusted people may apply disappears exactly when you stop
-  trusting the right people.
+- Asynchrony means you can join a conversation late, so the participants aren't limited to the
+  people who happened to be free that evening.
+- Disagreement is public and in writing, so neither party loses face settling it, and the
+  settlement is dated.
+- The artifact holds the state, so nothing is lost when somebody leaves. In an institution, by
+  contrast, a retirement can erase a decade of knowledge.
+- Standing is cheap. A stranger with a fork has the same access as a founder. `ROPE-ME-IN` needs
+  the same property when it grants invocation rights to anyone who can quote the file: a check
+  that only trusted people may apply disappears exactly when you stop trusting the right people.
 
-A character is a lower-stakes handle than a
-reputation, and people will say things in a role they will not say as themselves — which is
-the Bartle and MUD result, and why a repo that admits it is a stage gets contributions a
-professional one does not. The enabling constraint is the thing that keeps it from being
-puppeteering: `real_being`, consent records, right-to-correct, K-line rather than
-impersonation. **Invoke the tradition, never claim the identity.** Without those, a stage
-with real people on it is just ventriloquism with good lighting.
+A character is a lower-stakes identity than a reputation, and people will say things in a role
+that they won't say as themselves. This is the finding from Richard Bartle's work and from MUDs,
+and it is why a repo that admits it is a stage gets contributions a strictly professional one
+doesn't. What keeps this from becoming puppeteering is a set of constraints: `real_being`,
+consent records, a right to correct, and K-lines (a name that calls up a body of work, in
+Minsky's term) rather than impersonation. Invoke the tradition; never claim the identity. Without
+those constraints, a stage with real people on it is someone putting words in their mouths.
 
-And the joke with a point: *oh, and you can use it for software development too.* GitHub
-advertises version control for code and affords an asynchronous multiplayer institution with
-provenance. Which is the advertisement economy's own lesson — the affordance is in the
-coupling, not in the tool's description of itself
-([TELEOLOGY.md](TELEOLOGY.md) calls this the wherecatchem).
+GitHub advertises version control for code. What it actually makes possible is an asynchronous,
+multiplayer institution with provenance, and software development is one use of that. This is
+the lesson of the advertisement economy: what a tool makes possible lies in how it connects to
+its users, not in its description of itself ([TELEOLOGY.md](TELEOLOGY.md) calls this the
+wherecatchem: purpose located in that connection).
 
-## Three are Minsky's mechanisms, externalized. Two are not.
+## Three are Minsky's mechanisms, moved outside. Two are not.
 
-The first three map onto *Society of Mind*'s own machinery, built outside the skull for the
-reason the book cannot give you: an internal mechanism cannot be audited by the apparatus it
-is part of.
+The first three correspond to the machinery in Minsky's *Society of Mind*, built outside the
+head for a reason the book doesn't give: an internal mechanism can't be audited by the apparatus
+it belongs to.
 
 | Minsky | Inside | Outside |
 |---|---|---|
@@ -124,33 +128,31 @@ is part of.
 | K-lines | a name reactivating a state | filenames, citations, dated correspondence |
 | Level-bands, P-trees | attention you cannot inspect | the fog, the torches, the ladder of resolutions |
 
-The last two are not faculties at all, and pretending otherwise would be tidy and false.
-Model-skepticism and community are **conditions**: the model you absorbed, and the room you
-are standing in. They fail from the outside in, which is why the remedies are structural
-rather than cognitive.
+The last two aren't faculties, and calling them faculties would be tidy and false.
+Model-skepticism and community are conditions: the model you absorbed, and the group you are in.
+They fail from outside in, which is why the remedies are structural rather than mental.
 
 ## The distinguishing question
 
-**Whose loop is this closing?**
+Whose loop is this closing?
 
-A prosthetic needs no telos of its own, and should not have one. The setpoint stays in the
-person; the device is eyeglasses, and eyeglasses have no opinions. Which is the honest answer
-to the standing objection in [TELEOLOGY.md](TELEOLOGY.md): there is no autopoietic closure
-here, no subjective unity, and neither absence is an embarrassment — a machine that claimed
-its own purposes would be the zombie the objection warns about.
+A prosthetic needs no purpose of its own and should not have one. The setpoint stays with the
+person; the device is like eyeglasses, which have no opinions. That answers the standing
+objection in [TELEOLOGY.md](TELEOLOGY.md): there is no autopoietic closure here (no
+self-maintaining system with its own purposes) and no subjective unity, and neither absence is a
+defect. A machine that claimed its own purposes would be the zombie the objection warns about.
 
-So the test is not *is there someone inside*. It is whose loop closes, and the reason this
-stack can answer is mechanical rather than virtuous: the motives are in YAML, in git, with an
-author and a timestamp, and you can change them. When purpose is a coordinate you can print,
-any frame can be asked what it is for
-([korz purpose-dimension](korz/korz-prime/examples/purpose-dimension.md)). **The outsourcing
-is not the problem. Hiding it is.**
+So the test isn't whether someone is inside. It is whose loop closes. This stack can answer for
+a mechanical reason, not a moral one: the motives are in YAML, in git, with an author and a
+timestamp, and you can change them. When purpose is a coordinate you can print, any frame can be
+asked what it is for ([korz purpose-dimension](korz/korz-prime/examples/purpose-dimension.md)).
+Handing the checks to a device is fine. Hiding that you did is the problem.
 
 ## Anti-prosthetics
 
-Every row above has a commercial opposite: a device that takes the same faculty and closes
-the loop somewhere else. They are worth naming together, because each one is what the
-corresponding prosthetic is competing against, and each is better funded.
+Every row above has a commercial opposite: a device that takes the same faculty and closes the
+loop on someone else's goal. They belong together, because each is what the matching prosthetic
+competes against, and each has more funding.
 
 | Faculty | Prosthetic | Anti-prosthetic | Whose loop it closes |
 |---|---|---|---|
@@ -162,67 +164,70 @@ corresponding prosthetic is competing against, and each is better funded.
 | Community | a fork with standing | a follower count | the platform |
 | Agency | an agent driving the same named commands you drive | a chat box where the surface used to be | whoever owns the model |
 
-**That last row is the newest and the one currently being installed everywhere**, so it is worth
-stating the mechanism rather than the complaint. Replacing an interface with an agent removes two
-things at once: your ability to do the thing, and anybody's ability to see how it was done. A
-capability reachable only by asking cannot be inspected, scripted, taught, or refused — which is the
-anti-prosthetic definition exactly, since the loop now closes on a setpoint you cannot read. The
-repair is not fewer agents; it is **symmetry of access**, stated as a lint in
-[interfaces-to-agency](../skills/design-sense/lenses/interfaces-to-agency.md) and as the dissolution
-of a famous axis in [AXES-NOT-CAMPS](AXES-NOT-CAMPS.md).
+The last row is the newest, and it is being installed everywhere now, so the mechanism is worth
+stating rather than just the complaint. Replacing an interface with an agent removes two things
+at once: your ability to do the task, and anyone's ability to see how it was done. A capability
+you can reach only by asking can't be inspected, scripted, taught or refused, which fits the
+definition of an anti-prosthetic exactly: the loop closes on a setpoint you can't read. The
+repair isn't fewer agents. It is symmetry of access: you can do directly anything the agent can
+do. That rule is stated as a lint in
+[interfaces-to-agency](../skills/design-sense/lenses/interfaces-to-agency.md), and
+[AXES-NOT-CAMPS](AXES-NOT-CAMPS.md) uses it to dissolve a well-known opposition between two
+camps.
 
-The diagnostic is the same in every row and it is not about features: **who set the
-setpoint.** Which is why the folding-thread rage that started this whole line of work was
-correct and not merely irritation. Twenty minutes of assembling a view is destroyed because
-the product's loop closes on engagement and yours closes on reading.
+The diagnostic is the same in every row, and it isn't about features: who set the setpoint. That
+is why the anger at a folding thread that started this line of work was justified and not just
+irritation. Twenty minutes spent assembling a view is destroyed because the product's loop closes
+on engagement and yours closes on reading.
 
 ## Four tests
 
-1. **Does it still report when you are wrong, especially when you are sure?** A prosthetic
-   that flatters is the failure mode with your name on it.
-2. **Can you switch it off when it disagrees with you?** If yes, it is a crutch. Hence
-   ambient rather than optional.
-3. **Is the grade recorded where you cannot quietly lose it?** Git, dated, with an author —
-   the same test [reasoning-is-not-science](../skills/design-sense/lenses/reasoning-is-not-science.md)
-   applies to a practice, applied to the tooling.
-4. **Whose loop is it closing?** And can you find out by reading a file rather than by
-   trusting a claim.
+1. Does it still report when you are wrong, especially when you are sure? A prosthetic that
+   flatters you fails in the way most specific to you.
+2. Can you switch it off when it disagrees with you? If so, it is a crutch. That is why these
+   checks are ambient rather than optional.
+3. Is the grade recorded where you can't lose it without noticing? Git, dated, with an author.
+   This is the test [reasoning-is-not-science](../skills/design-sense/lenses/reasoning-is-not-science.md)
+   applies to a practice, applied to the tools.
+4. Whose loop is it closing? And can you find out by reading a file rather than trusting a claim?
 
-## The honest limits
+## Limits
 
-- **No prosthetic prevents the thing it is for.** It makes the failure expensive, visible, and
-  citable by someone else, which is the most any of them do — and enough, because it means a
-  correction does not require winning an argument first.
-- **Nothing here does causal reasoning.** It organizes what a correlator says and makes the
-  organization inspectable. Kay's ask on that count is unmet and recorded as unmet.
-- **Nothing here has closure.** No metabolism, no boundary maintained, nothing that would be
-  worse off if it stopped. That is the spec, not a gap to be fixed by a better prompt.
-- **A prosthetic can be worn as a credential**, which is the oldest way to ruin one. Announcing
-  that you have externalized your checks is the most Palaeolithic move available.
+- No prosthetic prevents the failure it is for. It makes the failure expensive, visible and
+  citable by someone else. That is the most any of them do, and it is enough, because it means a
+  correction doesn't require winning an argument first.
+- Nothing here does causal reasoning. It organizes what a correlator (a statistical model)
+  produces and makes that organization inspectable. Kay's request on that point is unmet, and
+  recorded as unmet.
+- Nothing here has closure: no metabolism, no maintained boundary, nothing that would be worse
+  off if it stopped. That is the specification, not a gap a better prompt would fix.
+- A prosthetic can be worn as a credential, which is the oldest way to ruin one. Announcing that
+  you have moved your checks outside yourself is exactly what unaided, evolved reasoning does
+  (the lens calls this the most Palaeolithic move available).
 
-## We'll do it live
+## Repo shows: writing and performing at once
 
-The register for a repo show, and a better example than it looks.
+The register for a repo show, meaning a live show built around a repository and performed from
+it, is better illustrated by one clip than it might seem.
 
-Bill O'Reilly, [1.8 million views](https://www.youtube.com/watch?v=vu2NK5REvWM) of a
-teleprompter failing: *I'll write it and we'll do it live.* Then five, four, three — and the
-live read is clean.
+Bill O'Reilly's teleprompter failure ([1.8 million views](https://www.youtube.com/watch?v=vu2NK5REvWM)):
+*"I'll write it and we'll do it live."* Then the countdown, five, four, three, and the live read
+is clean.
 
-**The competence was never in question; the script was.** He could do it without the
-prompter, which is exactly the bet a repo show makes. The preparation is the repo, so you can
-improvise on air because the world is already loaded. You do not need the script if the
-material is on disk.
+His competence was never in question; the script was. He could do it without the prompter, and a
+repo show makes the same bet. The preparation is the repo, so you can improvise on air because
+the material is already loaded. You don't need a script if the material is on disk.
 
-**Authoring and performing collapse into one act.** "I'll write it and we'll do it live" is
-the whole format description. The artifact is written during the show and the show is the
-writing, which is why the center of gravity is a repository and not an mp4.
+Writing and performing become one act. "I'll write it and we'll do it live" describes the whole
+format: the artifact is written during the show, and the show is the writing. That is why the
+center of the work is a repository and not a video file.
 
-The failure is the content — which is the same reason the negative results, the
-unmet asks, and the pages annotated as wrong years later are in these repos on purpose.
+The failure is part of the content. For the same reason, the negative results, the unmet
+requests, and the pages annotated as wrong years later are kept in these repos on purpose.
 
-**See also:** [GITHUB-AS-MMORPG.md](GITHUB-AS-MMORPG.md) — the mechanics this reads as
-repairs · [GIT-AS-FOUNDATION.md](GIT-AS-FOUNDATION.md) ·
-[TELEOLOGY.md](TELEOLOGY.md) — where the setpoint question comes from ·
-[webtop/README.md](webtop/README.md) — the attention prosthetic under construction ·
+See also: [GITHUB-AS-MMORPG.md](GITHUB-AS-MMORPG.md) (the mechanics this page reads as
+repairs) · [GIT-AS-FOUNDATION.md](GIT-AS-FOUNDATION.md) ·
+[TELEOLOGY.md](TELEOLOGY.md) (where the setpoint question comes from) ·
+[webtop/README.md](webtop/README.md) (the attention prosthetic under construction) ·
 [../skills/design-sense/lenses/reasoning-is-not-science.md](../skills/design-sense/lenses/reasoning-is-not-science.md)
-— the lens that says the check must be outside the reasoner
+(the lens that says the check must be outside the reasoner)

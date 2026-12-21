@@ -1,18 +1,21 @@
 # Find Best Action Primitive → MOOLLM
 
-> *Jamie Doornbos, October 1997*
-> *The algorithm that gives Sims autonomy*
+Source: Jamie Doornbos's design document for the Find Best Action primitive, October 1997. This
+is the algorithm that lets a Sim choose what to do on its own (autonomy) when the player isn't
+directing it.
 
 ## The Core Problem
 
-How does a Sim decide what to do next? Not scripted. Not random. *Motivated.*
+A Sim has to decide what to do next. The decision isn't scripted and isn't random; it follows
+from the Sim's motives (its needs, such as hunger and energy).
 
-The Find Best Action primitive solves this by:
-1. Looking at every available interaction in the world
-2. Scoring each by how much it improves the Sim's happiness
-3. Picking the best one
+The Find Best Action primitive makes the decision in three steps:
+1. Look at every available interaction in the world
+2. Score each one by how much it would improve the Sim's happiness
+3. Pick the best one
 
-This is the beating heart of Sims autonomy — and it maps directly to MOOLLM's [action-queue](../../skills/action-queue/) system.
+It is the center of Sims autonomy, and it corresponds directly to MOOLLM's
+[action-queue](../../skills/action-queue/) skill.
 
 ---
 
@@ -20,7 +23,7 @@ This is the beating heart of Sims autonomy — and it maps directly to MOOLLM's 
 
 > "Each interaction has a set of advertisement values, one value for each motive. The advertisements are supposed to roughly indicate how much the motive can increase if that interaction is run."
 
-Every object *advertises* what it offers:
+Every object advertises what it offers:
 
 | Object | Interaction | Hunger | Energy | Fun | Social |
 |--------|-------------|--------|--------|-----|--------|
@@ -29,7 +32,7 @@ Every object *advertises* what it offers:
 | TV | Watch | 0 | -5 | +30 | 0 |
 | Phone | Call Friend | 0 | 0 | +10 | +40 |
 
-**MOOLLM equivalent:** [CARD.yml](../../skills/card/) advertised methods.
+MOOLLM equivalent: the advertised methods in a skill's [CARD.yml](../../skills/card/) file.
 
 ```yaml
 # skills/bartender/CARD.yml
@@ -43,7 +46,8 @@ advertised_methods:
     description: "Suggest something good"
 ```
 
-Objects and skills *broadcast* what they can do for you. The action-queue collects these broadcasts and prioritizes.
+Objects and skills announce what they can do for a character. The action queue collects these
+announcements and sets priorities among them.
 
 ---
 
@@ -52,13 +56,14 @@ Objects and skills *broadcast* what they can do for you. The action-queue collec
 > "The purpose of the check tree is two-fold. One purpose is to determine if the interaction is available for that particular person. The other purpose is to modify the motive advertisements to reflect how much the interaction can affect the particular person considering it."
 
 Not everyone can use every interaction:
-- Can't "place on table" if you're not holding anything
-- Can't "eat" if there's no food
-- Can't "call friend" if you have no friends
+- You can't "place on table" if you're not holding anything
+- You can't "eat" if there's no food
+- You can't "call friend" if you have no friends
 
-**And:** the *same* interaction has different value for different Sims based on personality and relationships.
+In addition, the same interaction is worth different amounts to different Sims, depending on
+personality and relationships.
 
-**MOOLLM equivalent:** Preconditions in skill methods + LLM evaluation.
+MOOLLM equivalent: preconditions in skill methods, evaluated by the LLM.
 
 ```yaml
 # skills/budtender/CARD.yml
@@ -73,7 +78,8 @@ advertised_methods:
       - if customer.knows_marieke: satisfaction += 10
 ```
 
-The LLM evaluates preconditions *and* modifies scores based on relationships and context. Check trees, but semantic.
+The LLM evaluates the preconditions and adjusts the scores according to relationships and
+context. This does what a check tree does, using the meaning of the conditions instead of code.
 
 ---
 
@@ -81,19 +87,18 @@ The LLM evaluates preconditions *and* modifies scores based on relationships and
 
 > "A simple measure of happiness might be the average of all a person's motives. 'Find Best Action' takes this basic approach, but also uses a 'cutoff point' for each motive above which additional motive value contributes nothing."
 
-Key insight: **diminishing returns**.
-
-If your Hunger is already at 90%, eating gives you almost nothing. The algorithm only counts motive improvement *up to the cutoff*.
+The main idea is diminishing returns. If your Hunger is already at 90%, eating adds almost
+nothing. The algorithm counts motive improvement only up to the cutoff.
 
 ```
 Contribution = min(motive_value, cutoff) 
 ```
 
 Different motives have different cutoffs:
-- **Stress cutoff at 0** — because the simulation pushes stress toward zero
-- **Fun cutoff higher** — you can never have too much fun (almost)
+- Stress has its cutoff at 0, because the simulation pushes stress toward zero
+- Fun has a higher cutoff, since more fun almost always helps
 
-**MOOLLM equivalent:** The [needs](../../skills/needs/) skill models this:
+MOOLLM equivalent: the [needs](../../skills/needs/) skill models this:
 
 ```yaml
 # characters/palm/NEEDS.yml (conceptual)
@@ -109,7 +114,8 @@ needs:
     cutoff: 80  # above this, social actions worth less
 ```
 
-The LLM understands "Palm is already well-fed, he'd rather play than eat."
+The LLM can reason the same way, for example: "Palm is already well fed, so he'd rather play than
+eat." (Palm is a capuchin monkey character in MOOLLM's example adventure.)
 
 ---
 
@@ -117,16 +123,18 @@ The LLM understands "Palm is already well-fed, he'd rather play than eat."
 
 > "The overall score of a given interaction is obtained by scoring the person twice: once with their current motive values as they are, and again with their current motive values augmented by the motive advertisements. The former is subtracted from the latter."
 
-**Score = Happiness(after) - Happiness(before)**
+Score = Happiness(after) - Happiness(before)
 
-An interaction that *could* give +50 Hunger is worthless if Hunger is already full. The delta is what matters.
+An interaction that could give +50 Hunger is worth nothing if Hunger is already full. Only the
+difference counts.
 
-**MOOLLM equivalent:** The LLM naturally does this. When evaluating what Palm should do next, it considers:
+MOOLLM equivalent: the LLM makes this comparison without being told to. When it decides what Palm
+should do next, it considers:
 - What does Palm need most right now?
 - What's available?
 - What would improve his state the most?
 
-This isn't coded — it's *understood*.
+This isn't written as code; the LLM reasons it out from the description of the situation.
 
 ---
 
@@ -138,9 +146,9 @@ This isn't coded — it's *understood*.
 attenuated_score = score / (attenuation * distance + 1)
 ```
 
-A bed across the house is worth less than a bed nearby — because you have to walk there first.
+A bed across the house is worth less than a bed nearby, because the Sim has to walk there first.
 
-**MOOLLM equivalent:** Room structure and location paths.
+MOOLLM equivalent: the room structure and location paths.
 
 ```yaml
 # Palm in pub/stage/palm-nook/study/
@@ -149,33 +157,33 @@ A bed across the house is worth less than a bed nearby — because you have to w
 #   - Sleep in maze/deep-room/ (10 rooms away) → low score
 ```
 
-The LLM weighs "how far do I have to go" against "how good is it when I get there."
+The LLM weighs how far the character has to go against how much the action is worth on arrival.
 
 ---
 
 ## Object Culling
 
-Before scoring, objects are filtered:
+Before scoring, objects are filtered out:
 
 | Condition | Meaning |
 |-----------|---------|
-| **Occupied flag** | Someone else is using it |
-| **Non-zero use count** | Recently used, cooling down |
-| **No tree table** | Not interactive |
-| **Not the self** | Can't interact with yourself (TBD: reflexive) |
+| Occupied flag | Someone else is using it |
+| Non-zero use count | Recently used, cooling down |
+| No tree table | Not interactive |
+| Not the self | Can't interact with yourself (TBD: reflexive) |
 
-**MOOLLM equivalent:** The LLM naturally filters:
+MOOLLM equivalent: the LLM applies the same filters from context:
 - "The bartender is busy with another customer"
 - "The gong was just rung, let it resonate"
 - "That's just a decoration, not interactable"
 
-Context-aware filtering without explicit flags.
+The filtering comes from context, with no explicit flags.
 
 ---
 
 ## The Sorted List
 
-After scoring everything:
+After everything is scored:
 
 ```cpp
 // 1997 C++ implementation
@@ -183,9 +191,10 @@ qsort(vector.begin(), vector.end(), compare_scores);
 return vector[0];  // best action
 ```
 
-The best action rises to the top. The Sim does it.
+The highest-scoring action is at the top of the list, and the Sim does it.
 
-**MOOLLM equivalent:** The action-queue skill maintains a priority queue of pending actions. The LLM evaluates and reorders based on:
+MOOLLM equivalent: the action-queue skill keeps a priority queue of pending actions. The LLM
+evaluates and reorders it based on:
 - Urgency (needs decay)
 - Opportunity (what's nearby)
 - Personality (what this character prefers)
@@ -193,22 +202,22 @@ The best action rises to the top. The Sim does it.
 
 ---
 
-## The Brilliance
+## Why the Algorithm Works
 
-This algorithm solved a hard problem elegantly:
+The algorithm solves a hard problem simply:
 
-1. **Emergent behavior** — Sims seem alive because they're *actually motivated*
-2. **Tunable** — Adjust advertisements, cutoffs, attenuation and behavior changes
-3. **Scalable** — Works with any number of objects and interactions
-4. **Personality-aware** — Check trees customize scores per-Sim
+1. Emergent behavior: Sims appear alive because their actions follow from their motives
+2. Tunable: adjusting advertisements, cutoffs and attenuation changes the behavior
+3. Scalable: it works with any number of objects and interactions
+4. Personality-aware: check trees adjust the scores for each Sim
 
-The Sims don't have scripts. They have *wants*.
+Sims don't follow scripts. They act on what they want.
 
 ---
 
 ## MOOLLM's Evolution
 
-MOOLLM takes this further:
+MOOLLM extends the design:
 
 | Sims 1997 | MOOLLM 2026 |
 |-----------|-------------|
@@ -219,39 +228,40 @@ MOOLLM takes this further:
 | qsort on scores | LLM reasoning about priorities |
 | Distance attenuation | Room structure + location paths |
 
-The *architecture* is the same. The *implementation* is language instead of code.
+The architecture is the same. The implementation is written in natural language instead of code.
 
 ---
 
 ## TBDs That Became Features
 
-The document notes several "TBD" items:
+The document lists several items as "TBD" (to be decided):
 
 > "TBD: interactions may also need to be culled by previous failure"
 
-This became the frustration system — Sims remember failed attempts.
+This became the frustration system: Sims remember failed attempts.
 
 > "TBD: reflexive interactions will probably be a part of game play"
 
-This became self-care actions — meditation, mirror pep-talks, self-soothing.
+This became self-care actions: meditation, pep talks in the mirror, self-soothing.
 
 > "TBD: cutoff values are probably part of a person's personality"
 
-This became personality traits affecting need curves — a Lazy Sim has higher energy cutoff, a Social Sim has lower social cutoff.
+This became personality traits that change need curves: a Lazy Sim has a higher energy cutoff,
+and a Social Sim has a lower social cutoff.
 
 ---
 
 ## See Also
 
-- [sims-happy-friends-home.md](./sims-happy-friends-home.md) — The 1996 design that needed this algorithm
-- [sims-maxis-requirements.md](./sims-maxis-requirements.md) — The seven requirements this enables
-- [skills/action-queue/](../../skills/action-queue/) — MOOLLM's equivalent
-- [skills/needs/](../../skills/needs/) — Motive simulation
-- [skills/card/](../../skills/card/) — Advertisement interface
-- [MOOLLM-EVAL-INCARNATE-FRAMEWORK.md](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#simcity-the-sims-and-the-simulator-effect) — Full Sims influence
+- [sims-happy-friends-home.md](./sims-happy-friends-home.md): the 1996 design that needed this algorithm
+- [sims-maxis-requirements.md](./sims-maxis-requirements.md): the seven requirements this algorithm supports
+- [skills/action-queue/](../../skills/action-queue/): MOOLLM's equivalent
+- [skills/needs/](../../skills/needs/): motive simulation
+- [skills/card/](../../skills/card/): advertisement interface
+- [MOOLLM-EVAL-INCARNATE-FRAMEWORK.md](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#simcity-the-sims-and-the-simulator-effect): the Sims influence on MOOLLM in full
 
 ---
 
-*"An interaction that provides for only one motive will have an overall score of zero if that motive is already over the cutoff point."*
+From the 1997 document:
 
-Satisfaction has a ceiling. Desire has a floor. The gap between them is motivation.
+> "An interaction that provides for only one motive will have an overall score of zero if that motive is already over the cutoff point."
