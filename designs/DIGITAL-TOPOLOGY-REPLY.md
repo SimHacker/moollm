@@ -428,7 +428,11 @@ corrects it.
 Screen angels come from that line of work. Morgan Dixon and James Fogarty's
 [Prefab](https://doi.org/10.1145/1753326.1753554) (CHI 2010), at the University of
 Washington, recovers an application's widgets from its pixels alone and adds behaviour to
-programs without their source. Prefab and Triggers inspired my aQuery proposal of 2013, a
+programs without their source. Dixon also proposed a public exchange, run like Wikipedia,
+where people would write, share and improve Prefab wrappers for each application. The
+`angels/` collection in git is meant to be that: one directory per machine, application or
+task, anyone can fork it, and improvements come back as pull requests. Prefab and Triggers
+inspired my aQuery proposal of 2013, a
 jQuery-like selector and event library for the accessibility trees and pixels of desktop
 applications
 ([the proposal and its history](https://github.com/SimHacker/MicropolisCore/tree/main/apps/screen-angel/sources)),
