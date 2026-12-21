@@ -417,13 +417,15 @@ corrects it.
 
 ## Where the hobby model ended up
 
-Will's hobby model had two halves: collecting things that relate to the last things you
-collected, and data that moves from one game to another. Nelvox's documentary
-["What The Hell Happened to The Sims"](https://www.youtube.com/watch?v=1ih_6OMNGgQ) (17 December 2026; it cites my recording of the
-1998 build that won The Sims its go-ahead) follows what EA did with each. It kept the first
-half and made it bigger: expansions, then stuff packs, a store inside the game, kits and
-creator kits. On 30 November 2026 The Sims 4 had 116 add-ons on Steam, $1,600.84 at full
-price. The second half never came. This year turned your essay into a case study:
+The "hobby model" Will described in 1996 had two parts. One was add-ons: like pieces for a
+train set, each new thing you buy works with what you already have. The other was the data you
+make moving from one game to the next. A documentary released this month,
+["What The Hell Happened to The Sims"](https://www.youtube.com/watch?v=1ih_6OMNGgQ) by Nelvox
+(17 December 2026), follows what EA did with each. (It also cites my recording of the 1998
+build that got The Sims approved for release.) EA kept the first part and made it bigger:
+expansions, then stuff packs, a store inside the game, kits and creator kits. On 30 November
+2026 The Sims 4 had 116 add-ons on Steam, $1,600.84 at full price. The second part never
+came. This year turned your essay into a case study:
 
 - **The marketplace, March 2026.** Approved "makers" sell packs inside the game for Moola, a
   currency sold only in bundles, which can't be earned by playing, refunded or transferred.
@@ -446,8 +448,8 @@ price. The second half never came. This year turned your essay into a case study
   as strategy: portability inside the walled garden.
 
 The documentary ends by noting that the hobby model was Maxis's plan before EA owned it, and
-that "what Electronic Arts did was make it bigger." It made the collecting half bigger and
-left out the half that would let the collection leave.
+that "what Electronic Arts did was make it bigger." It made the add-ons bigger and left out
+the part that would let what you made leave.
 
 "And so were their families" is the problem Soul City exists to solve. Packs are things you
 bought, and they can stay where you bought them. Will learned that the hard way: the 1991
@@ -592,7 +594,7 @@ interest together with rapid, reversible, and incremental actions and feedback."
 Look at the shape of Tog's fix. A wedge with its point at the pointer, opening in the
 direction you're moving, is one slice of a pie menu. The cascading menu draws that slice in
 one direction, toward the submenu, and hides it. Up, down and back are left doing nothing,
-so it uses a quarter of the pie it's already half-built and wastes the other three quarters.
+so it uses one of the four directions and wastes the other three.
 A pie menu gives every direction its own wedge, and draws them all.
 
 The safe triangle is also a guess about intent drawn on a map the user can't see. Pie menus,
