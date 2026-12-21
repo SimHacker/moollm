@@ -1,19 +1,22 @@
 # Sims Portable Objects → MOOLLM Containment
 
-> *Carrying Objects, Inventory, and Object Containment*
-> *Objects within objects, characters carrying things, recursive containment*
+This page compares how The Sims handled objects that characters carry, hold and put inside other
+objects with how [MOOLLM](../../README.md) represents the same things: carrying, inventory,
+objects inside objects, and nesting to any depth. MOOLLM treats a git repository as a shared world:
+directories are rooms, YAML files are the objects and characters in them, and an LLM plays the
+characters and narrates.
 
 ## The Carrying System
 
-The Sims had elaborate systems for characters interacting with portable objects:
+The Sims had several systems for characters handling portable objects:
 
 | Sims Feature | Description |
 |--------------|-------------|
-| **Portable Objects** | Objects that can be picked up and moved |
-| **Carrying Accessories** | Visual representation of held items |
-| **Carrying Objects** | The object itself being transported |
-| **Carrying Animations** | Movement sequences with objects |
-| **Slot Positions** | kHeightHand — where objects are held |
+| Portable Objects | Objects that can be picked up and moved |
+| Carrying Accessories | Visual representation of held items |
+| Carrying Objects | The object itself being transported |
+| Carrying Animations | Movement sequences with objects |
+| Slot Positions | kHeightHand: where objects are held |
 
 When a Sim picked up a plate of food, the object:
 1. Left its current position (table surface)
@@ -25,7 +28,7 @@ When a Sim picked up a plate of food, the object:
 
 ## MOOLLM Containment Model
 
-MOOLLM implements containment through filesystem structure and YAML references:
+MOOLLM represents containment with the directory structure and with references in YAML files.
 
 ### Physical Containment (Directory)
 
@@ -40,7 +43,7 @@ pub/
     └── plate.yml
 ```
 
-Objects are **physically contained** in their directory location.
+An object is physically contained in the directory where its file is.
 
 ### Portable Object Pattern
 
@@ -58,7 +61,7 @@ contents:
 
 ### Location vs. Home
 
-As described in the [Incarnate Framework](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#home-vs-location-the-virtualization-of-presence):
+An object has two places, as described in the [Incarnate Framework](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#home-vs-location-the-virtualization-of-presence):
 
 ```yaml
 # An object has a "home" (filesystem location)
@@ -74,7 +77,7 @@ location: characters/marieke/hands  # Currently being held
 
 ## Standard Heights → Slot Types
 
-The Sims defined standard heights for object placement:
+The Sims defined standard heights at which objects could be placed:
 
 | Height | Description | MOOLLM Equivalent |
 |--------|-------------|-------------------|
@@ -86,7 +89,7 @@ The Sims defined standard heights for object placement:
 | `kHeightSitting` | Lap/seated position | seated-with |
 | `kHeightEndTable` | Side table | side-contents |
 
-**MOOLLM:**
+In MOOLLM, a room lists its surfaces with their heights, and a character lists what it holds:
 
 ```yaml
 # pub/bar/ROOM.yml
@@ -124,7 +127,7 @@ Refrigerator
     └── ??? (green and fuzzy)
 ```
 
-**MOOLLM:**
+In MOOLLM, a container lists its contents, and an item in the list can have contents of its own:
 
 ```yaml
 # pub/kitchen/refrigerator.yml
@@ -162,7 +165,7 @@ The Sims had specific animations for carrying:
 | `a2o-carry-baby` | Careful baby carry |
 | `a2o-put-down` | Setting object on surface |
 
-**MOOLLM:** Animation becomes prose:
+MOOLLM has no animation files. The same moments are written as prose:
 
 ```yaml
 # Instead of animation files:
@@ -185,9 +188,9 @@ carry_narrative:
 
 ## Object Transfer Protocol
 
-When objects move between containers/holders:
+What happens when an object moves from one container or holder to another.
 
-**The Sims:**
+In The Sims:
 1. Object leaves source slot
 2. Character performs pickup animation
 3. Object attaches to hand slot
@@ -195,7 +198,8 @@ When objects move between containers/holders:
 5. Character performs put-down animation
 6. Object enters destination slot
 
-**MOOLLM:**
+In MOOLLM, a transfer is one record: what moved, from where, to where, the narration, and the
+state that changed:
 
 ```yaml
 # Action: Give banana to Maurice
@@ -221,7 +225,7 @@ state_changes:
 
 ## Surfaces and Placement
 
-The Sims tracked which surfaces could hold objects:
+The Sims tracked which surfaces could hold objects, and in which slots:
 
 ```
 Surface: Coffee Table
@@ -231,7 +235,7 @@ Surface: Coffee Table
 └── Current: [Magazine] [Cup] [empty] [empty]
 ```
 
-**MOOLLM:**
+In MOOLLM:
 
 ```yaml
 # pub/seating/coffee-table.yml
@@ -259,7 +263,7 @@ behaviors:
 
 ## Censorship and Visibility
 
-The Sims famously blurred certain content:
+The Sims blurred certain moments on screen:
 
 ```
 Censorship system:
@@ -269,9 +273,10 @@ Censorship system:
 └── Clothing change → pixelated
 ```
 
-The blur was technically a "carried accessory" — an invisible object attached to the character's position.
+Technically, the blur was a "carried accessory": an invisible object attached to the character's
+position.
 
-**MOOLLM:** Tasteful narration instead of blur:
+MOOLLM narrates these moments discreetly instead of blurring them:
 
 ```yaml
 # Narrative approach to privacy
@@ -290,18 +295,19 @@ privacy_handling:
     # Skip the between-state
 ```
 
-This connects to [representation-ethics](../../skills/representation-ethics/) — tasteful handling of sensitive content.
+The [representation-ethics](../../skills/representation-ethics/) skill covers handling sensitive content in more detail.
 
 ---
 
 ## Inventory Management
 
-**The Sims:**
+In The Sims:
+
 - Limited personal inventory
 - Objects on lot always accessible
 - "Go get item" as autonomous action
 
-**MOOLLM:**
+In MOOLLM, a character's inventory has capacities, constraints and current contents:
 
 ```yaml
 # characters/palm/inventory.yml
@@ -330,7 +336,7 @@ current:
 
 ## Multi-Tile Objects
 
-The Sims had objects spanning multiple tiles:
+Some objects in The Sims covered more than one floor tile:
 
 ```
 Grand Piano:
@@ -340,7 +346,7 @@ Grand Piano:
 └── Routing: approach from tile 1
 ```
 
-**MOOLLM:**
+In MOOLLM, each part of the object lists its own interactions:
 
 ```yaml
 # pub/stage/grand-piano.yml
@@ -367,12 +373,11 @@ note: |
 
 ## The Containment Principle
 
-Both systems share a principle:
+Both systems follow the same rule: objects have positions, and a position can be inside another
+object. The chain of containers runs:
 
-> **Objects have positions, and positions can be inside other objects.**
-
-The Sims: Object → Slot → Parent Object → Room → Lot
-MOOLLM: File → Directory → Parent Directory → Adventure
+- The Sims: Object → Slot → Parent Object → Room → Lot
+- MOOLLM: File → Directory → Parent Directory → Adventure
 
 ```yaml
 # Nested containment example
@@ -396,11 +401,11 @@ location_path:
 
 ## MOOLLM Enhancements
 
-MOOLLM adds capabilities The Sims didn't have:
+MOOLLM adds kinds of containment The Sims didn't have.
 
 ### 1. Semantic Containment
 
-Objects can be "in" abstract containers:
+Objects can be "in" abstract containers, such as a character's memory:
 
 ```yaml
 # Abstract containment
@@ -415,6 +420,8 @@ palm_memory:
 
 ### 2. Dynamic Container Creation
 
+A character can make a new container during play:
+
 ```yaml
 # Create container on the fly
 action: "Palm fashions a basket from palm fronds"
@@ -427,6 +434,8 @@ result:
 ```
 
 ### 3. Virtual Containment
+
+An object can refer to another object's contents without holding them:
 
 ```yaml
 # Object references another's contents
@@ -441,15 +450,13 @@ coat_pockets:
 
 ## See Also
 
-- [MOOLLM-EVAL-INCARNATE-FRAMEWORK.md](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#home-vs-location-the-virtualization-of-presence) — Home vs. Location
-- [sims-object-model.md](./sims-object-model.md) — Object properties
-- [sims-room-spatial.md](./sims-room-spatial.md) — Room containment
-- [skills/room/](../../skills/room/) — Room definitions
-- [representation-ethics](../../skills/representation-ethics/) — Privacy handling
+- [MOOLLM-EVAL-INCARNATE-FRAMEWORK.md](../MOOLLM-EVAL-INCARNATE-FRAMEWORK.md#home-vs-location-the-virtualization-of-presence): home vs. location
+- [sims-object-model.md](./sims-object-model.md): object properties
+- [sims-room-spatial.md](./sims-room-spatial.md): room containment
+- [skills/room/](../../skills/room/): room definitions
+- [representation-ethics](../../skills/representation-ethics/): privacy handling
 
 
 Portability across games, and who owns the format: [DIGITAL-TOPOLOGY-REPLY.md](../DIGITAL-TOPOLOGY-REPLY.md).
-
----
-
-*"A Sim's inventory is their immediate world. Their pockets, their hands, what they carry — this is agency made tangible."*
+A Sim's inventory (its pockets, its hands, what it carries) is the part of the world it can act on
+directly.

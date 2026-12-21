@@ -1,14 +1,22 @@
 # Soul Model
 
-How beings are layered in Soul City — the full stack, how the pieces coexist, and where plurality is allowed.
+How characters are layered in Soul City: the full stack, how the parts fit together, and where
+there can be more than one of something.
 
-Written for anyone walking into the model cold. Skills live under `skills/<name>/`; this page is the composed picture.
+Written for readers new to the model. Skills live under `skills/<name>/`; this page shows how
+they fit together.
 
-**About the word "soul":** it's used here in its plain, utilitarian, everybody-already-knows-it sense — the continuity that makes a character *someone*; the thing that persists and that minds ride in. No position is taken on religion, on whether souls are real, or on whether an AI, robot, or game character "really" has one — the same way programmers say "daemon" without theology. You bring your own beliefs; the model just gives you shapes to build with.
+About the word "soul": it's used here in its everyday sense, the continuity that makes a
+character someone, the part that persists and that minds live in. No position is taken on
+religion, on whether souls are real, or on whether an AI, robot or game character really has
+one, in the same way programmers say "daemon" without any theology. You bring your own
+beliefs; the model gives you structures to build with.
 
-## One character, sketched
+## One character
 
-Before the tables, a concrete tree. Robin is a courier — invented for this page, and live on disk at [examples/characters/robin/](examples/characters/robin/) if you'd rather walk the real thing:
+Before the tables, a concrete example. Robin is a courier, invented for this page and stored on
+disk at [examples/characters/robin/](examples/characters/robin/) if you'd rather look at the
+real files:
 
 | Path within `robin/` | Role |
 |---|---|
@@ -19,11 +27,14 @@ Before the tables, a concrete tree. Robin is a courier — invented for this pag
 | `soul/minds/archivist/` | Keeps the albums; fronts at day's end |
 | `soul/minds/sims-self/` | Organelle: Robin's Sims traits and album, in Sims format |
 
-One body, one costume currently worn, one soul, three minds — two homegrown agencies plus one that carries a whole game's version of Robin. Every number in that tree is adjustable, and the rest of this page is about which numbers you can turn and what the shapes mean.
+That is one body, one costume currently worn, one soul and three minds. A mind "fronts" when
+it is the one currently in control. Two of the minds were made here, and the third holds
+another game's whole version of Robin. Every number in that tree can be changed, and the rest
+of this page covers which numbers can change and what each arrangement means.
 
 ## The stack
 
-Default grain, outside → in (or map → wearer → continuity → agencies):
+The default layering, from the outside in (map, then wearer, then continuity, then the minds):
 
 ```mermaid
 flowchart TD
@@ -44,172 +55,226 @@ flowchart TD
     minds --> nested
 ```
 
-A character can wear zero or more personas over time. In stories that allow
-it, a soul can move between bodies.
+A character can wear zero or more personas over time. In stories that allow it, a soul can move
+between bodies.
 
 | Term | Role | Skill |
 |------|------|--------|
-| **Soul City** | Liminal place: rooms, roads, shops, tools, objects, vehicles, parties | [soul-city](../soul-city/) |
-| **Room** | Venue / framing on the map; atmosphere inherits down the tree | [room](../room/) |
-| **Character** | The **body** that walks — location, inventory, relationships; hosts soul(s) | [character](../character/) |
-| **Persona** | A **costume** the character wears — look, voice, role; may bring accessory trees | [persona](../persona/) |
-| **Inventory / object** | What the body carries; objects may also orchestrate several characters (hot tub, maze) | [inventory](../inventory/), [object](../object/) |
-| **Vehicle** | Movable thing with seats — embark; can pair with a multi-person persona ([pantomime horse](images/pantomime-horse.md)) | [vehicle](../vehicle/) |
-| **Soul** | Continuity inhabiting a character — history + `minds[]`; rides along or jumps | [soul](../soul/) |
-| **Mind** | Resident **agency** under (or beside) a soul — well, cup, organelle, stub, zombie, … | [mind](../mind/) |
-| **Party** | Several characters / souls traveling together | [party](../party/) |
+| Soul City | A place in between games: rooms, roads, shops, tools, objects, vehicles, parties | [soul-city](../soul-city/) |
+| Room | A location on the map; its atmosphere is inherited by the rooms inside it | [room](../room/) |
+| Character | The body that walks: location, inventory, relationships; hosts one or more souls | [character](../character/) |
+| Persona | A costume the character wears: look, voice, role; may bring accessory trees | [persona](../persona/) |
+| Inventory / object | What the body carries; an object may also coordinate several characters (hot tub, maze) | [inventory](../inventory/), [object](../object/) |
+| Vehicle | A movable thing with seats that characters embark on; can pair with a multi-person persona ([pantomime horse](images/pantomime-horse.md)) | [vehicle](../vehicle/) |
+| Soul | The continuity inhabiting a character: history and `minds[]`; travels with the character or moves to another | [soul](../soul/) |
+| Mind | A resident agency under or beside a soul: well, cup, organelle, stub, zombie and others (defined below) | [mind](../mind/) |
+| Party | Several characters or souls traveling together | [party](../party/) |
 
-**Persona ≠ mind.** Costume changes presentation; mind is who is thinking. Switching pirate clothes does not swap the angel on your shoulder.
+A persona is not a mind. The costume changes how the character appears; the mind is who is
+thinking. Changing into pirate clothes doesn't replace the angel on your shoulder.
 
-**Character ≠ soul.** Body walks and holds pockets; soul is the continuity that can leave the body. Usual case: one soul in one character, walking with its minds.
+A character is not a soul. The body walks and has pockets; the soul is the continuity that can
+leave the body. The usual case is one soul in one character, walking with its minds.
 
-## Pluralities (all first-class)
+## How many of each
+
+Every count here is supported.
 
 | Layer | Typical | Also valid |
 |-------|---------|------------|
-| Character ↔ soul | 1 soul per character | **0** — uninhabited shell (prop, puppet, parked body) · soul-jumping · more than one soul aboard |
-| Soul ↔ mind | 1 mind | **0** mindless · **N** multi-minded (shoulders, committees, one mind per game, …) |
-| Character ↔ persona | One worn at a time | Wardrobe of many; multi-person persona + vehicle (two seats, one costume) |
-| Mind nesting | Flat under soul | Mind hosts sub-minds / sub-souls / organelles; Self models anything |
-| Place | One city instance | Many cities; games keep their own rules; souls may know people across games |
+| Character and soul | 1 soul per character | 0: an uninhabited shell (prop, puppet, parked body) · a soul moving between bodies · more than one soul aboard |
+| Soul and mind | 1 mind | 0: mindless · many: several minds (shoulders, committees, one mind per game, and so on) |
+| Character and persona | One worn at a time | A wardrobe of many; a multi-person persona with a vehicle (two seats, one costume) |
+| Mind nesting | Flat under the soul | A mind holds sub-minds, sub-souls or organelles; a Self-style prototype can model any of these |
+| Place | One city instance | Many cities; games keep their own rules; souls may know people in other games |
 
-Worked shapes: robot (soul optional minds), zombie (replace `minds[]` with a zombie mind), remote-control (mind stub to an external pilot), pantomime horse (one persona, two characters), Sims group object (slots + piggyback social).
+Worked examples: a robot (a soul with optional minds), a zombie (replace `minds[]` with a zombie
+mind), remote control (a mind stub connected to an outside pilot), a pantomime horse (one
+persona, two characters), a Sims group object (slots, with social interaction on top).
 
-Multi-minded isn't an edge case bolted on for fiction — plenty of people model their own thinking as a society of inner agencies, and Minsky wrote the book on it ([Society of Mind mapping below](#minsky--society-of-mind)). The model treats every cardinality as a normal shape you can author.
+Several minds in one character isn't a special case added for fiction. Plenty of people describe
+their own thinking as a society of inner agencies, and Marvin Minsky wrote a book on it
+([Society of Mind terms below](#society-of-mind-terms)). The model treats every count as a
+normal arrangement you can build.
 
-**Jump to what you care about:**
+Where to go for each topic:
 
-| If you're here for… | Go to |
+| Topic | Section |
 |---------------------|-------|
-| Many minds, one person | [Minds](#minds) — fronting, counsel, shoulders, B-brain, Society of Mind |
-| Building characters from pieces of other characters | [Examples](#examples) (Jesus Mouse, Duckmouse, `from love import trust`) |
-| Costumes, props, group activities (Sims-style) | [Character](#character) (pirate parrot, pantomime horse, hot tub) |
-| Carrying whole games inside you without flattening them | [Organelles, minds, membranes](#organelles-minds-membranes) |
+| Many minds in one person | [Minds](#minds): fronting, counsel, shoulders, B-brain, Society of Mind |
+| Building characters from parts of other characters | [Examples](#examples) (Jesus Mouse, Duckmouse, `from love import trust`) |
+| Costumes, props, group activities (as in The Sims) | [Character](#character) (pirate parrot, pantomime horse, hot tub) |
+| Carrying a whole game inside a character without converting it | [Organelles, minds, membranes](#organelles-minds-membranes) |
 | Maps and memory | [Adventure as memory palace](#adventure-as-memory-palace) |
 
 ---
 
 ## Soul
 
-A soul inhabits a character ([soul](../soul/)). It holds **history** and **zero or more minds** — one is the default. It rides with the character's location while inhabited; in stories and models that allow it, it can leave, jump bodies, or share one.
+A soul inhabits a character ([soul](../soul/)). It holds history and zero or more minds; one is
+the default. It goes wherever the character goes while it inhabits that character. In stories
+and models that allow it, it can leave, move to another body, or share one.
 
 | Minds | Shape |
 |-------|-------|
-| 0 | Mindless — persists with the character; no resident agency |
+| 0 | Mindless: persists with the character, with no resident agency |
 | 1 | Single-minded (the default) |
-| N | Multi-minded (shoulders, committees, one mind per game, …) |
+| N | Several minds (shoulders, committees, one mind per game, and so on) |
 
-Robots can have souls. Zombies swap in a zombie mind. Remote-control is a mind stub. **You author the architecture** — the model supplies shapes, not verdicts.
+Robots can have souls. Zombies have a zombie mind in place of their own. Remote control is a mind
+stub. You decide the structure; the model supplies the options and doesn't judge between them.
 
-**Whose soul do the minds share?** Left open, on purpose. The default grain is one soul with the minds inside it. Equally valid: each mind carrying a sub-soul of its own; several souls bridged in one body; one soul spanning characters across games. If you experience or design it differently, model it the way it actually works — the directory tree bends to fit you, not the reverse.
+Whose soul do the minds share? That is left open on purpose. The default is one soul with the
+minds inside it. Equally valid: each mind with a sub-soul of its own; several souls connected in
+one body; one soul spanning characters in several games. If you experience or design it
+differently, model it the way it works for you. The directory tree can be arranged to fit.
 
-Souls can know characters, personas, and minds that live in *other* games. Free form.
+Souls can know characters, personas and minds that live in other games, in any arrangement.
 
 ---
 
 ## Minds
 
-A **mind** is a resident agency — a voice that notices, prefers, argues, and acts ([mind](../mind/)). It usually rides in a soul and shares the soul's location; no separate map pin.
+A mind is a resident agency: a voice that notices, prefers, argues and acts ([mind](../mind/)).
+It usually lives in a soul and shares the soul's location, so it has no separate position on the
+map.
 
 | Kind | Meaning |
 |------|---------|
 | blank | Exists; no parent required |
-| inherited | Parents = latent well and/or file archetype |
-| cup | Personal mind: inherits a well, holds local changes |
-| organelle | Bound to one game/ecosystem's schema; own DNA; syncs |
-| stub | Thin agency — e.g. remote-control bridge to an external pilot |
-| zombie | Infection / replacement mind; often sole survivor in `minds[]` |
+| inherited | Its parents are a latent well (an archetype the language model already knows by name) and/or an archetype file |
+| cup | A personal mind: inherits from a well and holds local changes |
+| organelle | Bound to one game's schema; keeps its own data; syncs |
+| stub | A thin agency, for example a remote-control connection to an outside pilot |
+| zombie | An infecting or replacement mind; often the only one left in `minds[]` |
 | made-up / imported | Grown from nothing, or brought from elsewhere |
 
 ### One mind per game
 
-In Soul City it's perfectly normal — expected, even — to keep **at least one mind per game you project into**. Each is an organelle: it holds that game's version of you (Sims traits and family album, a Micropolis mayor sheet, a CK3 character) in that game's own format, and it fronts whenever you're wearing that game's persona. Your Sims-mind thinks in motives and relationships; your mayor-mind thinks in zones and budgets. Neither gets flattened into the other; bridges carry what's shared. Details: [Organelles, minds, membranes](#organelles-minds-membranes).
+In Soul City it's normal, and expected, to keep at least one mind for each game a character
+appears in. Each is an organelle: it holds that game's version of you (Sims traits and family
+album, a Micropolis mayor sheet, a Crusader Kings III character) in that game's own format, and
+it fronts whenever you're wearing that game's persona. The Sims mind thinks in motives and
+relationships; the mayor mind thinks in zones and budgets. Neither is converted into the other;
+bridges carry what they have in common. Details: [Organelles, minds, membranes](#organelles-minds-membranes).
 
 ### How minds get along
 
 | Move | What happens |
 |------|---------------|
-| **Front** | One mind steers and speaks for the soul right now; the others ride along |
-| **Counsel** | Minds advise the fronting mind over a bridge — suggestions, warnings, jokes |
-| **Disagree** | Two minds argue; the soul (or the human at the keyboard) is player-in-the-middle and arbitrates |
-| **Take turns** | Fronting rotates — by scene, by game, by mood, by agreement |
-| **Mute** | Either side of a bridge can mute; censors and suppressors are standing mutes |
-| **Hand off** | Fronting transfers mid-scene — a `goto` between agencies |
+| Front | One mind steers and speaks for the soul right now; the others come along |
+| Counsel | Minds advise the fronting mind over a bridge: suggestions, warnings, jokes |
+| Disagree | Two minds argue; the soul, or the person at the keyboard, decides between them (the "player in the middle") |
+| Take turns | Fronting rotates: by scene, by game, by mood, by agreement |
+| Mute | Either side of a bridge can mute the other; censors and suppressors are permanent mutes |
+| Hand off | Fronting passes to another mind in the middle of a scene, like a `goto` between agencies |
 
-Nothing here ranks the minds. Fronting is a role, not a hierarchy.
+None of these rank the minds. Fronting is a role, not a position in a hierarchy.
 
-### Shoulders — angel and devil
+### Shoulder angel and devil
 
-The classic two-minds cartoon, worked out:
+The familiar cartoon of two minds, worked out:
 
 | Shoulder | Pure well (examples)                             | Personal cup      |
 | -------- | ------------------------------------------------ | ----------------- |
 | Angel    | `"shoulder angel"`, `"cartoon conscience angel"` | `minds/my-angel/` |
 | Devil    | `"shoulder devil"`, `"cartoon temptation devil"` | `minds/my-devil/` |
 
-May speak over a **bridge**. Soul is player-in-the-middle. Either side can mute.
+They may speak over a bridge. The soul is the player in the middle. Either side can mute.
 
-### B-brain — the mind that watches the minds
+### B-brain: a mind that watches the other minds
 
-Minsky's A-brain / B-brain: the **A-brain** deals with the world; the **B-brain** watches the A-brain. It can't see the world at all — only the mind in front of it — and that limitation is exactly what makes it useful. It notices what a world-facing mind can't notice about itself: loops ("that's the fourth time you've re-read the same page"), stuck agencies, one voice drowning out the rest, a mood quietly coloring every decision.
+Minsky divided a mind into an A-brain, which deals with the world, and a B-brain, which watches
+the A-brain. The B-brain can't see the world at all, only the mind in front of it, and that is
+why it's useful. It notices what a mind facing the world can't notice about itself: loops
+("that's the fourth time you've reread the same page"), agencies that are stuck, one voice
+drowning out the rest, a mood affecting every decision without being noticed.
 
-In this model a B-brain is just another mind whose *subject* is the rest of the society. It observes, profiles, and suggests — mute this, hand off that, take a break. It doesn't outrank anyone: a B-brain that seizes fronting has just become an A-brain with a clipboard. (You can add a C-brain to watch the B-brain. Turtles are allowed; usefulness runs out fast.)
+In this model a B-brain is another mind whose subject is the rest of the society. It observes,
+describes and suggests: mute this one, hand off to that one, take a break. It doesn't outrank
+anyone. A B-brain that takes over fronting is acting as an A-brain. (You can add a C-brain to
+watch the B-brain, and so on, but each added level is less useful.)
 
-### Minsky / Society of Mind
+### Society of Mind terms
 
-| SoM term              | Here                                                         |
+| Society of Mind term  | Here                                                         |
 | --------------------- | ------------------------------------------------------------ |
-| Agents / agencies     | minds (and skill-agents elsewhere in MOOLLM)                 |
-| K-lines               | names that activate latent prototypes or file paths          |
-| B-brain               | a mind that watches the society                              |
-| Censors / suppressors | shoulder mute, bridge attenuation, player-in-the-middle veto |
-| Made-up minds         | blank cups that grow — the name tips its hat to Drescher (next section) |
+| Agents / agencies     | Minds (and skill agents elsewhere in MOOLLM)                 |
+| K-lines               | Names that activate latent prototypes or file paths          |
+| B-brain               | A mind that watches the society                              |
+| Censors / suppressors | Shoulder mute, bridge attenuation, the player-in-the-middle veto |
+| Made-up minds         | Blank cups that grow; the name comes from Drescher's book (next section) |
 
 [society-of-mind](../society-of-mind/README.md) · [LIVE-OBJECTS examples](../../designs/object-system/LIVE-OBJECTS-EXAMPLES.md)
 
-### Minds all the way down — Minsky to Drescher
+### From Minsky to Drescher
 
-The minds model has a lineage, readable one book at a time:
+The model of minds draws on two books:
 
-| Read | What it gives this model |
+| Book | What it gives this model |
 |------|--------------------------|
-| ***The Society of Mind*** — Marvin Minsky | Mind as a society of mindless agents. The source of fronting-as-role, B-brains, censors and suppressors, K-lines. The [Minsky / Society of Mind table above](#minsky--society-of-mind) translates his vocabulary into this model's, term by term: agents → minds, B-brain → a mind that watches the society, censors → standing mutes, K-lines → names that activate prototypes. |
-| ***Made-Up Minds*** — Gary Drescher | Minsky's PhD student building the bottom-up half: the **schema mechanism** grows concepts from raw experience. A schema is a **context / action / result** triple with reliability statistics; **marginal attribution** discovers which conditions actually matter; **synthetic items** mint a brand-new internal concept when nothing observable explains the data. That is *how a blank cup grows* — and where the "made-up" mind kind gets its name. |
+| The Society of Mind, by Marvin Minsky | A mind as a society of agents that have no minds of their own. The source of fronting as a role, B-brains, censors and suppressors, and K-lines. The [Society of Mind terms table above](#society-of-mind-terms) translates his vocabulary into this model's, term by term: agents become minds, the B-brain becomes a mind that watches the society, censors become permanent mutes, K-lines become names that activate prototypes. |
+| Made-Up Minds, by Gary Drescher | Minsky's PhD student built the bottom-up half: the schema mechanism, which grows concepts from raw experience. A schema is a context, action and result, with statistics on how reliably the result follows; marginal attribution finds which conditions actually matter; synthetic items create a new internal concept when nothing observable explains the data. That is how a blank cup grows, and it is where the "made-up" kind of mind gets its name. |
 
-The hinge between the two books is a joke. Minsky's AI Memo 603 — [*Jokes and their Relation to the Cognitive Unconscious*](../no-ai-joking/MINSKY-JOKES.md) (1980) — patches Freud: censors don't just suppress forbidden *content*, they suppress defective *reasoning*, and this "negative meta-knowledge… may be a large portion of all we know." Look at the shape of that claim through Drescher's eyes and the two theories snap together: **a censor is a schema with the sign bit flipped** — same context/action/result triple, result marked *harmful*, stored response *suppress*. The memo never says how censors get learned; marginal attribution is the missing rule — run attribution over your own failures and the discovered conditions become the censor's trigger. **Laughter is the training signal that mints one.**
+The two books connect through Minsky's work on jokes. His AI Memo 603,
+[Jokes and their Relation to the Cognitive Unconscious](../no-ai-joking/MINSKY-JOKES.md) (1980),
+revises Freud: censors suppress faulty reasoning as well as forbidden content, and this
+"negative meta-knowledge… may be a large portion of all we know." In Drescher's terms, a censor
+is a schema with the same context, action and result, where the result is marked harmful and the
+stored response is to suppress the action. The memo doesn't say how censors are learned.
+Marginal attribution supplies a rule for it: run attribution over your own failures, and the
+conditions it finds become the censor's trigger. On this reading, laughter is the signal that
+creates a new censor.
 
-That's why "Mute" up in [How minds get along](#how-minds-get-along) calls censors *standing mutes*: they're learned suppressor agents, the negative half of everything the society knows.
+That is why "Mute" in [How minds get along](#how-minds-get-along) calls censors permanent mutes:
+they are learned agents that suppress, the negative half of everything the society knows.
 
-Live worked example: the [−200% no-ai-joking transcript](../no-ai-joking/examples/2026-07-30-difference-between-a-duck-transcript.md) — a duck dissected at full negative bias, the memo explained, and the censors-to-schemas resolution derived mid-conversation. Deeper: [no-ai-joking](../no-ai-joking/).
+Worked example: a [transcript](../no-ai-joking/examples/2026-07-30-difference-between-a-duck-transcript.md)
+of the no-ai-joking skill run at −200%, its setting for deliberate comedy, on the old anti-joke
+"What is the difference between a duck?". It explains the memo and works out the connection
+between censors and schemas during the conversation. More: [no-ai-joking](../no-ai-joking/).
 
 ---
 
 ## Character
 
-The body / directory ([character](../character/)). Walks the map. Carries stuff ([inventory](../inventory/)). Can **switch personas** — put on a look / role / costume ([persona](../persona/)).
+The body, which is a directory ([character](../character/)). It walks the map, carries things
+([inventory](../inventory/)), and can switch personas, meaning put on a look, role or costume
+([persona](../persona/)).
 
-Want a hat you can equip, trade, or drop outside a persona? Make an **object** — a file or directory — and put it in the character’s inventory ([object](../object/)).
+For a hat you can equip, trade or drop independently of a persona, make an object (a file or
+directory) and put it in the character's inventory ([object](../object/)).
 
 ### Personas bring stuff with them
 
-When a character **wears** a persona, the persona can **transclude** accessories — whole little hierarchies that come along for the ride.
+When a character wears a persona, the persona can transclude accessories: whole small
+hierarchies that come with it.
 
-Classic example: wear **Pirate**. You get the clothes, the peg leg, the accent, the tag lines (“Yar!” when something triggers them) — and a **parrot on the shoulder**. That parrot is its own tree: maybe it has fleas. The fleas are under the parrot. Take off the pirate persona and the default parrot goes with it (unless you kept a personal one).
+The standard example is the pirate persona. You get the clothes, the peg leg, the accent, the
+catchphrases ("Yar!" when something triggers it), and a parrot on the shoulder. The parrot is its
+own tree: it may have fleas, and the fleas are stored under the parrot. Take off the pirate
+persona and the default parrot goes with it, unless you kept a personal one.
 
 | In the pirate persona | What it is |
 |-----------------------|------------|
-| Clothes, peg leg | Costume / props |
-| Accent, tag lines | Voice — lines fired on triggers |
+| Clothes, peg leg | Costume and props |
+| Accent, catchphrases | Voice: lines said when triggered |
 | Generic parrot | Default pet under the persona |
 | Fleas (optional) | Nested under the parrot |
 
-adventure-4’s wardrobe pattern: [personas/](../../examples/adventure-4/personas/) (e.g. [Captain Ashford](../../examples/adventure-4/personas/captain-ashford.yml) — coat, scarf, speech modifiers). Coatroom / Maurice is where you try them on.
+The adventure-4 example world uses this for its wardrobe: [personas/](../../examples/adventure-4/personas/)
+(for example [Captain Ashford](../../examples/adventure-4/personas/captain-ashford.yml): coat,
+scarf, speech modifiers). The coatroom, run by Maurice, is where you try them on.
 
-### Your parrot, not just the stock one
+### Your own parrot
 
-You can use the **generic** parrot that lives in the pirate persona, or **instantiate your own** on your shoulder — a thin shell around the generic parrot with your own data and tricks.
+You can use the generic parrot that comes with the pirate persona, or make your own for your
+shoulder: a thin layer over the generic parrot with your own data and tricks.
 
-Same idea as well → cup: the shared pirate-parrot is the well; your shoulder parrot is the cup — local lines, methods, fleas of your own. Teach it by example (“program by example”): say the line you want, it learns a personal response. Stock parrot stays available for everyone else.
+This is the same relationship as well and cup: the shared pirate parrot is the well, and your
+shoulder parrot is the cup, with its own lines, methods and fleas. You teach it by example: say
+the line you want and it learns a personal response. The stock parrot stays available for
+everyone else.
 
 | Path within `character/` | Role |
 |---|---|
@@ -222,11 +287,14 @@ Same idea as well → cup: the shared pirate-parrot is the well; your shoulder p
 
 ### Multi-person personas (pantomime horse)
 
-The **pantomime horse** is one persona **and** a two-character [vehicle](../vehicle/) — a movable costume you both inhabit. (Transport for London photographed the failure mode; the illustrated case study, with the back end's missed-connections ad, is here: [pantomime horse](images/pantomime-horse.md).)
+The pantomime horse is one persona and also a two-character [vehicle](../vehicle/): a movable
+costume two characters are inside at once. (A photograph from Transport for London shows one
+going wrong; [pantomime horse](images/pantomime-horse.md) has the illustrated case, including
+the back end's missed-connections ad.)
 
-- **Persona:** one horse look / gag / voice shared by whoever’s inside
-- **Vehicle:** two seats — **front end** and **back end** — that walk the map together
-- Switch roles — “Why do I always have to be the back end? I want to try the front for once!”
+- Persona: one horse look, act and voice, shared by whoever is inside
+- Vehicle: two seats, front end and back end, that walk the map together
+- Roles can switch: "Why do I always have to be the back end? I want to try the front for once!"
 
 | Property of `persona+vehicle/pantomime-horse/` | Meaning |
 |---|---|
@@ -236,94 +304,109 @@ The **pantomime horse** is one persona **and** a two-character [vehicle](../vehi
 | `roles/back/` | Walks the rear, trusts the front |
 | Seats: 2 | Two characters EMBARK / WEAR into the same thing |
 
-Roles can take turns. One shared persona; one vehicle; two characters aboard.
+The roles can take turns. One shared persona, one vehicle, two characters aboard.
 
 ### Group objects (Sims-style orchestration)
 
-Same pattern as Sims objects that orchestrate several people at once: the hot tub, the pool table, the Sims Online maze puzzle. The **object** (or multi-person persona) owns the activity; characters claim **roles** / slots; they can rotate.
+This is the same pattern as Sims objects that coordinate several people at once: the hot tub,
+the pool table, the maze puzzle in The Sims Online. The object (or multi-person persona) owns the
+activity; characters take roles or slots and can rotate.
 
-On top of the group activity, social behavior **piggybacks** — talking, joking, bonding, or becoming bitter enemies — while you soak, shoot pool, or solve the maze. The friendship (or feud) is a side channel riding the shared activity, not a separate appointment.
+On top of the group activity, social interaction happens at the same time: talking, joking,
+becoming friends or becoming bitter enemies while they soak, shoot pool or solve the maze. The
+friendship or feud comes out of the shared activity, not out of a separate meeting.
 
-The same advertisement socket is what lets characters — and whole games — travel between worlds and plug into each other like Sims objects sharing a house: see [Portable NPCs](PORTABLE-NPCS.md) (the wumpus, the grue, and the troll's luggage problem).
+The same advertisement mechanism (objects announcing what they offer) is what lets characters,
+and whole games, travel between worlds and work together the way Sims objects share a house: see
+[Portable NPCs](PORTABLE-NPCS.md) (the wumpus, the grue, and the troll's luggage problem).
 
 | Kind | Example | What it orchestrates |
 |------|---------|----------------------|
 | Persona + vehicle | Pantomime horse | One costume, two seats (front/back); walks as one |
-| Group object | Hot tub, pool table, maze puzzle | Several Sims in slots; shared animation / puzzle state |
-| Piggyback social | Chat while soaking | Relationship deltas on top of the activity |
+| Group object | Hot tub, pool table, maze puzzle | Several Sims in slots; shared animation or puzzle state |
+| Social interaction on top | Chatting while soaking | Relationship changes during the activity |
 
-Free form: invent the slots, the turns, the win conditions, the side chat.
+Any of this can be invented freely: the slots, the turns, the win conditions, the side
+conversation.
 
 ---
 
 ## Soul City
 
-The city: rooms, roads, plazas, shops, tools, objects, vehicles, parties — characters walking it, souls aboard.
+The city: rooms, roads, plazas, shops, tools, objects, vehicles and parties, with characters
+walking it and souls aboard.
 
-Many cities. Bootstrap map: [adventure-4](../../examples/adventure-4/) · [Soul Plaza](../../examples/adventure-4/street/lane-neverending/e2/soul-plaza/) (create / publish / share shops).
+There can be many cities. The starting map: [adventure-4](../../examples/adventure-4/) ·
+[Soul Plaza](../../examples/adventure-4/street/lane-neverending/e2/soul-plaza/) (shops to create,
+publish and share).
 
 ---
 
-
-
 ## Examples
 
-A **soul** or a **mind** can **import** *pieces* of famous characters — Mickey Mouse, Donald Duck, Gandalf the Wizard — the hat, the mission, how a name sounds — and leave the rest. Real people, animals, abstract concepts like love itself: same move.
+A soul or a mind can import parts of famous characters, such as Mickey Mouse, Donald Duck or
+Gandalf the wizard: the hat, the mission, how a name sounds, and leave the rest. The same works
+for real people, animals and abstract ideas like love.
 
 ```
 from love import trust, ambiguity
 ```
 
-Not the whole of love — just those two facets. Leave the rest.
+That takes two aspects of love, not all of it.
 
-**Scope** (where you put the import):
+Scope (where you put the import):
 
-| Import into… | Who sees it |
+| Import into | Who sees it |
 |--------------|-------------|
-| The **soul** | Shared by all minds on that soul |
-| A **mind** | Only that mind (and nested stuff under it) |
+| The soul | Shared by all minds on that soul |
+| A mind | Only that mind (and what is nested under it) |
 
-Put common gear and shared mission on the soul. Put angel-only counsel on the angel mind, devil-only temptation on the devil mind.
+Put shared equipment and a shared mission on the soul. Put the angel's advice on the angel mind,
+and the devil's temptations on the devil mind.
 
-**Open mind** vs **closed mind** — same words as in programming languages:
+Open and closed minds, with the same meaning as in programming languages:
 
 | Term | In languages | Here |
 |------|--------------|------|
-| **Open** | Module / class still accepts new imports, mixins, extensions | Mind (or soul) still allows new `from … import …` |
-| **Closed** / **sealed** | No further extension; API frozen | Mind sealed — no new imports; what it has is what it runs |
+| Open | A module or class still accepts new imports, mixins, extensions | The mind (or soul) still allows new `from … import …` |
+| Closed / sealed | No further extension; the API is frozen | The mind is sealed: no new imports, and it runs with what it has |
 
-Keep an open mind to learn; seal a mind when that agency should stay fixed (a finished stub, a locked organelle, a ritual voice that must not drift).
+Keep a mind open to learn; seal it when that agency should stay fixed (a finished stub, a locked
+organelle, a ritual voice that must not change).
 
-### Same words as code
+### Terms from programming languages
 
-This model is deliberately grounded in programming language ideas:
+The model uses programming language ideas on purpose:
 
-| PL idea | Here |
+| Programming idea | Here |
 |---------|------|
-| **`import` / `from … import …`** | Pull a trait from a well into a soul or mind |
-| **Scope** | Soul scope (shared) vs mind scope (private to that agency) |
-| **Agent** | A mind — an autonomous little program with its own bindings |
-| **Closure** | A mind/cup that captured its imports and local state; carries that environment when it runs |
-| **Continuation** | Where control goes next — the next beat, the next room, the next thought after a bridge returns |
-| **`goto` / jump** | Soul jumps character; mind hands off; narrative teleport — same “transfer of control” instinct |
+| `import` / `from … import …` | Take a trait from a well into a soul or mind |
+| Scope | Soul scope (shared) or mind scope (private to that agency) |
+| Agent | A mind: a small autonomous program with its own bindings |
+| Closure | A mind or cup that captured its imports and local state, and carries that environment when it runs |
+| Continuation | Where control goes next: the next beat, the next room, the next thought after a bridge returns |
+| `goto` / jump | A soul moves to another character; a mind hands off; a story jumps location. All are transfers of control |
 
-Recipes below are not programs you run. Read a line as: from *this famous figure*, take *this one trait*, call it *this*.
+The recipes below are not programs to run. Read each line as: from this famous figure, take this
+one trait, and call it this.
 
 | Who                           | Combination                                      | What was borrowed                                              | More                                                                                              |
 | ----------------------------- | ------------------------------------------------ | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **Jesus Mouse**               | **Jesus Christ + Mickey Mouse** (+ Wizard props) | One character, one soul — look, mission, mouse costume, wizard gear | [memorial](https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/jesus-mouse)   |
-| **Duckmouse** (Donald Michie) | **Donald Duck + Mickey Mouse**                   | Name *sounds* only — nothing else from the cartoons            | [memorial](https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/donald-michie) |
+| Jesus Mouse                   | Jesus Christ + Mickey Mouse (+ Wizard props)     | One character, one soul: look, mission, mouse costume, wizard gear | [memorial](https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/jesus-mouse)   |
+| Duckmouse (Donald Michie)     | Donald Duck + Mickey Mouse                       | How the names sound, and nothing else from the cartoons        | [memorial](https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/donald-michie) |
 
-### Jesus Mouse — Jesus Christ + Mickey Mouse soul
+### Jesus Mouse: Jesus Christ and Mickey Mouse in one soul
 
-From a Haight Street street-performance memoir: **Jesus Christ + Mickey Mouse** as one person (America’s two biggest shared characters) — plus Wizard props (scepter, sequined spell book) in the same backpack.
+From a memoir of street performance on Haight Street: Jesus Christ and Mickey Mouse as one
+person (two of America's best-known characters), with Wizard props (a scepter and a sequined
+spell book) in the same backpack.
 
 In plain words:
 
-- from Jesus → soul, long hair, long beard, mission (sell treasures for the poor)
-- from Mickey → mouse soul, hat, long tail
-- from Wizard → walking stick as scepter, sequined spell book
-- one body; all of that is the look
+- from Jesus: soul, long hair, long beard, mission (sell treasures for the poor)
+- from Mickey: mouse soul, hat, long tail
+- from the Wizard: walking stick as scepter, sequined spell book
+- one body, with all of that as the look
 
 ```
 from jesus_christ take soul → jesus
@@ -337,7 +420,7 @@ look = hair + beard + hat + tail + scepter + spell_book
 body = 1
 ```
 
-Parents in short form:
+The parents, in short form:
 
 ```
 inherits: Jesus, Mickey Mouse, Wizard
@@ -347,17 +430,16 @@ inherits: Jesus, Mickey Mouse, Wizard
 - Memoir: [hn-34398396.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/jesus-mouse/sources/hn-34398396.md)
 - HN: [item?id=34398396](https://news.ycombinator.com/item?id=34398396)
 
+### Duckmouse: the sounds of Donald Duck and Mickey Mouse
 
+Donald Michie's nickname was Duckmouse (Telegraph; British Library). The combination is Donald
+Duck and Mickey Mouse, but only the sounds of the names:
 
-### Duckmouse — Donald Duck + Mickey Mouse sounds
-
-Donald Michie — nickname **Duckmouse** (Telegraph; British Library). Combination: **Donald Duck + Mickey Mouse**, but only the *sounds* of the names:
-
-- “Donald” like Donald Duck → DON-ald
-- “Michie” like Mickey Mouse → MICK-ee
+- "Donald" as in Donald Duck: DON-ald
+- "Michie" as in Mickey Mouse: MICK-ee
 - nickname: Duckmouse
 
-Nothing else from Donald Duck or Mickey Mouse — not the costume, not the soul, not the mission.
+Nothing else comes from Donald Duck or Mickey Mouse: not the costume, the soul or the mission.
 
 ```
 from donald_duck take how "Donald" sounds → given name
@@ -368,11 +450,11 @@ nickname = Duckmouse
 - Memorial: [donald-michie](https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/donald-michie)
 - Record: [duckmouse-pronunciation-on-the-record.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/donald-michie/sources/duckmouse-pronunciation-on-the-record.md)
 
+### The same two as two minds
 
-
-### Same two — Jesus Christ + Mickey Mouse — as two minds
-
-Jesus Mouse lived as **one** Jesus Christ + Mickey Mouse soul. You could also put Jesus Christ and Mickey Mouse in **two minds** on one soul (they can counsel or disagree). Not what he lived — just another shape:
+Jesus Mouse lived as one soul combining Jesus Christ and Mickey Mouse. You could also put Jesus
+Christ and Mickey Mouse in two minds on one soul, where they can advise each other or disagree.
+That isn't how he lived; it's another possible arrangement:
 
 ```mermaid
 flowchart TD
@@ -383,31 +465,45 @@ flowchart TD
     mouse -->|Parent| mouseParent["Mickey Mouse"]
 ```
 
-Other shapes exist too (personal *Jesus Mouse* mind, name alone, blend plus shoulders, game hooks). Memorials and design notes — not a playable adventure character yet.
+Other arrangements exist too (a personal Jesus Mouse mind, the name alone, a blend plus
+shoulders, connections to games). These are memorials and design notes, not yet a playable
+character in the adventure world.
 
-### Two-Toll the Troll — one soul, two game minds (live on disk)
+### Two-Toll the Troll: one soul, two game minds
 
-The two-minds shape above, playable: [examples/adventure-4/characters/fictional/troll/](../../examples/adventure-4/characters/fictional/troll/). The Zork troll (Troll Room, bloody axe, 1980) and the Colossal Cave troll (chasm bridge, one treasure per crossing, 1977) were **the same troll all along** — one soul, two organelle minds, one per game:
+The two-minds arrangement above, playable:
+[examples/adventure-4/characters/fictional/troll/](../../examples/adventure-4/characters/fictional/troll/).
+In this example, the Zork troll (Troll Room, bloody axe, 1980) and the Colossal Cave troll
+(chasm bridge, one treasure per crossing, 1977) are the same troll: one soul with two organelle
+minds, one per game.
 
 | Mind within the soul | Gate | Currency |
 |---|---|---|
 | `minds/zork-mind.yml` | Combat | Violence |
 | `minds/adventure-mind.yml` | Toll | Treasure |
 
-Each mind holds that game's version of him in that game's own format — exactly [one mind per game](#one-mind-per-game). Neither is flattened into the other. Arriving in a new world, he samples the local advertisements and fronts the mind whose currency the world speaks: combat verbs wake zork-mind, treasure scoring wakes adventure-mind, both at once means the adventurer picks how to pay, and neither means riddles — the species-level fallback older than both games. Fronting is a role, not a hierarchy; the minds stay in [counsel](#how-minds-get-along) and disagree on the record ("You take PAYMENT? We had a REPUTATION." / "You fought a man with a nasty knife for a sack lunch. I own the bridge.").
+Each mind holds that game's version of him in that game's own format, as in
+[one mind per game](#one-mind-per-game). Neither is converted into the other. When he arrives in
+a new world, he reads the local advertisements and fronts the mind whose currency that world
+uses: combat verbs bring zork-mind forward, treasure scoring brings adventure-mind forward, if
+both are present the adventurer chooses how to pay, and if neither is present he asks riddles,
+the traditional troll behavior that predates both games. Fronting is a role, not a rank; the
+minds stay in [counsel](#how-minds-get-along) and disagree openly ("You take PAYMENT? We had a
+REPUTATION." / "You fought a man with a nasty knife for a sack lunch. I own the bridge.").
 
-He is also [PORTABLE-NPCS](PORTABLE-NPCS.md) §6's customs example made flesh: fifty years of tolls stay in the home instance; every border crossing starts with the prototype's personality and empty pockets.
+He also implements the customs example from [PORTABLE-NPCS](PORTABLE-NPCS.md) section 6: fifty
+years of tolls stay in his home instance, and at every border he starts with the prototype's
+personality and empty pockets.
 
 ---
 
-
-
 ## Inheritance (optional depth)
 
-Imports land on a **soul** (shared scope) or a **mind** (agency scope). Open minds accept more imports; closed/sealed minds do not.
+Imports go onto a soul (shared scope) or a mind (that agency's scope). Open minds accept more
+imports; closed or sealed minds don't.
 
-An import can also come from a game's save, by path, and stay bound to it: a household's funds
-as a character's spendable simoleons. Those are in [IMPORTS-AND-EXPORTS.md](IMPORTS-AND-EXPORTS.md).
+An import can also come from a game's save, by path, and stay linked to it: a household's funds
+as a character's spendable simoleons. Those are covered in [IMPORTS-AND-EXPORTS.md](IMPORTS-AND-EXPORTS.md).
 
 ### Pure well
 
@@ -416,7 +512,7 @@ inherits:
   - "biblical Jesus"
 ```
 
-Any named archetype works the same way (Buddha, Mary, shoulder angel, shoulder devil, …).
+Any named archetype works the same way (Buddha, Mary, shoulder angel, shoulder devil, and so on).
 
 ### Personal cup
 
@@ -432,145 +528,164 @@ More: [Latent-Space Inheritance](../../designs/object-system/LATENT-SPACE-INHERI
 
 ---
 
+## What we mean and don't mean
 
+This is a way of organizing data, not a claim that souls are theologically real.
 
-## What we mean / don’t mean
-
-Organizational model — not a claim that souls are theologically “real.”
-
-
-| We mean | We don’t mean |
+| We mean | We don't mean |
 |---------|----------------|
-| Character = body that walks, carries, wears personas | Character and soul are the same thing |
-| Soul = continuity that inhabits a character; holds minds | Souls are metaphysical fact |
-| Usually one soul per character; jumps / multi-soul / zero-soul shells possible | Every being has exactly one fixed soul forever glued to one body |
-| Multiple minds are first-class | Everyone has exactly one indivisible mind |
-| Minds may share one soul or carry their own — you author it | The model rules on which arrangement is true |
-| Soul City = useful place | Every game must become Soul City |
+| Character = body that walks, carries things, wears personas | Character and soul are the same thing |
+| Soul = continuity that inhabits a character and holds minds | Souls are metaphysical fact |
+| Usually one soul per character; moving souls, several souls and soulless shells are possible | Every being has exactly one fixed soul attached to one body forever |
+| Several minds are fully supported | Everyone has exactly one indivisible mind |
+| Minds may share one soul or have their own; you decide | The model rules on which arrangement is true |
+| Soul City = a useful place | Every game must become Soul City |
 
-Default: character ⊃ soul ⊃ minds. Also fine: nested minds, sub-souls, bridges into other games, soul moves between characters.
+Default: the character contains the soul, which contains the minds. Also fine: nested minds,
+sub-souls, bridges into other games, a soul moving between characters.
 
 ---
 
-
-
 ## Vocabulary
-
 
 | Term          | Meaning                                                               |
 | ------------- | --------------------------------------------------------------------- |
-| **Character** | Body that walks; inventory; wears personas; usually hosts one soul    |
-| **Soul**      | Continuity that inhabits a character; holds zero or more minds; can jump |
-| **Mind**      | A voice / agency riding in a soul                                     |
-| **Fronting**  | Which mind is currently steering / speaking for the soul — a role, not a rank |
-| **B-brain**   | A mind whose subject is the other minds — watches the society, suggests, never outranks |
-| **Soul City** | Place: rooms, shops, tools, roads, characters (souls aboard), …       |
-| **Persona**   | Worn costume/role on a **character**; may transclude accessories; may pair with a vehicle (pantomime horse = one persona + two seats) |
-| **Object**    | Equip/wear/trade item — or a **group object** that seats several characters (hot tub, pool table, maze) |
-| **Role / slot** | Seat in a multi-person persona or group object; turn-taking allowed |
-| **Cup / shell** | Thin local layer around a shared default (your parrot over generic parrot) |
-| **Organelle** | A mind (or part of a mind) that keeps a game’s own layout and rules inside you — swallowed cell with its own DNA **and membranes** |
-| **Membrane** | Boundary that keeps insides inside: **directories** and **files** are membranes; they hold shape without mixing contents |
-| **Endosymbiosis** | Something moves in and keeps its own organization and membranes (mitochondria; a Sims album, mind, pet, or horse-end as a folder). **Don’t flatten.** Round-trip JSON; round-trip [YAML Jazz](../yaml-jazz/) **including comments**. Pass through what you don’t understand — **don’t strip it out**. |
-| **Bridge**    | Channel between minds, souls, characters, games — biology’s **membrane traffic** constellation (below) |
-| **Well**      | Shared archetype already in training (say the name)                   |
-| **Cup**       | Your personal mind that inherits a well + local changes               |
-| **Import**    | `from well take trait` into a soul (shared) or a mind (local) — same idea as language `import` |
-| **Open mind** | Still accepts new imports / extensions (open module) |
-| **Closed / sealed mind** | No further imports; bindings frozen (sealed class / closed module) |
-| **Scope**     | Where a binding is visible — soul-wide vs one mind vs nested folder |
-| **Agent**     | A mind as a little autonomous program |
-| **Closure**   | Mind/cup plus the environment it captured when imported |
-| **Continuation** | What runs next after a bridge / thought / room exit |
-| **Goto / jump** | Transfer of control — soul changes character, narrative teleport, handoff |
+| Character | Body that walks; has an inventory; wears personas; usually hosts one soul |
+| Soul      | Continuity that inhabits a character; holds zero or more minds; can move to another character |
+| Mind      | A voice or agency living in a soul                                    |
+| Fronting  | Which mind is currently steering or speaking for the soul; a role, not a rank |
+| B-brain   | A mind whose subject is the other minds: watches the society, suggests, never outranks |
+| Soul City | Place: rooms, shops, tools, roads, characters (with souls aboard), and so on |
+| Persona   | A costume or role worn by a character; may transclude accessories; may pair with a vehicle (pantomime horse = one persona + two seats) |
+| Object    | An item to equip, wear or trade, or a group object that seats several characters (hot tub, pool table, maze) |
+| Role / slot | A seat in a multi-person persona or group object; turn-taking allowed |
+| Cup / shell | A thin local layer over a shared default (your parrot over the generic parrot) |
+| Organelle | A mind (or part of a mind) that keeps a game's own layout and rules inside a character, like a cell's organelle with its own DNA and its own membrane |
+| Membrane | A boundary that keeps contents separate. Directories and files are membranes: they keep their structure without mixing contents |
+| Endosymbiosis | Something moves in and keeps its own organization and boundaries (mitochondria in a cell; a Sims album, mind, pet or horse end as a folder). Don't convert it into the host's format. Round-trip JSON; round-trip [YAML Jazz](../yaml-jazz/), comments included. Pass through what you don't understand, and don't strip it out. |
+| Bridge    | A channel between minds, souls, characters or games; compared below to how cells move material across membranes |
+| Well      | A shared archetype the language model already knows (say the name)   |
+| Cup       | Your personal mind that inherits from a well and adds local changes   |
+| Import    | `from well take trait` into a soul (shared) or a mind (local); the same idea as `import` in a programming language |
+| Open mind | Still accepts new imports or extensions (an open module) |
+| Closed / sealed mind | No further imports; bindings frozen (a sealed class or closed module) |
+| Scope     | Where a binding is visible: the whole soul, one mind, or a nested folder |
+| Agent     | A mind treated as a small autonomous program |
+| Closure   | A mind or cup plus the environment it captured when imported |
+| Continuation | What runs next after a bridge, a thought or leaving a room |
+| Goto / jump | Transfer of control: a soul changes character, a story jumps location, a mind hands off |
 
-**Bridge ≈ how cells move cargo across and between membranes** ([vesicle transport](https://en.wikipedia.org/wiki/Vesicle_%28biology_and_chemistry%29), [endocytosis / exocytosis](https://en.wikipedia.org/wiki/Endocytosis)):
+Bridges work much like the ways cells move material across and between membranes
+([vesicle transport](https://en.wikipedia.org/wiki/Vesicle_%28biology_and_chemistry%29),
+[endocytosis / exocytosis](https://en.wikipedia.org/wiki/Endocytosis)):
 
-| Bio term | Plain | Here |
+| Biology term | Plain meaning | Here |
 |----------|-------|------|
-| **Vesicle** | Little membrane bubble carrying cargo | A package you copy / sync / ship (file, album page, save chunk) |
-| **Endocytosis** | Swallow in | Import into a soul / organelle / directory |
-| **Exocytosis** | Spit out | Export / publish / write back to a game |
-| **Transcytosis** | In one side, out the other | Through-traffic — e.g. Sims → Soul City → Micropolis without dissolving either |
-| **Channel / transporter / porin** | Selective pore in a membrane | Narrow bridge — only some fields pass |
-| **Gap junction** / **plasmodesmata** | Direct cell-to-cell pores | Mind↔mind or soul↔soul side channel while both stay intact |
-| **Membrane trafficking** | The whole logistics system | Bridges + sync + round-trip; don’t strip what you don’t understand |
+| Vesicle | A small membrane bubble carrying cargo | A package you copy, sync or send (file, album page, part of a save) |
+| Endocytosis | Taking in | Import into a soul, organelle or directory |
+| Exocytosis | Releasing | Export, publish, or write back to a game |
+| Transcytosis | In one side, out the other | Passing through, for example from The Sims through Soul City to Micropolis without breaking either apart |
+| Channel / transporter / porin | A selective pore in a membrane | A narrow bridge that lets only some fields through |
+| Gap junction / plasmodesmata | Direct pores between cells | A side channel between two minds or two souls while both stay intact |
+| Membrane trafficking | The whole transport system | Bridges, sync and round trips; don't strip what you don't understand |
 
-**Membrane trafficking** is the cell’s logistics network — belts, buffers, and handoffs that move cargo without destroying the packages. That’s what [Factorio](https://www.factorio.com/) and [Dyson Sphere Program](https://store.steampowered.com/app/1366780/Dyson_Sphere_Program/) are about: factories that ingest, route, transform, and spit out materials while each station keeps its own buffers. Same philosophy here — bridges and sync are your belts; JSON / YAML Jazz packets are the cargo; unknown fields ride through untouched (a belt that shreds mystery boxes is a broken factory).
+Membrane trafficking is the cell's transport system: carriers, buffers and handoffs that move
+material without destroying the packages. Factory-building games such as
+[Factorio](https://www.factorio.com/) and
+[Dyson Sphere Program](https://store.steampowered.com/app/1366780/Dyson_Sphere_Program/) work
+the same way: factories take in, route, transform and output materials while each station keeps
+its own buffers. Bridges and sync play the part of the conveyor belts here, JSON and YAML Jazz
+packets are the cargo, and unknown fields pass through untouched. A conveyor that destroys the
+boxes it doesn't recognize is broken.
 
 ### Organelles, minds, membranes
 
-**Endosymbiosis** — sideways inheritance: mitochondria weren’t born as you; they moved in and kept their own DNA and membranes. Same move for a parrot, fleas, Sims sheet, horse back-end, album beat — swallow it as a folder; **don’t flatten**.
+Endosymbiosis is inheritance from the side rather than from parents: mitochondria didn't start
+as part of your cells; they moved in and kept their own DNA and membranes. The same applies to a
+parrot, fleas, a Sims sheet, the back end of a horse or an album entry: take it in as a folder and
+don't convert it.
 
-How you treat the guest once it’s inside:
+How to treat the guest once it's inside:
 
-- Round-trip **JSON** — what goes in comes back out
-- Round-trip **YAML Jazz** — including the **comments** (comments are data; see [yaml-jazz](../yaml-jazz/))
-- Field or file you don’t understand? **Leave it alone.** Don’t strip unknown keys, unknown files, or “extra” comments to “clean up”
-- Survive first; optimize later — a cell that dissolves its guest’s membrane kills the guest
+- Round-trip JSON: what goes in comes back out
+- Round-trip YAML Jazz, including the comments (comments are data; see [yaml-jazz](../yaml-jazz/))
+- If there's a field or file you don't understand, leave it alone. Don't remove unknown keys,
+  unknown files or "extra" comments to tidy up
+- Preserve first and optimize later. A cell that dissolves its guest's membrane kills the guest
 
-An **organelle** is a folder that holds one game’s way of organizing a person — The Sims album fields, a **Micropolis mayor sheet** (role sheet), a CK3 character — without smashing those games into one shared format. Sync across; don’t flatten.
+An organelle is a folder that holds one game's way of organizing a person, such as The Sims
+album fields, a Micropolis mayor sheet (role sheet) or a Crusader Kings III character, without
+merging those games into one shared format. Sync between them; don't convert.
 
-**Micropolis mayor / role sheets:** Micropolis does not (yet) simulate individual citizens. It **imports/exports characters** (players + agents) into **roles** — mayor, architect, bulldozer driver, zoner, city council, journalist, photographer, GitHub issue creator/reviewer, … — each role a socket for a tool or tool cluster. Experience and city screenshots ride in the character’s album (*My time as mayor of Foobaropolis*) and travel to other games. Same grain as a Sims job, orchestrable through Simplifier (dialog → screen-scrape → button RPC). Full design: [micropolis-role-sheets.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/micropolis-role-sheets.md) · skill artifact [`skills/micropolis/artifacts/role-sheets.yml`](../micropolis/artifacts/role-sheets.yml).
+Micropolis mayor and role sheets: Micropolis doesn't (yet) simulate individual citizens. It
+imports and exports characters (players and agents) into roles: mayor, architect, bulldozer
+driver, zoner, city council, journalist, photographer, GitHub issue creator or reviewer, and
+others. Each role is an attachment point for a tool or a group of tools. Experience and city
+screenshots go into the character's album ("My time as mayor of Foobaropolis") and travel with
+her to other games. This is the same level of detail as a job in The Sims, and it can be driven
+through Simplifier (dialog, then screen-scraping, then button calls). Full design:
+[micropolis-role-sheets.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/micropolis-role-sheets.md)
+· skill artifact [`skills/micropolis/artifacts/role-sheets.yml`](../micropolis/artifacts/role-sheets.yml).
 
-**Membranes on disk:**
+Membranes on disk:
 
 | Membrane | What it does |
 |----------|----------------|
-| **Directory** | Hard membrane — inside stays inside; easy to nest |
-| **File** | Membrane around one blob of stuff |
-| **Shared filename prefix** among siblings | Lightweight local sub-membrane — `parrot-body.yml`, `parrot-lines.yml` group together in the tree, easy to “penetrate” (open one without crossing a new folder) |
-| **Enumerated prefixes** (`01-…`, `02-…`, …) | Membrane *between* each sequential item — a **line of bubbles**; each bubble is one slot. Arrays. |
+| Directory | A firm boundary: the contents stay inside; easy to nest |
+| File | A boundary around one piece of content |
+| Shared filename prefix among siblings | A light grouping: `parrot-body.yml` and `parrot-lines.yml` sort together and can be opened without entering another folder |
+| Numbered prefixes (`01-…`, `02-…`, …) | A boundary between each item in a sequence; each numbered item is one slot. Arrays. |
 
 | Shape | On disk |
 |-------|---------|
-| Parallel minds (angel + devil) | **Sibling directories** under the soul |
-| Nested mind | **Subdirectory** of the outer mind |
-| Game organelle | **Directory** — that game’s membrane |
-| Parts / several games in one mind | **Nested organelle directories** |
-| Soft group of related files | Same **prefix** in one directory |
-| Ordered list | Numbered prefixes — bubbles in a line |
-| Album / blog / playlist / story | Enumerated **subdirectories** — each bubble a beat |
+| Parallel minds (angel + devil) | Sibling directories under the soul |
+| Nested mind | Subdirectory of the outer mind |
+| Game organelle | A directory: that game's boundary |
+| Parts, or several games in one mind | Nested organelle directories |
+| Loose group of related files | The same prefix in one directory |
+| Ordered list | Numbered prefixes |
+| Album / blog / playlist / story | Numbered subdirectories, one per entry |
 
-### Universal sequence: album · blog · storybook · playlist
+### Ordered collections: album, blog, storybook, playlist
 
-An ordered collection is a view, not the full storage model. Pages can belong
-to a graph with branches, merges, and shared references. Albums, slideshows,
-and books select a bounded route from a chosen start. Preserve the resolved
-sequence and page revisions for reproducible publication or object generation.
-See [the page-graph and generation design](SOUVENIRS.md).
+An ordered collection is a view, not the full storage model. Pages can belong to a graph with
+branches, merges and shared references. Albums, slideshows and books select a bounded route from
+a chosen start. Preserve the resolved sequence and page revisions for reproducible publication
+or object generation. See [the page-graph and generation design](SOUVENIRS.md).
 
-The following are familiar linear views of that content:
+These are familiar linear views of that content:
 
 | Name people use | Same shape |
 |-----------------|------------|
-| Family album | Pages / photos in order |
+| Family album | Pages or photos in order |
 | Blog | Posts |
-| Storybook | Chapters / spreads |
+| Storybook | Chapters or spreads |
 | YouTube playlist | Videos |
-| StoryMaker sequence | Beats / scenes |
+| StoryMaker sequence | Beats or scenes |
 | Series of numbered folders | `01/`, `02/`, `03/`… |
 
-**Naming convention**
+Naming convention:
 
 | On disk | Means |
 |---------|--------|
-| Prefixed index (`01-…`, `02-…`) | Ordered bubble in the line |
-| Name without index | The name says what it is |
-| **Plural** name (`photos/`, `posts/`, `playlists/`) | A **collection** of the singular type — often backed by a skill that knows that type |
-| Container directory | Conventionally the **plural** of what it holds |
+| Numbered prefix (`01-…`, `02-…`) | An item in an ordered sequence |
+| Name without a number | The name says what it is |
+| Plural name (`photos/`, `posts/`, `playlists/`) | A collection of the singular type, often backed by a skill that knows that type |
+| Container directory | Conventionally the plural of what it holds |
 
-So `family-albums/`, `playlists/`, `storybooks/` are containers. Inside them: items (beats, tracks, pages) plus files that declare **interface, state, metadata, inherited behaviors** — not only the enumerated kids.
+So `family-albums/`, `playlists/` and `storybooks/` are containers. Inside them are items (beats,
+tracks, pages) plus files that declare the interface, state, metadata and inherited behaviors,
+not only the numbered entries.
 
-**Collective views** — different ways to present the same collection:
+Collective views, different ways to present the same collection:
 
 | File / skill | Role |
 |--------------|------|
-| `FAMILY-ALBUM.yml` / family-album skill | Import/export Sims Family Album; render as Markdown, web page, flip book, … |
-| `PLAYLIST.yml` / `STORYBOOK.yml` | Same series, different collective lens |
-| `RSS.yml` | Drop-in: how to publish this container as RSS |
-| `README.md` / rendered `.md` | Human view of the whole or of one beat |
-| Per-type handlers in the config | “If item is a photo… if item is a video link…” |
+| `FAMILY-ALBUM.yml` / family-album skill | Import and export a Sims Family Album; render it as Markdown, a web page, a flip book, and so on |
+| `PLAYLIST.yml` / `STORYBOOK.yml` | The same series, presented differently |
+| `RSS.yml` | Optional: how to publish this container as RSS |
+| `README.md` / rendered `.md` | A readable view of the whole or of one entry |
+| Per-type handlers in the config | "If the item is a photo… if the item is a video link…" |
 
 | Path within `family-albums/my-goths/` | Role |
 |---|---|
@@ -582,13 +697,18 @@ So `family-albums/`, `playlists/`, `storybooks/` are containers. Inside them: it
 | `01-wedding/meta.yml` | Entry metadata |
 | `02-baby/` | Next entry, with its own files |
 
-A **family-album** skill can own Sims album bridges and render recipes. An **RSS** config rides along without the album skill needing to be an RSS expert. A **pdf** skill owns PDF guts; [change-name](../change-name/) (or anyone else) **composes** with it instead of swallowing PDF code forever.
+A family-album skill can own the Sims album bridges and rendering recipes. An RSS config can be
+added without the album skill having to know RSS. A pdf skill owns the PDF handling;
+[change-name](../change-name/), or any other skill, uses it instead of copying PDF code into
+itself.
 
-That composition — guest skill keeps its membrane; host uses it via bridges — **is endosymbiosis in action.**
+That kind of composition, where the guest skill keeps its own boundary and the host uses it
+through bridges, is endosymbiosis applied to skills.
 
-Same whether it’s a Sims family album organelle, a memorial storybook, or a YouTube playlist folder — don’t flatten the beats into one soup.
+The same holds whether it's a Sims family album organelle, a memorial storybook or a YouTube
+playlist folder: keep the entries separate rather than merging them.
 
-Example sketch (minds + organelles):
+Example layout (minds and organelles):
 
 | Path within `soul/minds/` | Role |
 |---|---|
@@ -596,85 +716,90 @@ Example sketch (minds + organelles):
 | `devil/` | Sibling membrane |
 | `traveler/` | Mind containing the following structures |
 | `traveler/sims/` | Organelle membrane: Sims stays Sims |
-| `traveler/sims/family-album/01-wedding/` | First album bubble |
-| `traveler/sims/family-album/02-baby/` | Next album bubble |
+| `traveler/sims/family-album/01-wedding/` | First album entry |
+| `traveler/sims/family-album/02-baby/` | Next album entry |
 | `traveler/micropolis/` | Organelle membrane: city-sim stays city-sim |
 | `traveler/dents/` | Nested mind |
-| `traveler/parrot-body.yml`, `traveler/parrot-lines.yml` | Prefix sub-membrane: a soft group |
-| `traveler/01-trick-speak.yml`, `traveler/02-trick-wave.yml` | Ordered bubbles: an array |
+| `traveler/parrot-body.yml`, `traveler/parrot-lines.yml` | Shared prefix: a loose group |
+| `traveler/01-trick-speak.yml`, `traveler/02-trick-wave.yml` | Numbered entries: an array |
 
 ---
 
 ## Adventure as memory palace
 
-Maps of rooms and exits are the old [method of loci](https://en.wikipedia.org/wiki/Method_of_loci).
+Maps of rooms and exits work like the old [method of loci](https://en.wikipedia.org/wiki/Method_of_loci),
+the memory technique of placing things to remember in imagined rooms (a "memory palace").
 
-Adventureland’s **Scott Adams** and Don Hopkins discussed this on Hacker News (**24 Nov 2021** — after COVID vaccines were widely available, about a year **before** ChatGPT): adventure games as geographic memory palaces; pie menus as radial two-way room exits (not hierarchical one-way menus); DreamScape → MediaGraph → iLoci as successive palace UIs; code as places you walk. [HN `29330901`](https://news.ycombinator.com/item?id=29330901). WWSFF digest + show seeds: [scott-adams/sources/2021-11-24-hn-memory-palace.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/scott-adams/sources/2021-11-24-hn-memory-palace.md).
+Scott Adams, who wrote Adventureland, and Don Hopkins discussed this on Hacker News on 24
+November 2021, after COVID vaccines were widely available and about a year before ChatGPT. They
+covered adventure games as geographic memory palaces; pie menus as radial exits from a room that
+go both ways (unlike hierarchical menus, which go one way); DreamScape, MediaGraph and iLoci as
+successive memory palace interfaces; and code as places you walk through.
+[HN `29330901`](https://news.ycombinator.com/item?id=29330901). A summary, with notes for the Will
+Wright Show For Food project:
+[scott-adams/sources/2021-11-24-hn-memory-palace.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/scott-adams/sources/2021-11-24-hn-memory-palace.md).
 
-Soul City is that UI running as a microworld: directories are rooms; characters walk; souls are continuity (no religious verdict — see [About the word "soul"](#soul-model) above); minds are agencies. A believer and an atheist can share the same map.
+Soul City is that kind of interface, running as a small simulated world: directories are rooms,
+characters walk, souls are continuity (with no religious claim; see
+[About the word "soul"](#soul-model) above), and minds are agencies. A believer and an atheist can
+share the same map.
 
 ---
-
-
 
 ## Map instances
 
-Bootstrap seed: [`examples/adventure-4/`](../../examples/adventure-4/) — one Soul City instance, not the prototype itself.
-
+The starting world: [`examples/adventure-4/`](../../examples/adventure-4/). It is one Soul City
+instance, not the prototype itself.
 
 | Place                                                                           | What it is                                                                                                                                     |
 | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Soul Plaza](../../examples/adventure-4/street/lane-neverending/e2/soul-plaza/) | Shops for create / publish / share on Lane Neverending                                                                                        |
+| [Soul Plaza](../../examples/adventure-4/street/lane-neverending/e2/soul-plaza/) | Shops to create, publish and share, on Lane Neverending                                                                                        |
 | [adventure-4 README](../../examples/adventure-4/README.md)                      | World layout (pub, coatroom, street, maze…)                                                                                                    |
 | [ADVENTURE.yml](../../examples/adventure-4/ADVENTURE.yml)                       | Live simulation state                                                                                                                          |
-| Nested minds seed                                                               | [don-hopkins/](../../examples/adventure-4/characters/real-people/don-hopkins/) — `dents/` + `slats/` under a host                              |
-| MicropolisCore                                                                  | Product compose — engine + Sims companion ([design](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/soul-city.md)) |
-| Bridge SDK, album, DVR, emigration                                              | [soul-angel modules](https://github.com/SimHacker/MicropolisCore/tree/main/apps/screen-angel/modules/soul-angel)                                |
-| Create · publish · share                                                        | [Soul City catalog](https://github.com/SimHacker/WillWrightShowForFood/tree/main/catalogs/soul-city) — object shops, content pipeline, GUID registry, distribution and rights |
+| Nested minds example                                                            | [don-hopkins/](../../examples/adventure-4/characters/real-people/don-hopkins/): `dents/` and `slats/` under a host                             |
+| MicropolisCore                                                                  | The product: the engine plus a Sims companion ([design](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/soul-city.md)) |
+| Bridge SDK, album, DVR, leaving a game                                          | [soul-angel modules](https://github.com/SimHacker/MicropolisCore/tree/main/apps/screen-angel/modules/soul-angel)                                |
+| Create · publish · share                                                        | [Soul City catalog](https://github.com/SimHacker/WillWrightShowForFood/tree/main/catalogs/soul-city): object shops, content pipeline, GUID registry, distribution and rights |
 
+A directory is a room. A character's directory holds a soul or a mind. YAML comments are data.
 
-Directory = room. Character directory = soul or mind. YAML comments are data.
-
-Many Soul Cities may exist; each supplies its own rooms, roads, plazas, vehicles.
+There can be many Soul Cities, each with its own rooms, roads, plazas and vehicles.
 
 ---
-
-
 
 ## Cross-game (endosymbiosis)
 
-Sideways inheritance again: a soul in Soul City can carry a Sims family album, a Micropolis mayor, a CK3 character, a memorial room — each as its own **organelle** (directory), linked by **bridges**. The Sims keep Sims organization; Micropolis keeps Micropolis. You copy and sync; you don’t force one mega-schema.
+Inheritance from the side again: a soul in Soul City can carry a Sims family album, a Micropolis
+mayor, a Crusader Kings III character or a memorial room, each as its own organelle (directory),
+connected by bridges. The Sims data keeps its Sims organization; Micropolis data keeps its
+Micropolis organization. You copy and sync; you don't force everything into one large schema.
 
-Soul containing minds is common. Also fine: nested minds, sub-souls, several game organelles under one traveler mind.
+A soul containing minds is the common case. Also fine: nested minds, sub-souls, several game
+organelles under one traveler mind.
 
-- [CHARACTER-ENDOSYMBIOSIS.md](CHARACTER-ENDOSYMBIOSIS.md) — where the word *organelle* comes from: membranes, diffusion, exchange rates
-- [SOUL-BRIDGES.md](SOUL-BRIDGES.md) — crossing into a shipped game's save file: two gates, fork-and-sync
+- [CHARACTER-ENDOSYMBIOSIS.md](CHARACTER-ENDOSYMBIOSIS.md): where the word organelle comes from: membranes, diffusion, exchange rates
+- [SOUL-BRIDGES.md](SOUL-BRIDGES.md): getting into a shipped game's save file: two kinds of crossing, fork and sync
 
 ---
-
-
 
 ## Play
 
-1. Character: `CHARACTER.yml` or template — walks, inventory, persona.
-2. Soul inhabits the character; zero or more minds ride in the soul.
-3. Rooms on the map; stuff in the character’s backpack.
-4. Shoulders / other minds may speak.
-5. Game schema on a mind: bridges, player-in-the-middle.
+1. Character: `CHARACTER.yml` or a template; it walks, has an inventory, wears a persona.
+2. A soul inhabits the character; zero or more minds live in the soul.
+3. Rooms are on the map; things are in the character's backpack.
+4. Shoulder minds or other minds may speak.
+5. Put a game's schema on a mind: bridges, with the player in the middle.
 
 ---
 
-
-
 ## Links
-
 
 |                      |                                                                                                                                                       |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Jesus Mouse          | [memorial](https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/jesus-mouse) · [HN](https://news.ycombinator.com/item?id=34398396) |
 | Duckmouse            | [memorial](https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/donald-michie)                                                     |
-| Front door           | [README.md](README.md) — the 1996 lecture, the map, honest status                                                                                      |
+| Front page           | [README.md](README.md): the 1996 lecture, the map, current status                                                                                      |
 | Cross-game           | [CHARACTER-ENDOSYMBIOSIS.md](CHARACTER-ENDOSYMBIOSIS.md) · [SOUL-BRIDGES.md](SOUL-BRIDGES.md)                                                          |
-| Soul Plaza / catalog | [Soul City catalog](https://github.com/SimHacker/WillWrightShowForFood/tree/main/catalogs/soul-city) — the platform layer: shops, pipeline, GUIDs, rights |
-| Adventure ↔ loci     | [HN 29330901](https://news.ycombinator.com/item?id=29330901)                                                                                          |
+| Soul Plaza / catalog | [Soul City catalog](https://github.com/SimHacker/WillWrightShowForFood/tree/main/catalogs/soul-city): the platform layer: shops, pipeline, GUIDs, rights |
+| Adventure and loci   | [HN 29330901](https://news.ycombinator.com/item?id=29330901)                                                                                          |
 | Product              | [MicropolisCore soul-city](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/soul-city.md)                                  |

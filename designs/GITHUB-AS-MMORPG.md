@@ -7,82 +7,77 @@
 
 ---
 
-## The Insight
+## The idea
 
-GitHub already has all the mechanics of a massively multiplayer online game. We're just not using them that way yet.
+GitHub already has the mechanics of a massively multiplayer online role-playing game (MMORPG).
+They just aren't used that way yet. Each GitHub feature can stand for something in a shared
+game world:
 
-Think about it:
+- Issues: quests, newspapers, town criers, bulletin boards
+- Pull requests: proposals to merge one timeline into another, which the players negotiate
+- Branches: parallel universes, what-if scenarios, alternate histories
+- Forks: school-owned instances, franchise worlds, player shards (separate copies of a world)
+- Teams: political factions, guilds, permission hierarchies
+- Discussions: town halls, tavern conversations, public debates
+- Actions: non-player characters (NPCs) that wake up and do things when triggered
+- Projects: campaign boards, quest logs, faction objectives
+- Releases: seasons, chapters, major world events
+- Stars and watches: followers, subscribers, faction loyalty
+- Blame: provenance, who said what and when
 
-- **Issues** = Quests, newspapers, town criers, bulletin boards
-- **Pull Requests** = Proposals to merge timelines, negotiate reality
-- **Branches** = Parallel universes, what-if scenarios, alternate histories
-- **Forks** = School-owned instances, franchise worlds, player shards
-- **Teams** = Political factions, guilds, permission hierarchies
-- **Discussions** = Town halls, tavern conversations, public debates
-- **Actions** = NPCs that wake up and do things when triggered
-- **Projects** = Campaign boards, quest logs, faction objectives
-- **Releases** = Seasons, chapters, major world events
-- **Stars/Watches** = Followers, subscribers, faction loyalty
-- **Blame** = Archaeology, provenance, "who said what when"
-
-The repository itself is a TARDIS — bigger on the inside than it looks. The `.git` directory contains every version of every file that ever existed. Time travel is built in.
-
----
-
-## Why This Works
-
-### 1. Already Multiplayer
-
-GitHub handles collaboration at planetary scale. Millions of developers already know the mechanics. The learning curve for "git commit" is already paid.
-
-### 2. Already Persistent
-
-Unlike game servers that reset, git history is permanent. Every decision is recorded. Every conversation is archived. Every character evolution is tracked.
-
-### 3. Already Free
-
-No server costs. No hosting fees. No scaling problems. Microsoft pays for the infrastructure. Education accounts get unlimited private repos.
-
-### 4. Already Auditable
-
-Every change has an author, timestamp, and explanation. Perfect for educational contexts where you need to show your work. Perfect for AI safety where you need to audit agent behavior.
-
-### 5. Already Forkable
-
-Want to run your own instance? Fork it. Want to merge interesting developments from another school's instance? Cherry-pick. Want to reset to an earlier state? Checkout.
+A repository's `.git` directory contains every version of every file that ever existed, so going
+back to any earlier state of the world is built in.
 
 ---
 
-## Characters as GitHub Actors
+## Why this works
 
-In this model, characters (human or AI) interact through GitHub's native mechanisms:
+### 1. Already multiplayer
 
-**A character posts to a newspaper:**
-→ Creates an issue with the `newspaper` label
+GitHub handles collaboration among millions of developers, who already know how it works. Nobody
+has to be taught what `git commit` does.
 
-**A character proposes a city policy:**
-→ Opens a PR modifying the city's constitution file
+### 2. Already persistent
 
-**A character joins a faction:**
-→ Gets added to a GitHub team
+Unlike game servers that reset, git history is permanent. Every decision is recorded, every
+conversation is archived, and every change to a character is tracked.
 
-**A character remembers something:**
-→ Commits to their memory file
+### 3. Already free
 
-**A character has a conversation:**
-→ Comments on an issue, replies in a discussion
+There are no server costs, hosting fees or scaling problems for the world's owners: Microsoft
+pays for the infrastructure. Education accounts get unlimited private repos.
 
-**A character takes an action:**
-→ GitHub Action triggers, modifies world state, commits result
+### 4. Already auditable
 
-**A character dies:**
-→ Branch archived, tombstone issue created, memories preserved
+Every change has an author, a timestamp and an explanation. That suits classrooms, where
+students need to show their work, and AI safety, where agent behavior needs to be audited.
+
+### 5. Already forkable
+
+To run your own instance, fork it. To bring in something that happened in another school's
+instance, cherry-pick it. To reset to an earlier state, check it out.
 
 ---
 
-## The Multiverse Model
+## Characters as GitHub actors
 
-Every branch is a timeline. The game world can fork into parallel realities:
+In this model, characters (human or AI) act through GitHub's own mechanisms:
+
+| A character... | On GitHub |
+|---|---|
+| Posts to a newspaper | Creates an issue with the `newspaper` label |
+| Proposes a city policy | Opens a PR modifying the city's constitution file |
+| Joins a faction | Gets added to a GitHub team |
+| Remembers something | Commits to their memory file |
+| Has a conversation | Comments on an issue, replies in a discussion |
+| Takes an action | A GitHub Action triggers, modifies world state, commits the result |
+| Dies | Branch archived, tombstone issue created, memories preserved |
+
+---
+
+## The multiverse model
+
+Every branch is a timeline. The game world can fork into parallel versions:
 
 ```
 main (canonical timeline)
@@ -93,36 +88,40 @@ main (canonical timeline)
 └── player/alice-solo-exploration
 ```
 
-Players can explore counterfactuals. Teachers can run controlled experiments. Researchers can A/B test interventions.
+Players can explore counterfactuals. Teachers can run controlled experiments. Researchers can
+A/B test interventions.
 
-Merging branches = reconciling timelines. Conflict resolution becomes narrative.
-
----
-
-## Educational Applications
-
-**History class:** Fork the 1906 San Francisco earthquake scenario. Students make different decisions. Compare outcomes across branches.
-
-**Civics class:** Run a simulated city council. Every vote is a commit. Every debate is in the issue tracker. Audit the decision process.
-
-**Economics class:** Fork the same starting conditions to different student groups. Watch how different policies lead to different outcomes. Merge interesting innovations.
-
-**Computer science class:** The game IS the curriculum. Learn git by playing. Learn collaboration by governing a city together.
+Merging branches reconciles timelines, and resolving the merge conflicts becomes part of the
+story.
 
 ---
 
-## AI Agent Integration
+## Educational applications
 
-AI characters operate through the same mechanisms as human players:
+- History class: fork the 1906 San Francisco earthquake scenario. Students make different
+  decisions, and the class compares outcomes across branches.
+- Civics class: run a simulated city council. Every vote is a commit and every debate is in the
+  issue tracker, so the decision process can be audited.
+- Economics class: give different student groups forks of the same starting conditions. Watch
+  how different policies lead to different outcomes, and merge the ideas that worked.
+- Computer science class: the game is the curriculum. Students learn git by playing and learn
+  collaboration by governing a city together.
 
-1. **Agent reads world state** (checks out repo)
-2. **Agent decides action** (LLM reasoning)
-3. **Agent proposes change** (opens PR or commits)
-4. **Change is reviewed** (human or automated)
-5. **Change is accepted or rejected** (merge or close)
-6. **World state updates** (new commit on main)
+---
 
-This creates natural checkpoints for human oversight. Every AI action leaves a paper trail. Every decision can be audited, reverted, or learned from.
+## AI agent integration
+
+AI characters act through the same mechanisms as human players:
+
+1. The agent reads world state (checks out the repo).
+2. The agent decides on an action (LLM reasoning).
+3. The agent proposes a change (opens a PR or commits).
+4. The change is reviewed (by a person or automatically).
+5. The change is accepted or rejected (merged or closed).
+6. World state updates (a new commit on main).
+
+Each step is a natural place for human oversight. Every AI action leaves a record, and every
+decision can be audited, reverted, or learned from.
 
 ---
 
@@ -130,118 +129,125 @@ This creates natural checkpoints for human oversight. Every AI action leaves a p
 
 MOOLLM provides the character simulation layer:
 - Personality, memory, relationships, goals
-- K-line traditions for character consistency
+- K-lines for character consistency (Marvin Minsky's term for a memory that reactivates a set
+  of related ideas; in MOOLLM, a name that brings a bundle of context back into play)
 - Consent and ethics frameworks
-- The NO-AI-* skills for quality control
+- The NO-AI-* skills for quality control (rules against common AI failures such as slop,
+  sycophancy and bias)
 
 GitHub provides the world simulation layer:
 - Persistence, history, collaboration
 - Access control, permissions, moderation
 - Forking, branching, merging
-- Free hosting at planetary scale
+- Free hosting at very large scale
 
-Together: The Sims meets LambdaMOO meets GitHub.
-
----
-
-## Proof of Concept
-
-Working implementations exist. Characters already interact through GitHub mechanics. Newspapers publish. Factions debate. Memories accumulate.
-
-The infrastructure works. The question is what stories we tell with it.
+Together they combine The Sims (character simulation), LambdaMOO (the text-based shared virtual
+world started at Xerox PARC in 1990, which players built from inside) and GitHub.
 
 ---
 
-## Prior Art and Related Work
+## Proof of concept
 
-Research confirms: many pieces exist, but nobody has combined them all.
+Working implementations exist. Characters already interact through GitHub mechanics: newspapers
+are published, factions debate, and memories accumulate. What remains is deciding what stories
+to tell with it.
 
-### GitHub Gamification (Exists)
+---
+
+## Prior art and related work
+
+Many of the pieces exist separately. We haven't found a project that combines them.
+
+### GitHub gamification (exists)
 
 Projects that gamify GitHub contributions:
 
-- **Space Commit** — GitHub Actions Hackathon 2021 winner. Contributors become heroes.
-- **Commit Conquest** — Leaderboard competition for commits.
-- **Git-Gamify** — CLI that turns git workflow into RPG with levels and achievements.
-- **GitHub Achievements** (2022) — Official badges for milestones (first commit, Mars missions).
-- **Profile games** — Pacman/Snake contribution graphs, dynamic trophies.
+- Space Commit: winner of the GitHub Actions Hackathon 2021. Contributors become heroes.
+- Commit Conquest: leaderboard competition for commits.
+- Git-Gamify: a CLI that turns the git workflow into an RPG with levels and achievements.
+- GitHub Achievements (2022): official badges for milestones (first commit, Mars missions).
+- Profile games: Pacman and Snake played on contribution graphs, dynamic trophies.
 
-**Gap:** These gamify *individual developer metrics*, not collaborative world-building.
+Gap: these gamify individual developer metrics, not collaborative world-building.
 
-### GitHub Collaborative Fiction (Exists)
+### GitHub collaborative fiction (exists)
 
-Projects using Git for branching narratives:
+Projects using git for branching narratives:
 
-- **Gitaverse Odyssey** — Each commit = one sentence. Branches = parallel universes. 
-  Literally calls it a "gitaverse" of interconnected narratives.
-- **Collaborative-Fiction** — Rust app for group storytelling.
-- **Try-Writing-a-Story** — Learn Git by adding to story.md via PRs.
-- **Passages** — Platform for branching collaborative narratives.
-- **Living Story World** — AI-generated illustrated story chapters across universes.
+- Gitaverse Odyssey: each commit is one sentence and branches are parallel universes. It calls
+  itself a "gitaverse" of interconnected narratives.
+- Collaborative-Fiction: a Rust app for group storytelling.
+- Try-Writing-a-Story: learn git by adding to story.md through PRs.
+- Passages: a platform for branching collaborative narratives.
+- Living Story World: AI-generated illustrated story chapters across universes.
 
-**Gap:** These lack persistent characters, world simulation, or AI agents.
+Gap: these lack persistent characters, world simulation, or AI agents.
 
-### GitHub as Social Simulation (Academic Research)
+### GitHub as social simulation (academic research)
 
 The DARPA SocialSim Challenge (2019) treated GitHub as a complex techno-social system:
 
-- **3 million simulated agents** producing 30 million actions across 6 million repositories
-- Best models sampled from stationary probability distributions per agent
-- Key finding: GitHub users change behavior slowly; individual characterization matters
-- Stigmergy approaches (like ant colonies) model how developers coordinate
+- 3 million simulated agents producing 30 million actions across 6 million repositories
+- The best models sampled from stationary probability distributions per agent
+- Finding: GitHub users change behavior slowly, so modeling individuals matters
+- Stigmergy approaches (coordination through traces left in a shared environment, as ant
+  colonies do) model how developers coordinate
 
-Research on GitHub network structure:
-- Power-law distributions in contributions, followers, watchers
+Research on GitHub's network structure:
+- Power-law distributions in contributions, followers and watchers
 - Geographic distance influences collaboration patterns
-- Remarkably low reciprocity in social connections
+- Low reciprocity in social connections
 
-**Gap:** These simulate *developer behavior*, not fictional character roleplay.
+Gap: these simulate developer behavior, not fictional characters role-playing.
 
 ### Stanford Generative Agents / AI Town (2023)
 
-The famous Smallville simulation:
+The Smallville simulation:
 
 - 25 LLM-powered agents in a virtual town
-- Memory, reflection, planning architecture
-- **Valentine's Day emergence**: One agent decides to throw party → invitations spread → dates form → everyone attends
-- Human evaluators found agents more believable than human roleplayers
+- An architecture of memory, reflection and planning
+- Emergent Valentine's Day party: one agent decides to throw a party, invitations spread, dates
+  form, and everyone attends
+- Human evaluators found the agents more believable than human role-players
 
-**Gap:** Not on GitHub. Custom simulation engine. No collaborative forking model.
+Gap: not on GitHub. It uses a custom simulation engine and has no collaborative forking model.
 
-### Git History as Narrative (Emerging)
+### Git history as narrative (emerging)
 
-Tools that treat commit history as story:
+Tools that treat commit history as a story:
 
-- **GitNarrative** — Analyzes repos to generate development stories in multiple styles
-- **GitStory** — Transforms repos into cinematic narratives, anime epics, Shakespearean monologues
-- **git-story** — Video animations of commit history
+- GitNarrative: analyzes repos to generate development stories in several styles
+- GitStory: turns repos into cinematic narratives, anime epics and Shakespearean monologues
+- git-story: video animations of commit history
 
-**Gap:** Treats commits as *documentation of work*, not *fiction*.
+Gap: these treat commits as documentation of work, not as fiction.
 
-### LLM Training on GitHub (Research)
+### LLM training on GitHub (research)
 
-Leela's own Steve Kommrusch's PhD research:
+PhD research by Steve Kommrusch, now at Leela AI:
 
-- **Training LLMs to fix bugs** using GitHub commits, PRs, discussions
-- Learning from the *conversation* around code changes, not just the code
-- Understanding *why* changes were made from issue context
+- Training LLMs to fix bugs using GitHub commits, PRs and discussions
+- Learning from the conversation around code changes, not just the code
+- Understanding why changes were made from issue context
 - Extracting repair patterns from commit messages and PR reviews
 
-This connects to GitHub-as-MMORPG: agent characters can learn from the "game history" of past players (commits), improving their strategies over time.
+This connects to GitHub-as-MMORPG: agent characters can learn from the game history of past
+players (their commits) and improve their strategies over time.
 
-### Autonomous AI Coding Agents (2024-2025)
+### Autonomous AI coding agents (2024-2025)
 
-AI that operates through GitHub natively:
+AI that works through GitHub directly:
 
-- **Devin AI** — Autonomous developer. Plans, edits files, runs tests, opens PRs, asks for clarification.
-- **GitHub Copilot Workspace** — AI-assisted PR creation.
-- **Cursor agents** — Background tasks that commit and create PRs.
+- Devin AI: an autonomous developer that plans, edits files, runs tests, opens PRs and asks for
+  clarification
+- GitHub Copilot Workspace: AI-assisted PR creation
+- Cursor agents: background tasks that commit and create PRs
 
-**Gap:** These are *coding assistants*, not *characters in a world simulation*.
+Gap: these are coding assistants, not characters in a world simulation.
 
-### What's Novel in GitHub-as-MMORPG
+### What GitHub-as-MMORPG adds
 
-Nobody has combined:
+No project we found combines all of these:
 
 | Component | Exists? | In MOOLLM? |
 |-----------|---------|------------|
@@ -250,141 +256,146 @@ Nobody has combined:
 | Social simulation research | ✓ | ✓ (applied) |
 | Generative agents with memory | ✓ | ✓ |
 | Autonomous AI on GitHub | ✓ | ✓ |
-| **Fictional characters as GitHub actors** | ✗ | ✓ |
-| **Educational simulation with forkable worlds** | ✗ | ✓ |
-| **Newspapers/quests as Issues** | ✗ | ✓ |
-| **Timelines as branches, merge = negotiate reality** | ✗ | ✓ |
-| **Free planetary-scale MMO infrastructure** | ✗ | ✓ |
+| Fictional characters as GitHub actors | ✗ | ✓ |
+| Educational simulation with forkable worlds | ✗ | ✓ |
+| Newspapers and quests as issues | ✗ | ✓ |
+| Timelines as branches, with merges negotiated by players | ✗ | ✓ |
+| Free MMO infrastructure at very large scale | ✗ | ✓ |
 
 ---
 
-## See Also
+## See also
 
-- [PROSTHETICS.md](PROSTHETICS.md) — the same mechanics read as **repairs** rather than as
-  building material: GitHub as a prosthetic *community*, aimed at the room emptying while it
-  still feels like the arguments are going well. Asynchrony means you can join late, public
-  written disagreement means nobody loses face settling it, the artifact carries the state so
-  a departure deletes nothing, and standing is cheap enough that a stranger with a fork has a
-  founder's access. A character is a lower-stakes handle than a
-  reputation, and the portrayal ethics are what keep a stage with real people on it from
-  being ventriloquism
-- [GIT-AS-FOUNDATION.md](GIT-AS-FOUNDATION.md) — Git as universal substrate
-- [STANFORD-GENERATIVE-AGENTS-WELCOME.md](STANFORD-GENERATIVE-AGENTS-WELCOME.md) — Relationship to Park et al.
-- [skills/micropolis/](../skills/micropolis/) — SimCity integration plans
-- [skills/adventure/](../skills/adventure/) — Room-based exploration
-
----
-
-## Implementation Notes
-
-Skills for GitHub-as-stage exist in a related project (not public):
-- github-simulation — The stage
-- github-user — The actors
+- [PROSTHETICS.md](PROSTHETICS.md): the same mechanics described as remedies for a problem
+  rather than as material for building a game. There GitHub serves as a substitute for a
+  community, for the case where people drift away from a discussion (peers die, retire or fall
+  out with you) while it still seems to the person left that the arguments are going well.
+  Asynchrony lets people join late. Disagreement in public writing lets people settle it
+  without anyone losing face. The repository holds the state, so nothing is lost when someone
+  leaves. And anyone who forks a project has the same access to it as its founder. Speaking
+  through a character risks less than speaking under your own reputation, and the rules for
+  portraying real people keep characters based on them from being made to say things they
+  wouldn't.
+- [GIT-AS-FOUNDATION.md](GIT-AS-FOUNDATION.md): git as the place MOOLLM keeps state and history
+- [STANFORD-GENERATIVE-AGENTS-WELCOME.md](STANFORD-GENERATIVE-AGENTS-WELCOME.md): how this relates
+  to Park et al.
+- [skills/micropolis/](../skills/micropolis/): SimCity integration plans
+- [skills/adventure/](../skills/adventure/): room-based exploration
 
 ---
 
-## MOOLLM Gaps and Potential Skills
+## Implementation notes
 
-### Current Gaps
+Skills for using GitHub as a stage exist in a related project that isn't public:
+- github-simulation: the stage
+- github-user: the actors
+
+---
+
+## MOOLLM gaps and potential skills
+
+### Current gaps
 
 | Gap | Description | Priority |
 |-----|-------------|----------|
-| **Issue as Quest** | No skill for treating GitHub Issues as quests with objectives, rewards | High |
-| **Newspaper Publisher** | No skill for generating in-world news from repository activity | High |
-| **Timeline Manager** | No skill for managing parallel branch narratives | Medium |
-| **Faction System** | No skill for GitHub Teams as political factions | Medium |
-| **Merge Negotiation** | No skill for PR as "reality negotiation" between timelines | Medium |
-| **Character Death** | No skill for archiving characters, creating tombstones | Low |
-| **Achievement System** | No skill for tracking and awarding accomplishments | Low |
+| Issue as Quest | No skill for treating GitHub Issues as quests with objectives and rewards | High |
+| Newspaper Publisher | No skill for generating in-world news from repository activity | High |
+| Timeline Manager | No skill for managing parallel branch narratives | Medium |
+| Faction System | No skill for GitHub Teams as political factions | Medium |
+| Merge Negotiation | No skill for treating a PR as a negotiation between timelines | Medium |
+| Character Death | No skill for archiving characters and creating tombstones | Low |
+| Achievement System | No skill for tracking and awarding accomplishments | Low |
 
-### Proposed Skills
+### Proposed skills
 
 #### `skill:github-quest`
-Transform GitHub Issues into structured quests:
+Turn GitHub Issues into structured quests:
 - Parse issue labels for quest type (main quest, side quest, daily)
-- Extract objectives from issue body and checklist items
-- Track completion via issue state and comments
-- Award XP/reputation on issue close
+- Extract objectives from the issue body and checklist items
+- Track completion through issue state and comments
+- Award XP or reputation when the issue closes
 
 #### `skill:github-newspaper`
 Generate newspapers from repository activity:
-- Aggregate commits, PRs, issues from time period
-- Classify events as news categories (politics, crime, economy)
-- Generate narrative summaries using LLM
-- Publish as Issue with `newspaper` label
+- Collect commits, PRs and issues from a time period
+- Classify events into news categories (politics, crime, economy)
+- Write narrative summaries with an LLM
+- Publish as an issue with the `newspaper` label
 
 #### `skill:github-timeline`
-Manage parallel universe branches:
+Manage parallel-universe branches:
 - Track `what-if/*` branches as counterfactual timelines
-- Visualize timeline divergence and convergence
-- Support "timeline merge" narratives
+- Show where timelines diverge and converge
+- Support narratives for merging timelines
 - Cherry-pick interesting developments across timelines
 
 #### `skill:github-faction`
 Model GitHub Teams as political factions:
-- Track faction membership via team APIs
-- Model inter-faction relationships (ally, rival, neutral)
+- Track faction membership through the team APIs
+- Model relationships between factions (ally, rival, neutral)
 - Generate faction objectives as milestone issues
-- Track faction influence via contribution metrics
+- Track faction influence through contribution metrics
 
 #### `skill:github-merge-negotiation`
-Model PRs as reality negotiations:
+Model PRs as negotiations between timelines:
 - Characters with stakes in different branches
 - Structured debate in PR comments
-- Voting mechanism via reactions
+- Voting through reactions
 - Conflict resolution protocols
 
-### Integration Points
+### Integration points
 
-These skills should integrate with existing MOOLLM infrastructure:
+These skills should work with existing MOOLLM infrastructure:
 
-- **K-lines**: Quest objectives as activatable K-line bundles
-- **Character memory**: Quest history persisted in character files
-- **Adventure rooms**: Repository as explorable space
-- **Consent framework**: NO-AI-DESTROY for irreversible actions
+- K-lines: quest objectives as K-line bundles that can be activated
+- Character memory: quest history saved in character files
+- Adventure rooms: the repository as a space to explore
+- Consent framework: NO-AI-DESTROY for irreversible actions
 
-### Anti-Patterns to Avoid (Negative Examples)
+### Anti-patterns to avoid
 
-From Gastown GitHub "cluster fuck experiences":
-- Overuse of automation that obscures human intent
-- PRs with hundreds of files that can't be reviewed
-- Bot wars where automated processes conflict
-- Loss of narrative coherence from too many parallel changes
+From reports of chaotic experiences with Gas Town (Steve Yegge's multi-agent coding system) on
+GitHub:
+- Automation that hides what people intended
+- PRs touching hundreds of files that can't be reviewed
+- Bots fighting each other when automated processes conflict
+- The story losing coherence when too many changes happen in parallel
 
 ---
 
-## Media Coverage and References
+## Media coverage and references
 
-### Academic Papers
+### Academic papers
 
-- **Park et al. (2023)** — "Generative Agents: Interactive Simulacra of Human Behavior"
-  - 25 LLM agents in Smallville simulation
-  - Memory, reflection, planning architecture
-  - Valentine's Day party emergence
+- Park et al. (2023), "Generative Agents: Interactive Simulacra of Human Behavior"
+  - 25 LLM agents in the Smallville simulation
+  - Memory, reflection and planning architecture
+  - The emergent Valentine's Day party
 
-- **DARPA SocialSim Challenge (2019)**
+- DARPA SocialSim Challenge (2019)
   - 3 million simulated agents, 30 million actions, 6 million repos
-  - GitHub as techno-social system
-  - Key finding: individual characterization matters
+  - GitHub as a techno-social system
+  - Finding: modeling individuals matters
 
-### Related Projects
+### Related projects
 
-- **Space Commit** (2021) — GitHub Actions Hackathon winner
-- **Gitaverse Odyssey** — Each commit = one sentence, branches = parallel universes
-- **Devin AI** (2024) — Autonomous developer opening PRs
-- **GitHub Copilot Workspace** — AI-assisted PR creation
+- Space Commit (2021): GitHub Actions Hackathon winner
+- Gitaverse Odyssey: each commit is one sentence, branches are parallel universes
+- Devin AI (2024): autonomous developer that opens PRs
+- GitHub Copilot Workspace: AI-assisted PR creation
 
-### Blog Posts and Articles
+### Blog posts and articles
 
-- [Don Hopkins on Pie Menus](https://medium.com/@donhopkins/pie-menus-936fed383ff1) — UI patterns applicable to game menus
-- [Gesture Space](https://medium.com/@donhopkins/gesture-space-842e3cdc7102) — Input model concepts for character control
+- [Don Hopkins on Pie Menus](https://medium.com/@donhopkins/pie-menus-936fed383ff1): UI patterns that apply to game menus
+- [Gesture Space](https://medium.com/@donhopkins/gesture-space-842e3cdc7102): input model concepts for character control
 
 ### DevOps to MooOps
 
-The evolution: DevOps → GitOps → MooOps (MOOLLM Operations)
+The sequence runs DevOps, then GitOps, then MooOps (MOOLLM Operations):
 
-- **DevOps**: Developers doing operations
-- **GitOps**: Git as single source of truth for infrastructure
-- **MooOps**: MOOLLM characters as autonomous operators, with GitHub as the stage
+- DevOps: developers doing operations
+- GitOps: git as the single source of truth for infrastructure
+- MooOps: MOOLLM characters as autonomous operators, with GitHub as the stage
 
-Characters maintain infrastructure, respond to alerts, propose fixes via PR, and learn from past incidents through their memory systems.
+Characters maintain infrastructure, respond to alerts, propose fixes through PRs, and learn from
+past incidents through their memory.

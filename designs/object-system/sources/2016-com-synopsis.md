@@ -144,8 +144,8 @@ Pointers rather than a rehash, since each is developed where it belongs:
 | From the post | Where it lands |
 |---|---|
 | `QueryInterface` ≈ `dynamic_cast`, aggregation over monolithic inheritance, tear-off interfaces | [DIRECTORY-AS-IUNKNOWN.md § COM/OLE Background](../../DIRECTORY-AS-IUNKNOWN.md#comole-background) |
-| **Dual interfaces**: one component, a fast typed path and a slow dynamic path, runtime binds the fast one when it can | [DIRECTORY-AS-IUNKNOWN.md § Dual interfaces](../../DIRECTORY-AS-IUNKNOWN.md#dual-interfaces-are-the-compiler-thesis-with-a-vendor-receipt) |
-| VBX success disaster → COM → "DCOM is where COM went off the deep end" | [DIRECTORY-AS-IUNKNOWN.md § The overshoot arc](../../DIRECTORY-AS-IUNKNOWN.md#the-overshoot-arc-is-the-design-budget) |
+| **Dual interfaces**: one component, a fast typed path and a slow dynamic path, runtime binds the fast one when it can | [DIRECTORY-AS-IUNKNOWN.md § Dual interfaces](../../DIRECTORY-AS-IUNKNOWN.md#dual-interfaces-a-fast-path-and-a-slow-path-from-one-declaration) |
+| VBX success disaster → COM → "DCOM is where COM went off the deep end" | [DIRECTORY-AS-IUNKNOWN.md § How COM grew too complex](../../DIRECTORY-AS-IUNKNOWN.md#how-com-grew-too-complex-and-the-limit-that-sets-for-moollm) |
 | "Skip the component technology middleman and integrate extensions directly into the JavaScript engine itself" | [SELFISH-COM-IMPLEMENTATION.md § Why JavaScript](../../../kernel/SELFISH-COM-IMPLEMENTATION.md#why-javascript-not-wasm) |
 | "Required a massive amount of tooling, and depended on Visual Studio and Win32" | [DIRECTORY-AS-OBJECT.md § What We Skip](../../../kernel/DIRECTORY-AS-OBJECT.md#what-we-skip) |
 | Type libraries: compiled interface descriptions, served at runtime for reflection | `CARD.yml` and `GLANCE.yml`, via [VISUAL-PROGRAMMING-LINEAGE.md](../../VISUAL-PROGRAMMING-LINEAGE.md) |

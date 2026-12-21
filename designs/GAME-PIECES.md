@@ -29,7 +29,7 @@ everyday use: it is — which is why the mixin graph is a *discipline* layered
 on a sharp substrate, the same way Densmore's class.ps built structured
 inheritance from PostScript's raw dictionary stack and COM's QueryInterface
 disciplined raw vtables. The argument, with lineage:
-[DIRECTORY-AS-IUNKNOWN.md](DIRECTORY-AS-IUNKNOWN.md#the-classps-precedent-dangerous-substrate-structured-discipline).)
+[DIRECTORY-AS-IUNKNOWN.md](DIRECTORY-AS-IUNKNOWN.md#the-classps-precedent-a-structured-object-system-on-a-general-mechanism).)
 
 ## The chess set (canonical example)
 

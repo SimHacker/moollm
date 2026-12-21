@@ -6,7 +6,7 @@
 
 Engine: [`skills/schema-mechanism/scripts/censor_sim.py`](../skills/schema-mechanism/scripts/censor_sim.py) ·
 Manual: [`skills/schema-mechanism/censors/`](../skills/schema-mechanism/censors/README.md) ·
-Theory: [schema-mechanism](../skills/schema-mechanism/SKILL.md), [Minsky's jokes memo](../skills/no-ai-joking/MINSKY-JOKES.md), [soul model](../skills/soul-city/SOUL-MODEL.md#minds-all-the-way-down--minsky-to-drescher)
+Theory: [schema-mechanism](../skills/schema-mechanism/SKILL.md), [Minsky's jokes memo](../skills/no-ai-joking/MINSKY-JOKES.md), [soul model](../skills/soul-city/SOUL-MODEL.md#from-minsky-to-drescher)
 
 ---
 

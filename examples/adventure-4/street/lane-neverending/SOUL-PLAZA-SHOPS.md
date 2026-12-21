@@ -10,7 +10,7 @@ center dense, walkable, intense, and colorful before splicing `e4`/`w4` onto the
 
 **Lineage:** [Soul City](https://github.com/SimHacker/WillWrightShowForFood/tree/main/catalogs/soul-city)
 (browser craft + creation) meets Habitat's zoned neighbors meets the
-[marketplace the bridges force](../../../../skills/soul-city/README.md#the-shape-the-bridges-force)
+[marketplace the bridges force](../../../../skills/soul-city/README.md#how-the-bridges-shape-the-hub)
 — but **on the street**,
 walkable, with sandwich boards. The lane [loops and splices](README.md#splice-topology-how-the-loop-grows);
 shops are **lots on the ring**, not a separate mall map.

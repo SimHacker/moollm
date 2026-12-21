@@ -187,7 +187,7 @@ the rest of this document borrows its vocabulary from:
 [`designs/object-system/sources/2016-com-synopsis.md`](../designs/object-system/sources/2016-com-synopsis.md).
 Ten years on, that is what the kernel does: there is no component ABI, no IDL, and no plugin loader.
 A skill is a directory, and the compiled artifact is a closure the host engine already knows how to
-run. The [dual-interface reading](../designs/DIRECTORY-AS-IUNKNOWN.md#dual-interfaces-are-the-compiler-thesis-with-a-vendor-receipt)
+run. The [dual-interface reading](../designs/DIRECTORY-AS-IUNKNOWN.md#dual-interfaces-a-fast-path-and-a-slow-path-from-one-declaration)
 is what we kept from COM; the middleman is what the sentence above throws out.
 
 Following [Vanessa Freudenberg's SqueakJS insight](https://freudenbergs.de/vanessa/publications/Freudenberg-2014-SqueakJS.pdf): **compile to JavaScript, not WebAssembly**. JS engines are phenomenally optimized, JS runs everywhere, and debugging JS is far easier than debugging WASM. SqueakJS proved this by running a complete Smalltalk system in pure JS — not emscripten, not WASM, just JavaScript.

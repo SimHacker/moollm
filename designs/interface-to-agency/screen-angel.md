@@ -3,9 +3,11 @@
 *Part 4 of 6 of [An interface to agency](../INTERFACE-TO-AGENCY.md).*
 
 [The previous part](the-errand.md) told the story: a Sim takes a job as mayor in Micropolis, and
-comes home when someone picks from the pie menu of a painted Easter egg. This part is about the layer
-doing the clicking. Screen Angel needs more than the short definition in
-[Three names](the-errand.md#three-names), because the argument depends on what it is allowed to do.
+comes home when someone picks from the pie menu of a painted Easter egg (a custom Sims object that
+stands in the room while a job is outstanding, and whose painted colour bands encode the job's state).
+This part is about Screen Angel, the program that does the clicking. It needs more than the short
+definition in [Three names](the-errand.md#three-names), because the argument depends on what it is
+allowed to do.
 
 ## What it is
 
@@ -17,18 +19,19 @@ refined it in Hacker News comments over the following decade
 ([progression](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/sources/hacker-news-progression.md)),
 and named it in 2026.
 
-The name is also generic. Like Microsoft's "wizard," it names a kind of helper, not one
-program, but the opposite kind: a wizard appears, does irreversible magic and leaves, while an
-angel stays, shows its work, can be undone, and serves the user rather than the application's
-maker. There are many, one for each machine, device, operating system, window system,
-application, task or user-made interface, made and edited in the same world as the things they
-help, as HyperLook asked of its tools ([Not one angel](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/README.md#not-one-angel)).
+The name is also generic. Like Microsoft's "wizard", it names a kind of helper rather than one
+program, but a helper that works the opposite way: a wizard appears, does irreversible magic and
+leaves, while an angel stays, shows its work, can be undone, and serves the user rather than the
+application's maker. There can be many angels, one for each machine, device, operating system,
+window system, application, task or user-made interface, each made and edited in the same
+environment as the things it helps with, as HyperLook (a user interface environment for the
+NeWS window system) required of its own tools ([Not one angel](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/README.md#not-one-angel)).
 
-The name places it in a sequence: a screen scraper takes from the screen, a screen reader reads it
-to you, and a screen angel acts on it for you. It is also literally an overlay, transparent and
-above the application.
+The name places it in a sequence: a screen scraper takes data from the screen, a screen reader
+reads the screen to you, and a screen angel acts on it for you. It is also an actual overlay,
+transparent and drawn above the application.
 
-It has two research precedents. Richard Potter's Triggers, at the HCIL, was a Macintosh macro
+It has two research precedents. Richard Potter's Triggers, at the Human-Computer Interaction Lab (HCIL) of the University of Maryland, was a Macintosh macro
 system that found the data and controls it acted on by reading the screen's pixels, and added
 behaviour the applications lacked, such as a floating tool palette for MacDraw II made from a bitmap
 (["Triggers: Guiding Automation with Pixels to Achieve Data Access"](http://acypher.com/wwid/Chapters/17Triggers.html),
@@ -55,7 +58,7 @@ nested tasks, such as typing a name inside saving a file inside an editing sessi
 replay applied to a flat list acts at the wrong level. Screen Angel's event ring has to meet that
 requirement for an afternoon of its actions to be reviewable the way the person thinks of them.
 
-Its limit is anything a player can do, with the tools players already use:
+It can do anything a player can do, with the tools players already use, and nothing more:
 
 - see the screen, move the mouse, press keys;
 - navigate menus, walk the camera around a world, click a pie item;
@@ -70,8 +73,8 @@ in a text editor once it has been converted to YAML.
 
 Saving, editing and relaunching is the high-bandwidth channel, used between sessions because it
 costs a restart. During play Screen Angel uses the low-bandwidth one: pie menus, dialog trees, codes
-on screen, typed parameters. The second is why routine play across games does not need a
-save-quit-edit-relaunch cycle.
+on screen, typed parameters. Because of this second channel, routine play across games does not
+need a save-quit-edit-relaunch cycle.
 
 ## How it sees
 
@@ -85,7 +88,8 @@ software:
   and 2,340 glyphs for The Sims 1
   ([`FONT-RECOGNITION.yml`](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/modules/soul-angel/bridges/sims1/FONT-RECOGNITION.yml),
   [bridge code](https://github.com/SimHacker/MicropolisCore/tree/main/apps/screen-angel/modules/soul-angel/bridges/sims1)).
-  QR codes carry anything long, and the egg's bands carry live state at a distance.
+  QR codes carry anything long, and the egg's colour bands carry live state that can be read
+  even when the egg is small on screen.
 - Models, on top of both. Machine vision, vision language models and LLM completions supply the
   judgment neither pixels nor trees carry: what is happening in this scene, what this text means,
   what to do about it.
@@ -99,12 +103,13 @@ MOOLLM's objects, places and characters, and the simulated worlds themselves. Sc
 generates those files, commits them, and simulates from them, while the same files stay open to a
 person with a text editor.
 
-So one end is a closed binary and the other is an open filesystem, and a person can work directly
-at both. The user's content is on disk in a repository, where every change shows up as a diff.
+So one end is a closed binary program and the other is an open filesystem, and a person can work
+directly at both. The user's content is on disk in a repository, where every change shows up as a diff.
 
 ## No privileged verb
 
-Screen Angel has no privileged verb. Everything above is something a person could do with a mouse,
+Screen Angel has no privileged verb: no action that only it can perform. Everything above is
+something a person could do with a mouse,
 a text editor, the community's tools and patience. Nothing it can reach is unreachable by hand, and
 what it does is visible while it does it, because it does it through the controls on the screen.
 
@@ -112,14 +117,14 @@ what it does is visible while it does it, because it does it through the control
 
 What exists today, with each spec's `built:` and `not_built:` lists as the record:
 
-- **Built:** the Electron shell with macOS and Windows native backends, screen capture, the overlay,
+- Built: the Electron shell with macOS and Windows native backends, screen capture, the overlay,
   and the module host; the optical codec with the egg renderer and reader and the measured band
   heights; the Sims 1 font reader and anchor matcher with tests; an MCP server for the agent surface.
-- **Not built yet:** the egg as a Sims object, compiling its menu tree, hatching, the phone app,
+- Not built yet: the egg as a Sims object, compiling its menu tree, hatching, the phone app,
   per-module capability checks, and the agent's planning loop. The readers have been verified
   against rendered fixtures, not yet against live frames.
 
-The hard part is that these are the capabilities of a keylogger. On macOS a single Accessibility
+The hard part is that these are the same capabilities a keylogger has. On macOS a single Accessibility
 grant covers reading the tree, writing attributes and synthesizing input, so the operating system's
 permission is coarser than what the design promises. The finer promise has to be kept by Screen
 Angel itself, and kept visibly: every action goes on a timestamped event ring
@@ -131,27 +136,28 @@ so an afternoon of its actions can be reviewed afterwards.
 
 Four properties make this direct manipulation rather than delegation.
 
-**The automation's interface is the user's interface.** In a closed game this is enforced, because
+1. The automation's interface is the user's interface. In a closed game this is enforced, because
 there is no API to bypass the visible controls. The constraint comes from working
 with a closed binary from 2000, and it is also the property the design wants. It is the same
 constraint most people meet at work, in software that is proprietary, embedded in how the job is
-done, and not theirs to change or replace. A design that has to work on The Sims cannot quietly
-depend on an API that the real case will not have either.
+done, and not theirs to change or replace. A design that has to work on The Sims cannot depend on
+an API, and the software people use at work usually offers none either.
 
-**Pending work is an object, not a notification.** An egg can be walked past, pointed at, asked what
+2. Pending work is an object in the world rather than a notification. An egg can be walked past, pointed at, asked what
 it is, and acted on days later. A notification that has scrolled away cannot.
 
-**Taking over is one click, at any moment.** Hatch the egg early and the character is back
-immediately. Cancelling returns the empty result, so the safest outcome is also the cheapest to
+3. Taking over is one click, at any moment. Hatch the egg early (pick from its menu before the job is
+done) and the character is back immediately. Cancelling returns the empty result, so the safest outcome is also the cheapest to
 produce, for a person in a hurry or for a timeout.
 
-**The setting between hands is explicit and can change mid-job.** Manual, confirm each, timeout with
-a named default, auto, or yolo, switchable while the job is outstanding. The user sets it; the agent
+4. How much the agent may do without asking is set explicitly and can change mid-job. The settings
+are manual, confirm each action, timeout with a named default, auto, or yolo (act without any
+confirmation), and they can be switched while the job is outstanding. The user sets it; the agent
 does not infer it.
 
-The point of these properties is inspection, whether or not the person wants to drive. A system
-whose automation uses the visible controls can be inspected, tested and repaired by the person whose data it is. A
-system with a private control channel cannot.
+These properties exist so that the person can inspect the automation, whether or not they want to
+operate it themselves. A system whose automation uses the visible controls can be inspected, tested
+and repaired by the person whose data it is. A system with a private control channel cannot.
 
 Further reading: the Screen Angel skill
 ([`SKILL.md`](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/skills/screen-angel/SKILL.md)) ·

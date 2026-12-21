@@ -310,7 +310,7 @@ Fork, never move. Fields both sides share stay in sync; each side keeps what onl
 represent. A Sims save's array of numeric needs stays on the Sims side; a mind written in full
 language, with knowledge of itself, stays on the model's side; the overlap is what the bridge
 handles. This is the same prototype and instance rule as
-[PORTABLE-NPCS.md section 2](PORTABLE-NPCS.md#2-the-character-is-the-game-instanced-pattern--snorax),
+[PORTABLE-NPCS.md section 2](PORTABLE-NPCS.md#2-the-character-carries-the-game-instanced-pattern-snorax),
 applied between file formats instead of between rooms, and it's why a character can gain
 information as she moves to a richer representation without losing any, while still being
 written back to something the original game will load.

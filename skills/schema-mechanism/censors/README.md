@@ -4,7 +4,7 @@ Minsky's AI Memo 603 says minds keep "censors" that suppress unproductive
 mental states. It doesn't say how they're learned. Drescher's schema
 mechanism does. The theory is in
 [`../../no-ai-joking/MINSKY-JOKES.md`](../../no-ai-joking/MINSKY-JOKES.md)
-and the [soul model](../../soul-city/SOUL-MODEL.md#minds-all-the-way-down--minsky-to-drescher).
+and the [soul model](../../soul-city/SOUL-MODEL.md#from-minsky-to-drescher).
 The long explanation, for students and for anyone being modeled, is
 [`designs/CENSORS-ON-SCHEMAS.md`](../../../designs/CENSORS-ON-SCHEMAS.md).
 This directory runs it: [`../scripts/censor_sim.py`](../scripts/censor_sim.py).
