@@ -139,7 +139,7 @@ the server. Our notes on that gap:
 ## Why it's good that EA never built it
 
 If EA had built cross-game data portability, it would have been EA's format, on EA's
-servers, under EA's terms. Call it EAML. It would have moved your characters between EA
+servers, under EA's terms: an EA markup language, EAML for short. It would have moved your characters between EA
 games and nowhere else, made leaving more expensive with each game you bought, and given EA
 one place to decide what every character may be. That is portability used as enclosure.
 
@@ -203,8 +203,9 @@ a language model can play it. The pieces:
 - [SOUL-BRIDGES.md](../skills/soul-city/SOUL-BRIDGES.md): the two gates a shipped game's save
   file has, and how a character crosses them.
 - [PORTABLE-NPCS.md](../skills/soul-city/PORTABLE-NPCS.md): how characters from different
-  games share one world without knowing about each other in advance. A wumpus from 1973, a
-  grue from Zork and Colossal Cave's pit already coexist in one maze this way.
+  games share one world without knowing about each other in advance. Creatures from three
+  old text adventures (Hunt the Wumpus from 1973, Zork, and Colossal Cave Adventure) already
+  live together in one maze this way.
 - [IMPORTS-AND-EXPORTS.md](../skills/soul-city/IMPORTS-AND-EXPORTS.md): a character keeping a
   live link to a value in a game's save, such as a household's funds.
 - [THE-UPLIFT.md](../skills/soul-city/THE-UPLIFT.md): the story of one Sim, saved on a USB
