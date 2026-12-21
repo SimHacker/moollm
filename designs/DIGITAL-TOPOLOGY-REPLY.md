@@ -363,8 +363,8 @@ database. The 1986 government host table, HOSTS.TXT, survived the same way.
 
 You asked for applications to become users of data rather than containers for it. I use
 "screen angel" for the kind of application that's left when you do that. It's a generic term,
-like Microsoft's "wizard," for the opposite kind of helper. A wizard appears, makes changes
-you can't see into or undo, and disappears; MFC's AppWizard wrote your program's skeleton once
+like Microsoft's "wizard," for the opposite kind of helper. A wizard appears, does its magic,
+making changes you can't see into or undo, and disappears; MFC's AppWizard wrote your program's skeleton once
 and was gone. An angel stays with you, shows what it's doing, can be undone, and serves your
 needs, not the application's or its company's.
 
