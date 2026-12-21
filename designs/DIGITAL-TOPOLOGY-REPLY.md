@@ -55,7 +55,7 @@ menu items. That gets its own postscript:
 
 - [The safe triangle that keeps submenus open is forty years old.](#togs-wedge-1986) Bruce
   "Tog" Tognazzini specified it for the Mac in 1986, and Apple's 1987 Human Interface
-  Guidelines drew it.
+  Guidelines documented and illustrated it.
 - [It was lost and found again.](#lost-and-found-again) OS X copied Windows' timer. Amazon
   brought the wedge back. Now the web is rediscovering it.
 - [It's one slice of a pie menu.](#one-slice-of-a-pie) A cascading menu uses one direction
@@ -513,7 +513,7 @@ Three people answered you. Soren: "i wonder that too 🤔". Judah: "most places 
 this implemented i believe". Dustin Freeman: "The worst part is this method was invented like
 10-15 years ago." It was invented forty years ago, as the rest of this postscript shows.
 
-Soren's post drew about 12,400 likes, 650 reposts, 169 replies and 77 quotes. The conversation
+Soren's post got about 12,400 likes, 650 reposts, 169 replies and 77 quotes. The conversation
 around it went three ways:
 
 - **Before and after.** Soren followed up the next day with a side-by-side,
