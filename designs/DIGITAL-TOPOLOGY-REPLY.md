@@ -336,8 +336,10 @@ says what it takes from microM8.
 
 It follows the same rule:
 
-- Disk images and machine snapshots are zip files anyone can download; we host them on the
-  Internet Archive, not on a platform.
+- Disk images and machine snapshots are plain files anyone can download, served from our own
+  server and cloud storage. Nothing ties them to one host; they could as well live on the
+  Internet Archive, though it is slower to serve from, and we haven't yet asked the Archive's
+  people whether they'd want that.
 - Every program's page links its source, pinned to the exact version that runs
   ([the Machine Room guide](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/guides/machine-room.md)).
 - The emulators are TypeScript that runs the same in a browser and in Node, so no server
