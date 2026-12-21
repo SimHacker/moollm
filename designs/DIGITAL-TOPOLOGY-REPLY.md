@@ -12,26 +12,26 @@
 
 Each line links to its section.
 
-- [Power follows the boundary.](#your-argument-briefly) Whoever holds the edge of your data
-  holds you. That's Orion Reed's argument, and I agree with all of it.
+- [Power follows the boundary.](#your-argument-briefly) Whoever controls where your data
+  lives and what can read it has power over you. That's Orion Reed's argument, and I agree with all of it.
 - [Will Wright asked for portable game data in 1996.](#will-wright-asked-for-this-in-1996)
   Then he loaded a SimCity file into the prototype of The Sims, live, to show what he meant.
 - [Maxis shipped it a few times.](#what-maxis-shipped-and-what-it-didnt) SimCopter and Streets
   of SimCity flew and drove through your SimCity 2000 cities. The Sims never loaded one.
 - [Good thing EA never built it.](#why-its-good-that-ea-never-built-it) An EA portability
-  format would have been a fence with a gate only EA could open. Word's XML format shows how
-  that goes.
+  format would have let your characters move only between EA's own games, which would have
+  tied you to EA more with every game you bought. Word's XML format shows how that goes.
 - [A state that criminalizes queer people now owns The Sims.](#who-owns-the-souls-now) In a
   2022 survey, 43% of players identified as LGBTQIA+. The question isn't whether the new owners
-  will be kind. It's who holds the boundary.
+  will be kind. It's who controls the files, the formats and the servers.
 - [The expansion packs can stay. The families should be able to leave.](#where-the-hobby-model-ended-up)
   Packs are possessions you bought; families are people you made. Players stayed with The
   Sims 4 because "their hundreds of dollars of packs were in The Sims 4, and so were their
   families."
 - [Soul City is where they go between games.](#soul-city-wills-idea-held-in-files) A place in
   between, where characters can stay a while and then move on into other games. They're kept as
-  plain files in git, readable by people, programs and language models, and impossible to
-  foreclose because there's no single copy to seize.
+  plain files in git, readable by people, programs and language models, and no one can take
+  them away, because there's no single copy that one owner, company or server controls.
 - [In moollm, the application is a file too.](#moollm-the-application-is-a-file-too)
   Programs, data and history in one repository. Clone it and you have all of it.
 - [Files aren't enough. Agreed.](#files-are-not-sufficient-agreed) Git adds history, links
@@ -41,7 +41,7 @@ Each line links to its section.
   system and HyperLook, a PDP-7 running PIXIE, an Apple ][ running Little Computer People, all
   in a web page, with their disks, data and save files, snapshots you can download, and source
   pinned to what runs.
-- [A wizard does magic and leaves. An angel stays.](#screen-angels-applications-that-work-for-you)
+- [A wizard does its work once and leaves. An angel stays.](#screen-angels-applications-that-work-for-you)
   Screen angels watch over you, show their work, can be undone, and serve you, not the app's
   owner.
 - [Show an angel what to do.](#screen-angels-applications-that-work-for-you) Programming by
@@ -197,7 +197,7 @@ the first new town in America built with federal backing by a Black-led develope
 Helms attacked it for years and forced a federal audit that froze its funding; the audit
 cleared it, but the damage was done, HUD pulled out in 1979, and the town was foreclosed
 ([the namesake](https://github.com/SimHacker/WillWrightShowForFood/blob/main/repo-shows/will-wright-premiere/soul-city-namesake.md)).
-Ours is meant to be impossible to foreclose, because there is no single copy to seize.
+Ours can't be shut down that way: there's no single copy that one owner, company or server controls.
 
 A soul is a directory of YAML and Markdown. A person can read it, a program can parse it, and
 a language model can play it. The pieces:
@@ -289,7 +289,7 @@ Two places where your critique still bites, and what we do about them:
    Node or the browser, and other modules, screen angels and pages can import it and build
    on it, where a Python or Bash script can only be run from outside. What's left for the
    model is the judgment, and everything deterministic becomes ordinary code in the
-   repository, which is the most portable interpreter there is.
+   repository, which runs anywhere, with no model at all.
 
 ## Files are not sufficient: agreed
 
@@ -363,7 +363,7 @@ database. The 1986 government host table, HOSTS.TXT, survived the same way.
 
 You asked for applications to become users of data rather than containers for it. I use
 "screen angel" for the kind of application that's left when you do that. It's a generic term,
-like Microsoft's "wizard," for the opposite kind of helper. A wizard appears, performs magic
+like Microsoft's "wizard," for the opposite kind of helper. A wizard appears, makes changes
 you can't see into or undo, and disappears; MFC's AppWizard wrote your program's skeleton once
 and was gone. An angel stays with you, shows what it's doing, can be undone, and serves your
 needs, not the application's or its company's.
@@ -380,8 +380,9 @@ The same ecosystem runs on the desktop as a higher-level window manager: an Elec
 with a full-screen transparent overlay and extensions for screen snapshots and video
 capture, as Simon Schneegans's [Kando](https://github.com/kando-menu/kando) does for pie
 menus, but for any kind of help ([Screen Angel](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/README.md#not-one-angel)). It works from outside and above applications that give it
-no API, reading their pixels and accessibility trees, which is the first enclosure of your
-essay attacked from the other side. But it comes back to the browser: one programmable
+no API, reading their pixels and accessibility trees, so a program whose data is locked in
+an unreadable format, the first kind of enclosure in your essay, can still be read and driven
+from outside. But it comes back to the browser: one programmable
 substrate of TypeScript modules and protocols, with direct access to memory, and modules
 that decode, encode, import, export, operate on and show live data structures. Soul Angel,
 which carries characters out of games into Soul City, is one of those angels.
@@ -445,11 +446,11 @@ came. This year turned your essay into a case study:
   scratch and give up what they'd created and the content they'd bought, 85 packs over ten
   years. Accumulated purchases are why the old game can't be allowed to end. When the indie
   life sim Paralives launched in May, players liked it and stayed anyway: "Their hundreds of
-  dollars of packs were in The Sims 4, and so were their families." That's a switching cost
-  counted in characters, and it's the one that matters most.
+  dollars of packs were in The Sims 4, and so were their families." Leaving would have
+  meant leaving their characters behind, and that is the cost that matters most.
 - **"A unified ecosystem across games, marketplaces, and social spaces."** That was EA's CEO
   Andrew Wilson in 2025 on the plan for The Sims. It's the EAML I described above, announced
-  as strategy: portability inside the walled garden.
+  as strategy: characters that move only among EA's own games and stores.
 
 The documentary ends by noting that the hobby model was Maxis's plan before EA owned it, and
 that "what Electronic Arts did was make it bigger." It made the add-ons bigger and left out
@@ -472,7 +473,7 @@ Will's Dollhouse read a SimCity file. Screen angels work on your data, in the br
 the desktop, without owning it. Soul City holds characters as files that outlive their
 games. moollm holds the programs and the history as files in the same repository as the
 work. The Machine Room holds whole computers as files, with their source beside them. Each
-one keeps the boundary you describe on the user's side, and each one uses git so that
+one keeps the files, and control of them, with the people who made them, and each one uses git so that
 versions, authorship and context travel with the work instead of staying on a server.
 
 ## An invitation
@@ -596,13 +597,13 @@ interest together with rapid, reversible, and incremental actions and feedback."
 ### One slice of a pie
 
 Look at the shape of Tog's fix. A wedge with its point at the pointer, opening in the
-direction you're moving, is one slice of a pie menu. The cascading menu draws that slice in
-one direction, toward the submenu, and hides it. Up, down and back are left doing nothing,
-so it uses one of the four directions and wastes the other three.
-A pie menu gives every direction its own wedge, and draws them all.
+direction you're moving, is one slice of a pie menu. The cascading menu uses that slice in
+only one direction, toward the submenu, and doesn't show it. Moving up, down or back does
+nothing, so it uses one of the four directions and wastes the other three. A pie menu gives
+every direction its own wedge and shows them all.
 
-The safe triangle is also a guess about intent drawn on a map the user can't see. Pie menus,
-which I've worked on since 1986, remove the need to guess:
+The safe triangle also guesses what you meant from a region of the screen you can't see. Pie
+menus, which I've worked on since 1986, remove the need to guess:
 
 - Choice depends on direction, not distance. Every item is the same short distance from the
   pointer, and each item's target is a wedge reaching to the edge of the screen, so a small
