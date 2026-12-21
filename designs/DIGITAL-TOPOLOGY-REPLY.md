@@ -58,7 +58,7 @@ menu items. That gets its own postscript:
   Guidelines documented and illustrated it.
 - [It was lost and found again.](#lost-and-found-again) OS X copied Windows' timer. Amazon
   brought the wedge back. Now the web is rediscovering it.
-- [It's one slice of a pie menu.](#one-slice-of-a-pie) A cascading menu uses one direction
+- [It's one slice of a four-item pie menu.](#one-slice-of-a-pie) A cascading menu uses one direction
   and wastes the other three. A pie menu gives every direction a slice.
 - [A guess needs tuning. A rule doesn't.](#nothing-to-tune) Pie menus choose by direction, a
   rule you can see and hold in your head, so nothing has to guess what you meant.
@@ -618,7 +618,7 @@ interest together with rapid, reversible, and incremental actions and feedback."
 ### One slice of a pie
 
 Look at the shape of Tog's fix. A wedge with its point at the pointer, opening in the
-direction you're moving, is one slice of a pie menu. The cascading menu uses that slice in
+direction you're moving, is one slice of a four-item pie menu. The cascading menu uses that slice in
 only one direction, toward the submenu, and doesn't show it. Moving up, down or back does
 nothing, so it uses one of the four directions and wastes the other three. A pie menu gives
 every direction its own wedge and shows them all.
