@@ -23,7 +23,7 @@ word every database administrator uses for moving data between systems.
 arrives in another. Preferred over "import/export" for anything with a name. Dick's version
 names the part that stays hard: transmigration is a **claim the living make about the dead**,
 which no amount of record-keeping closes. Same shape as
-[fork-and-sync](SOUL-BRIDGES.md#6-identity-fork-and-sync-never-transport) — both incarnations
+[fork-and-sync](SOUL-BRIDGES.md#6-identity-fork-and-sync-never-move) — both incarnations
 alive, neither the copy, no test for which is really her.
 
 **Soul**

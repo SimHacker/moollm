@@ -7,7 +7,7 @@ A character in Soul City can reach into any game's save data, pick a value by it
 when the save changes, so does she. Your household's funds in The Sims become the simoleons
 your Soul City character can spend. Exports run the other way, from the character into a save.
 
-This is the File-menu and freight sense of the words that [SOUL-BRIDGES.md](SOUL-BRIDGES.md#who-is-crossing-and-why-the-word-matters)
+This is the File-menu and freight sense of the words that [SOUL-BRIDGES.md](SOUL-BRIDGES.md#who-is-crossing-and-why-the-words-matter)
 sets aside for them. An import moves a value, a number or a trait, into a character who stays
 where she is. A character who crosses into another game is still migrating, under the rules
 there.
@@ -78,7 +78,7 @@ imports:
 
 ## 4. Conserved values are links, not copies
 
-Money must not double at the border ([conservation](SOUL-BRIDGES.md#1-three-verbs-on-a-save-file)).
+Money must not double at the border ([conservation](SOUL-BRIDGES.md#1-three-operations-on-a-save-file)).
 An import of a conserved value, like funds, is a view of the save, paired with an export: what
 the character spends in Soul City is taken from the household the next time the bridge writes
 the save. Until then the spending is pending, and shown as pending. A bridge's defaults pair them

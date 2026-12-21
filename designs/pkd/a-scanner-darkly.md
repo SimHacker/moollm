@@ -25,7 +25,7 @@ with a journal, and the journal is a souvenir like any other
 ([SOUVENIRS.md](../../skills/soul-city/SOUVENIRS.md)). Her body was absent; her attention was not.
 
 Nothing about that requires the game to cooperate, because watching the screen and writing prose is
-the job that [needs no gate](../../skills/soul-city/SOUL-BRIDGES.md#the-job-that-needs-no-gate).
+the job that [needs no gate](../../skills/soul-city/SOUL-BRIDGES.md#a-role-that-needs-no-bridge).
 
 ## The failure mode it names
 

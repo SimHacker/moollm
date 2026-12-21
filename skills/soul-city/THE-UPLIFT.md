@@ -78,7 +78,7 @@ who fought with the neighbor. The mind mirror is inferred from what happened to 
 five personality numbers.
 
 Somebody meets them at the border. That's the [psychopomp](GLOSSARY.md#religion-myth-and-the-crossing)
-([SOUL-BRIDGES.md §7](SOUL-BRIDGES.md#7-arrival-somebody-should-be-there)): a character with
+([SOUL-BRIDGES.md §7](SOUL-BRIDGES.md#7-arrival-someone-should-be-there)): a character with
 scoped permissions who reads both sides and suggests people to meet, places to go, and things to
 try.
 
@@ -97,13 +97,13 @@ the cross-game album schema that each game's bridge maps its native album onto.
 ### 4. Going home
 
 They decide to go back. This is `squirt`: sims-io edits the save so the world can hold them, and
-the restraint in [SOUL-BRIDGES.md §2](SOUL-BRIDGES.md#2-the-restraint-a-squirt-evolves-existing-structure-never-creates-it)
+the restraint in [SOUL-BRIDGES.md §2](SOUL-BRIDGES.md#2-a-squirt-grows-whats-already-there-and-builds-nothing-new)
 applies: a squirt evolves existing structure; it doesn't invent what the game can't hold. Changed
 traits, skills, money and relationships go back into a new copy of the neighborhood file (roadmap
 task 0.7). The player loads it in their own copy of the game. Under the companion app's git
 overlay (task 0.8), every write is a commit that can be undone.
 
-Nothing is transported. Per [fork-and-sync](SOUL-BRIDGES.md#6-identity-fork-and-sync-never-transport),
+Nothing is transported. Per [fork-and-sync](SOUL-BRIDGES.md#6-identity-fork-and-sync-never-move),
 both incarnations are alive and neither is the copy. What the game can't store (the conversations,
 the inner life) stays in Soul City as memory, and the next crossing syncs what it can.
 
