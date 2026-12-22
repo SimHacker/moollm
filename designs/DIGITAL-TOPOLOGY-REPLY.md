@@ -63,10 +63,11 @@ menu items. That gets its own postscript:
 - [A guess needs tuning. A rule doesn't.](#nothing-to-tune) Pie menus choose by direction, a
   rule you can see and hold in your head, so nothing has to guess what you meant.
 - [Try the new pies and tell me what's wrong.](#the-new-pies-and-an-invitation-to-break-them)
-  Svelte 5 components, brutalist for now, built to be reskinned.
+  SvelteKit components, brutalist for now, built to be reskinned. You're welcome to clone them in
+  React.
 
 [Postscript: where we left off in May 2024.](#postscript-where-we-left-off-in-may-2024) We talked
-on Twitter about pie menus, tldraw and Tom Ngo's Embedded Constraint Graphics. Here's what I've
+on Twitter about pie menus, direct manipulation and Tom Ngo's Embedded Constraint Graphics. Here's what I've
 done about it since:
 
 - [ECG is live.](#ecg-is-live) Grab a cartoon face by the lip and pull.
@@ -683,7 +684,7 @@ and trust, and every gesture is a choice the user could have made with the menu 
 
 ### The new pies, and an invitation to break them
 
-I'm at the start of a new implementation, `@micropolis/pie`, as Svelte 5 components, and I'm
+I'm at the start of a new implementation, `@micropolis/pie`, as SvelteKit components (Svelte 5), and I'm
 putting it into the Machine Room, where pies are on the outline's rows, the places menu and
 the machines' toolbars. It's built in layers that work on their own: exact slice geometry,
 layouts, contents, tracking with no DOM at all, and a drawing component. The design rules,
@@ -696,7 +697,25 @@ as a skill that people and coding agents can both follow.
 - In use: [hyperties.org/machine](https://hyperties.org/machine/) (right-click a row of the
   outline), and the Machine Room's
   [places pie](https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/src/lib/PlacesPie.svelte)
-- My earlier implementations, NeWS and others: [SimHacker/PieMenus](https://github.com/SimHacker/PieMenus)
+
+If React is your thing, you're welcome to clone them in React! Only the drawing component,
+`PieMenu.svelte`, knows about Svelte. The shapes, layouts, contents and tracking under it are plain
+TypeScript with no dependencies, so you can use those as they are and write just the drawing.
+
+There's also a lot of background, which I used as context for the design and the code. It's all there
+for you, or for your coding agent, to read:
+
+- Source code for the pie menus I've made and collected since 1986, for NeWS, X10, X11, SunView,
+  Emacs, Tcl/Tk, GTK, ActiveX, OpenLaszlo, Palm, Unity and more, with the papers, talks and the data
+  from the 1988 experiment: [SimHacker/PieMenus](https://github.com/SimHacker/PieMenus)
+- Design documents on
+  [Fitts' Law](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/pie-menus-fitts-law.md),
+  [gesture space](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/gesture-space-and-pie-menus.md),
+  [Kando](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/kando-cross-platform-pie-menu.md),
+  [virtual pointers and cursors](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/virtual-pointer-and-pie-cursors.md),
+  and [color and font pies](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/color-and-font-pies.md)
+- Notes on where they could go next, such as memory palaces, reselection and pumping them up:
+  [pie-stack-views](pie-stack-views/README.md)
 
 A warning before you look. This is a sketchy prototype that needs a lot more iteration, and
 testing against many more kinds of use. What's published now is a touchstone, not a
@@ -728,8 +747,7 @@ can read and play with
 ([source](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/ecg)). The face is
 after Golan Levin's Mouther, which he made with Tom's ECG editor at Interval.
 
-I'd love to introduce Tom to you, to Steve Ruiz and Lu Wilson, and to anyone else who'd enjoy his
-ideas. Just say so.
+I'd love to introduce you to Tom. Just say so.
 
 ### Feedback in the world
 
@@ -783,8 +801,11 @@ a pie is pinned up, its empty slices are already places to drop things. The edit
 where the menu you're editing is the menu you're using, is designed and not built.
 
 I also wanted "Make It Real" to have a partner, "Keep It Real", that draws the interface and its code
-back into tldraw, where you can go on editing them. I haven't built that either. Has anybody? You'd
-know better than I would.
+back onto the canvas, where you can go on editing them. I haven't built that either. I want to build
+it into a desktop of my own, made from pie menus, moollm and
+[Korz](korz/README.md), the language by David Ungar, Harold Ossher and Doug Kimelman where what an
+object does depends on its context. The design so far is
+[A Korz desktop](korz/korz-desktop.md). Tell me what you'd do differently!
 
 ## Sources
 
