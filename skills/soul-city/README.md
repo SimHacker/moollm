@@ -328,6 +328,7 @@ Elsewhere in MOOLLM, the object system this rests on, and example characters bui
 | Document | What it holds |
 |---|---|
 | [DIGITAL-TOPOLOGY-REPLY.md](../../designs/DIGITAL-TOPOLOGY-REPLY.md) | Why souls live in files and git: a reply to Orion Reed on enclosure, and what happened to Will's 1996 data portability at Maxis and EA |
+| [A-PLACE-BETWEEN-GAMES.md](A-PLACE-BETWEEN-GAMES.md) | Why characters should live in files nobody can switch off, the town the name comes from, and which games come first |
 | [object-system/](../../designs/object-system/) | Self-style prototypes over the filesystem, with the language model resolving names; the machinery under every soul file here |
 | [LATENT-SPACE-INHERITANCE.md](../../designs/object-system/LATENT-SPACE-INHERITANCE.md) | Inheriting from names as well as files: "Zork troll" is an ancestor you can delegate to |
 | [ENDOSYMBIOSIS.md](../../designs/object-system/ENDOSYMBIOSIS.md) | Where "organelle" comes from, with the examples listed |
