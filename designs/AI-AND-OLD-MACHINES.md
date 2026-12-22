@@ -60,8 +60,8 @@ Forths for ideas and wrote tests to check its work, while he made the decisions.
   Adam's right. I say that as somebody who worked on pizza ordering software at Sun
   ([the story](https://donhopkins.medium.com/the-story-of-sun-microsystems-pizzatool-2a7992b4c797),
   [the source](https://www.donhopkins.com/home/archive/NeWS/pizzatool.txt), and
-  [PizzaTool itself, running](https://hyperties.org/machine/systems/news-workstation/pizzatool/), with
-  six toppings on), and has spent decades on the best way to slice a pie
+  [PizzaTool itself](https://hyperties.org/machine/systems/news-workstation/pizzatool/), already
+  spinning), and has spent decades on the best way to slice a pie
   ([the 1988 experiment](https://github.com/SimHacker/PieMenus/tree/master/Misc/piepaper),
   [this year's code](https://github.com/SimHacker/MicropolisCore/tree/main/packages/pie) and
   [the design rules](https://github.com/SimHacker/MicropolisCore/blob/main/skills/pie-menu-design/SKILL.md)).
