@@ -16,8 +16,18 @@ I wanted to try theirs. Heinz had saved a listing from 1972. I didn't have a PDP
 wrote an emulator that runs in the browser, and got his program running on it.
 
 Heinz tried it, and told me that pointing with a mouse is much slower than his light pen was. None of
-our tests could have told me that. He could, because he was there. That's why I'm in a hurry: I want
-people to have their software back while they can still use it and tell us what we got wrong.
+our tests could have told me that. He could, because he was there.
+
+Heinz is 85, and still busy running [CARS](https://cars-int.org/), the international congress on
+computer assisted radiology and surgery, which meets in Berlin next June. Javier said on the panel
+that [we're on borrowed time](https://www.youtube.com/watch?v=K7wx1vioCN0&t=2996s), and he wants to
+enjoy a game now, "not after I'm dead". I'm with him. We're all mortal, and we want what we loved
+and worked hard on to be there for the people who come after us. He wants to hand on his
+["information and love to other generations"](https://www.youtube.com/watch?v=K7wx1vioCN0&t=4948s),
+and so do I.
+
+That's why I'm in a hurry: I want people to have their software back while they can still use it and
+tell us what we got wrong.
 
 I learned PDP-7 assembly along the way, and fell in love with the machine. Then Mitch Bradley, who
 created Open Firmware, wrote a Forth for it with Claude. In
