@@ -65,6 +65,18 @@ menu items. That gets its own postscript:
 - [Try the new pies and tell me what's wrong.](#the-new-pies-and-an-invitation-to-break-them)
   Svelte 5 components, brutalist for now, built to be reskinned.
 
+[Postscript: where we left off in May 2024.](#postscript-where-we-left-off-in-may-2024) We talked
+on Twitter about pie menus, tldraw and Tom Ngo's Embedded Constraint Graphics. Here's what I've
+done about it since:
+
+- [ECG is live.](#ecg-is-live) Grab a cartoon face by the lip and pull.
+- [Menus that show you the result while you choose.](#feedback-in-the-world) Built, and running in
+  Sketchpad.
+- [Language models laying out pie menus.](#language-models-as-menu-designers) The rules are written
+  down, and Claude lays out the Machine Room's menus with them.
+- [Editing the menu itself, and "Keep It Real".](#edit-the-menu-itself) Not built yet. That's where
+  I'd most like your ideas.
+
 ## Your argument, briefly
 
 Power attaches to the boundaries of digital objects. In personal computing the file sat apart
@@ -93,7 +105,7 @@ student asked what he was working on. He said:
 > portability."
 
 He contrasted the game industry's "movie model" (one big title, it lives or dies, then the
-next) with a "hobby model," like a train set, where some people build the hills and trees,
+next) with a "hobby model", like a train set, where some people build the hills and trees,
 others the village or the track switching, and each person goes deep on their own part:
 
 > "I want the games to actually be able to have persistent data that can move from one game
@@ -181,7 +193,7 @@ the gallery and the terms. Several of the best-known Sims creators have already 
 creator program over the sale
 ([our notes](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/will-wright/sources/sims1-legacy-collection-exchange-gap/ea-ownership-representation-creators.yml)).
 
-My QGCon paper, "How Inclusivity Saved The Sims," argues that inclusion in The Sims was
+My QGCon paper, "How Inclusivity Saved The Sims", argues that inclusion in The Sims was
 built into the game's rules, not painted on top. The follow-on argument is that what keeps
 it now has to be built into the infrastructure too
 ([the thesis](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/sources/qgcon-inclusivity-paper/soul-city-soul-saver-thesis.md)).
@@ -303,7 +315,7 @@ makes the repository sufficient is three things on top of the files: the history
 authorship git keeps; links between files, so the relations are data too; and programs that
 are themselves files in the same tree. In moollm a skill reads and writes the world's files
 and owns none of them. Delete every skill and the world is still there, readable by a person
-or by the next program. That is your "applications as users of data," with the application
+or by the next program. That is your "applications as users of data", with the application
 unbundled down to a text file you can read.
 
 What files and git don't settle is governance: who may merge, who decides what a shared
@@ -363,7 +375,7 @@ database. The 1986 government host table, HOSTS.TXT, survived the same way.
 
 You asked for applications to become users of data rather than containers for it. I use
 "screen angel" for the kind of application that's left when you do that. It's a generic term,
-like Microsoft's "wizard," for the opposite kind of helper. A wizard appears, does its magic,
+like Microsoft's "wizard", for the opposite kind of helper. A wizard appears, does its magic,
 making changes you can't see into or undo, and disappears; MFC's AppWizard wrote your program's skeleton once
 and was gone. An angel stays with you, shows what it's doing, can be undone, and serves your
 needs, not the application's or its company's.
@@ -513,12 +525,12 @@ welcome your criticism, especially about the two weak points above. If you want 
 contribute, a pull request is how everything here grows, and you'd be welcome to write your
 argument into the world as a room or a character of its own.
 
-— Don Hopkins
+-Don
 
 ## Postscript: the time lost to menus
 
 On 16 February 2026 Soren posted a video of a web dropdown menu with a "prediction
-cone/safe triangle," which keeps a submenu open while the pointer cuts diagonally across the
+cone/safe triangle", which keeps a submenu open while the pointer cuts diagonally across the
 parent menu's other items:
 
 > "prediction cone/safe triangle — this is something we take so much for granted in modern
@@ -564,10 +576,10 @@ described it in his column
 > neared the hierarchical without fear of jumping to an unwanted menu."
 
 His reason was anatomy. The menu demanded a straight horizontal move, but our forearms are
-"mounted on a pivot we like to call our elbow," so the hand moves in an arc. The
+"mounted on a pivot we like to call our elbow", so the hand moves in an arc. The
 first edition of Apple's *Human Interface Guidelines* (1987, page 87;
 [Internet Archive](https://archive.org/details/applehumaninterf00appl)) documented it as the
-"drag delay," which lets the user "drag diagonally from the submenu title into the submenu,
+"drag delay", which lets the user "drag diagonally from the submenu title into the submenu,
 briefly crossing part of the main menu, without the submenu disappearing."
 
 ### Frank Leahy's Menu Manager
@@ -593,7 +605,7 @@ when people slow down to be careful. Ben Kamens's 2013
 brought Tog's wedge back to the web, and Tog, in its comments, said he was glad to see it
 resurrected and that it is "firmly in the public domain." Amazon had meanwhile filed a patent
 on its own version, [US9733783B1](https://patents.google.com/patent/US9733783B1/en),
-"Controlling a user interface," on 1 November 2012 (Gareth Farrington, Michael Brundage and Drew
+"Controlling a user interface", on 1 November 2012 (Gareth Farrington, Michael Brundage and Drew
 Stamps; granted 2017), which claims an "enlarged region" built from the pointer and the item
 it left. When that thread turned up the patent, people took it for the origin. The idea is
 twenty-five years older, in Apple's printed guidelines. Soren's post is the same
@@ -694,6 +706,86 @@ are better graphic designers than I am. The components are meant to be reused ou
 Machine Room. They're MIT licensed, so you're welcome to use them, take them apart and tell me
 what's wrong with them.
 
+## Postscript: where we left off in May 2024
+
+You and I talked about this on Twitter in May 2024. I sent you a lot at once, and my network
+scrambled the order. Here it is again for both of us, with what I've done since.
+
+### ECG is live
+
+I told you about Tom Ngo's Embedded Constraint Graphics, from Interval Research in 1996. You draw
+examples instead of writing constraints. Then you grab any part of the picture and pull, and it
+works out how much of each example to mix so that part follows your hand.
+
+Now you can try it: [Toward a blend you can push](https://hyperties.org/read/ecg/toward-a-blend-you-can-push/).
+Grab the face by the lip. Type a line and it talks, or press Listen and it moves its mouth along with
+you. Further down you turn a head by its nose, and drag the corner of one window while the rest of the
+screen rearranges itself. The data and code are under each demo.
+
+The patent expired in 2016, so I wrote a free version in TypeScript, laid out as
+[a course](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/COURSE.md) you
+can read and play with
+([source](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/ecg)). The face is
+after Golan Levin's Mouther, which he made with Tom's ECG editor at Interval.
+
+I'd love to introduce Tom to you, to Steve Ruiz and Lu Wilson, and to anyone else who'd enjoy his
+ideas. Just say so.
+
+### Feedback in the world
+
+I sent you two videos: my [Unity3D pie menus](https://www.youtube.com/watch?v=sMN1LQ7qx9g), and
+[MediaGraph](https://www.youtube.com/watch?v=2KfeHNIXYUc), a music navigator that uses them, which I
+made for Will Wright's Stupid Fun Club. In those the menu isn't a layer on top of the world. While
+you're choosing, the world shows what each choice would do, and undoes and redoes it as you change
+item, direction and distance. You can browse the menu without breaking anything. In MediaGraph the
+roads and icons you're editing are a kind of pie menu too: you steer by stroking, and the items come
+to you.
+
+Since then I've built that into `@micropolis/pie`. Any item can preview its result on the thing
+itself, and put it back if you move away. Items can also pull out, so distance sets how much, in
+notches or smoothly. You can try both in
+[Alex Warth's Sketchpad](https://hyperties.org/machine/applications/sketchpad/), his rebuild of Ivan
+Sutherland's, which I gave pie menus. Put an instance of one drawing in another, press the right
+button on it, and pull on Turn or Resize.
+
+### Language models as menu designers
+
+Laying out a pie menu well is hard. Most people haven't studied Fitts' Law, or measured which
+directions are fastest. I'd been asking ChatGPT to do it from rules of thumb. It's good at seeing
+that smile and frown, left and right, or on and off are opposites and belong in opposite directions.
+It can tell that some pairs want to be vertical and others horizontal, and that the most important
+items deserve up, down, left and right, which are easier to hit than the diagonals. Those wishes
+conflict, so it can weigh them, offer you several layouts, and let you say what matters most to you.
+
+Since then I've written the rules down as
+[a skill](https://github.com/SimHacker/MicropolisCore/blob/main/skills/pie-menu-design/SKILL.md) for
+people and models, including which rule wins when two disagree. What you've arranged by hand always
+comes first, and the model has to explain its choices so you can argue with them. Claude lays out the
+Machine Room's menus with it.
+
+Here's one from Sketchpad. Alex's program has Dismember, which takes an instance apart, and
+it was asking for an opposite. So now there's Remember, which puts the members back together. Across
+from each other the other way are Misremember, which knocks things a little out of place, and
+Recollect, which solves the constraints until they're right again.
+
+Still to do: an agent that offers several layouts side by side, and menus that measure how they're
+used so the next layout can learn from it.
+
+### Edit the menu itself
+
+What I liked about where you were taking tldraw was editing the elements of the interface directly,
+with no escape hatch to a dialog box. My Unity menus showed why that matters. You could define them
+in JSON, in Unity's property editor, or in the 3D world. The property editor unwinds a circle into a
+scrolling list, so you can't see where anything is.
+
+In the new library a menu is plain data that people, programs and models can all read and write. When
+a pie is pinned up, its empty slices are already places to drop things. The editor that uses them,
+where the menu you're editing is the menu you're using, is designed and not built.
+
+I also wanted "Make It Real" to have a partner, "Keep It Real", that draws the interface and its code
+back into tldraw, where you can go on editing them. I haven't built that either. Has anybody? You'd
+know better than I would.
+
 ## Sources
 
 - Orion Reed, ["Digital Topology & Economic Power"](https://www.orionreed.com/posts/app-file-topology/), 26 February 2026, and his posts of 4 and 5 March 2026 ([@OrionReedOne](https://x.com/OrionReedOne)).
@@ -709,6 +801,6 @@ what's wrong with them.
 - EA sale closing, 4 August 2026:
   [EA announcement](https://www.ea.com/id/news/ea-announces-completion-of-acquisition),
   [AP via ABC7](https://abc7.com/post/video-game-giant-electronic-arts-closes-55-billion-go-private-sale-business/19631707/).
-- Jack Callahan, Don Hopkins, Mark Weiser and Ben Shneiderman, "An Empirical Comparison of Pie vs. Linear Menus," CHI 1988; quoted in [skills/pie-menu-design](https://github.com/SimHacker/MicropolisCore/blob/main/skills/pie-menu-design/SKILL.md).
+- Jack Callahan, Don Hopkins, Mark Weiser and Ben Shneiderman, "An Empirical Comparison of Pie vs. Linear Menus", CHI 1988; quoted in [skills/pie-menu-design](https://github.com/SimHacker/MicropolisCore/blob/main/skills/pie-menu-design/SKILL.md).
 - nelvox, ["What The Hell Happened to The Sims"](https://www.youtube.com/watch?v=1ih_6OMNGgQ), YouTube, 17 December 2026.
 - [ODNI assessment of the Saudi government's role in Jamal Khashoggi's death](https://www.dni.gov/files/ODNI/documents/assessments/Assessment-Saudi-Gov-Role-in-JK-Death-20210226v2.pdf), 26 February 2021.
