@@ -58,8 +58,9 @@ Forths for ideas and wrote tests to check its work, while he made the decisions.
 
 - **[Ordering a pizza doesn't make you a chef.](https://www.youtube.com/watch?v=K7wx1vioCN0&t=610s)**
   Adam's right. I say that as somebody who worked on pizza ordering software at Sun
-  ([the story](https://donhopkins.medium.com/the-story-of-sun-microsystems-pizzatool-2a7992b4c797),
-  [the source](https://www.donhopkins.com/home/archive/NeWS/pizzatool.txt), and
+  ([the story](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/code/pizzatool/the-story-of-pizzatool.md),
+  [the mail](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/code/pizzatool/pizzatool-mail.md),
+  [the source](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/code/pizzatool/pizzatool.txt), and
   [PizzaTool itself](https://hyperties.org/machine/systems/news-workstation/pizzatool/), already
   spinning), and has spent decades on the best way to slice a pie
   ([the 1988 experiment](https://github.com/SimHacker/PieMenus/tree/master/Misc/piepaper),
