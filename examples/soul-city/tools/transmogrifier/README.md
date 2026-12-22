@@ -2,6 +2,8 @@
 
 Written by Don Hopkins for Maxis (2000). The first tool that let anyone create content for The Sims. Clone an object, export its sprites as BMP files, edit them in Photoshop, import them back. Over a million custom objects were made with it.
 
+Some of them were made by [a grandmother who learned Photoshop to make furniture for her grandchildren](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/soul-city.md#the-grandmother-who-made-furniture-for-the-sims), and played The Sims together with them. The new tools are for her family too.
+
 The original Transmogrifier was deliberately limited in scope — sprites and catalog text only, no behaviors, no routing, no string tables. "Simple tool that enables many people to create content." That philosophy was right. The limitation was what to do next.
 
 Soul City picks up where Transmogrifier left off: everything the original couldn't do, plus AI-powered creation, plus round-trip YAML instead of XML, plus all 20 languages.
