@@ -1,107 +1,84 @@
-# 🎭 Simulator Effect
+# Simulator Effect
 
-> *"Players imagine simulations are vastly more detailed, deep, rich, and complex than they actually are."* -- Will Wright
+Will Wright, the designer of SimCity and The Sims, named the simulator effect: players imagine
+that a simulation is far more detailed, deep and complex than it really is. Don Hopkins, who
+worked with Wright on The Sims,
+[described it on Hacker News](https://news.ycombinator.com/item?id=22062590) as "a magical
+misunderstanding that you shouldn't talk them out of", and Wright's games as running on two
+computers at once: "the electronic one on the player's desk, running his shallow tame
+simulation, and the biological one in the player's head, running their deep wild imagination."
 
-> *Implication is more efficient (and richer) than simulation.*
+This skill applies the same idea to writing prompts and data for language models: give a few
+well-chosen cues and let the reader, human or model, fill in the rest.
 
-## MOOLLM K-Lines
+- [SKILL.md](SKILL.md): the full specification
+- [sims-astrology.md](../../designs/sims/sims-astrology.md): the zodiac example in detail
 
-| K-Line | Why Related |
-|--------|-------------|
-| [moollm/](../moollm/) | Core MOOLLM principle -- LLM as imagination engine |
-| [society-of-mind/](../society-of-mind/) | Emergence from agent interaction (Minsky) |
-| [manufacturing-intelligence/](../manufacturing-intelligence/) | Two words, seven readings -- sparse phrase, rich meaning |
-| [k-lines/](../k-lines/) | Names activate clusters -- the mechanism behind the effect |
-| [yaml-jazz/](../yaml-jazz/) | Sparse annotations, rich interpretation |
-| [empathic-templates/](../empathic-templates/) | Smart generation from minimal cues |
-| [constructionism/](../constructionism/) | Players build mental models |
-| [procedural-rhetoric/](../procedural-rhetoric/) | Rules imply values |
-| [mind-mirror/](../mind-mirror/) | Leary's circumplex, Sims traits |
-| [adversarial-committee/](../adversarial-committee/) | Many voices beat mode-collapse |
-| [speed-of-light/](../speed-of-light/) | One call, many turns -- imagination does the rendering |
-| [needs/](../needs/) | Sims motives as numeric seeds for imagined behavior |
-| [sims-astrology](../../designs/sims/sims-astrology.md) | The Astrillogical Effect -- zero code, maximum perceived effect |
-| [EVAL-INCARNATE-FRAMEWORK](../../designs/eval/EVAL-INCARNATE-FRAMEWORK.md#the-simulator-effect) | Full theory |
+## An example
 
-**Quick Links:**
-- [Full Specification](SKILL.md) -- complete protocol
-- [The Astrillogical Effect](../../designs/sims/sims-astrology.md) -- 1997 proof
-
----
-
-## The Discovery
-
-Will Wright, designing The Sims, noticed something profound: players believed the simulation was far more sophisticated than it actually was.
+Players of The Sims would explain a character's mood with a whole story. The code behind it was
+much simpler:
 
 ```
 WHAT PLAYERS IMAGINED              WHAT CODE ACTUALLY DID
 ----------------------              ----------------------
-"She's sad because her             if (social < 30 && 
+"She's sad because her             if (social < 30 &&
  husband ignored her at             time_since_talk > 4h)
  breakfast, and she's still          mood -= 5;
  processing yesterday's fight"
 ```
 
-The game provided **scaffolding**. Player imagination did the **rendering**.
+(The code is an illustration, not The Sims' source.) The game supplied a few facts, and the
+player's imagination supplied the rest.
 
----
+## The principle
 
-## The Principle
+Don Hopkins put it this way in a
+[2017 Hacker News comment](https://news.ycombinator.com/item?id=15002840): "The trick of
+optimizing games is to off-load as much as the simulation from the computer into the user's
+brain, which is MUCH more powerful and creative. Implication is more efficient (and richer) than
+simulation."
 
-**Off-load computation into the user's brain.**
+The designer's job is to give the imagination something to start from, not to compute every
+result.
 
-The human imagination is:
-- More powerful than any simulation
-- More creative than any procedural generator
-- Runs on ~20 watts
-- Already exists
+## The zodiac signs in The Sims
 
-The game designer's job: **seed the imagination, don't simulate the result**.
+The same comment tells this story. While The Sims was in development, the team discussed
+whether to invent their own zodiac signs or use the traditional ones. Wright argued for the
+traditional signs because people already associate so much with them. Each sign was given a
+typical set of personality traits, and the game showed whichever sign was nearest to the
+traits the player had chosen. The sign had no effect on behavior at all.
 
----
+As soon as the sign appeared on the character creation screen, testers started reporting bugs
+that the sign had too much effect on their characters' personalities and needed to be toned
+down. There was no such effect to tone down. More detail in
+[sims-astrology.md](../../designs/sims/sims-astrology.md).
 
-## The Astrillogical Proof
+## Why names work: K-lines
 
-In 1997, The Sims implemented zodiac signs:
+Marvin Minsky's [K-lines](https://en.wikipedia.org/wiki/K-line_(artificial_intelligence)) are a
+theory that a single cue can bring back a whole set of related ideas
+(see also the [k-lines](../k-lines/) skill). Showing the word "Sagittarius" brings to mind
+something like:
 
-```c
-// Actual implementation:
-sign = nearest_zodiac(personality_vector);  // Euclidean distance
-display_sign(sign);                          // Show icon
-// END OF CODE. No behavioral effect.
 ```
-
-Testers immediately reported bugs:
-> "The zodiac influence is too strong! Tune it down!"
-
-**But there was no zodiac code to tune.** The effect was entirely imagined.
-
-See: [sims-astrology.md](../../designs/sims/sims-astrology.md)
-
----
-
-## The Mechanism: K-Lines
-
-Why does this work? Minsky's [K-lines](../k-lines/).
-
-When you show "Sagittarius", you activate:
-```
-{adventure, optimism, freedom, risk-taking, 
+{adventure, optimism, freedom, risk-taking,
  philosophy, bluntness, wanderlust, fire, archer...}
 ```
 
-The name **is** the simulation. The cultural baggage **is** the behavior. You did not write personality code -- you invoked a pre-trained model that already exists in every human brain.
+The game wrote no personality code for Sagittarius. It relied on associations the player
+already had.
 
-LLMs work the same way. The token "Sagittarius" activates statistically correlated patterns from training data. Same mechanism, different substrate.
+Language models behave similarly. The word "Sagittarius" in a prompt brings up the patterns that
+went with it in the training data.
 
----
+## Using it in moollm
 
-## MOOLLM Application
-
-### 1. Semantic State Over Numeric State
+### 1. Describe state in words instead of numbers
 
 ```yaml
-# DON'T: Simulate every motive bar
+# Instead of a number for every need:
 character:
   hunger: 67
   energy: 45
@@ -109,26 +86,28 @@ character:
   hygiene: 91
   fun: 34
   social: 56
-  
-# DO: Imply through prose
+
+# describe it:
 character:
   mood: "peckish but content, a bit restless from working all morning"
-  # LLM + reader imagination fills eight motive bars
 ```
 
-See: [Palm's CHARACTER.yml](../../examples/adventure-4/characters/animals/monkey-palm/CHARACTER.yml) -- traits integrated into soul file with semantic annotations, richer than any numeric vector.
+A reader, or a model, gets as much from the sentence as from the numbers. For a real example see
+[Palm's CHARACTER.yml](../../examples/adventure-4/characters/animals/monkey-palm/CHARACTER.yml),
+where personality traits are written as annotated text.
 
-### 2. Archetypal Names Over Custom Frameworks
+### 2. Use familiar types instead of inventing systems
 
 | Instead of... | Use... | Why |
 |---------------|--------|-----|
-| Custom personality system | Big Five, Zodiac, MBTI | Pre-loaded in every brain |
-| Invented creatures | Dogs, cats, monkeys | Species carry millennia of associations |
-| Novel social roles | Bartender, librarian, judge | Roles are K-line packages |
+| A custom personality system | [Big Five](https://en.wikipedia.org/wiki/Big_Five_personality_traits), zodiac, Myers-Briggs | Readers already know them |
+| Invented creatures | Dogs, cats, monkeys | Real animals come with associations |
+| New social roles | Bartender, librarian, judge | Each role suggests a whole character |
 
-See: [The Bartender](../../examples/adventure-4/pub/bar/bartender.yml) -- one archetype, infinite themes.
+See [the bartender](../../examples/adventure-4/pub/bar/bartender.yml): one familiar role that
+works in many settings.
 
-### 3. YAML Jazz Comments as Seeds
+### 3. Use YAML comments as hints
 
 ```yaml
 playful: 9
@@ -136,9 +115,11 @@ playful: 9
 # 122 years of grim taught me joy is rebellion
 ```
 
-The comment is not documentation. It is **imagination seed**. The LLM reads it and generates behavior consistent with a character who learned joy through suffering. You wrote two lines; the LLM imagines a life.
+In moollm, comments in YAML files are read by the model, not ignored (the
+[yaml-jazz](../yaml-jazz/) skill). These two lines tell the model about a character who learned to
+be playful after a long, hard history, and it will write behavior to match.
 
-### 4. Sparse Rooms, Rich Worlds
+### 4. Describe rooms briefly
 
 ```yaml
 room:
@@ -147,31 +128,19 @@ room:
   smell: woodsmoke and old ale
 ```
 
-Three fields. But you now imagine:
-- Creaking floorboards
-- A fire in the hearth
-- Regulars nursing pints
-- A bartender who knows too much
-- Stories in every scar on the wooden tables
+From three fields a reader pictures creaking floorboards, a fire, regulars at the bar and worn
+tables, none of which is written down.
 
-That is the Simulator Effect. You provided coordinates; imagination did the rendering.
+## Two directions
 
----
-
-## The Inversion: LLMs as Imagination Engines
-
-Traditional game: Computer simulates, human imagines.
-MOOLLM: LLM imagines, human validates.
-
-The LLM is the most powerful imagination engine ever built. It has read every story, absorbed every archetype, internalized every trope. When you give it coordinates, it fills the space with coherent detail.
-
-**MOOLLM's insight:** Do not fight this. Exploit it.
+In a game, the computer runs a simple model and the player imagines a richer one. With a
+language model the roles reverse: you write a few words and the model fills in the detail.
 
 ```yaml
-# Minimal prompt
+# What you write
 character: grizzled bartender
 
-# LLM generates
+# What the model produces
 bartender:
   name: Grim
   appearance: salt-and-pepper beard, knowing eyes
@@ -180,121 +149,116 @@ bartender:
   backstory: (generated on demand)
 ```
 
-You did not write the backstory. You implied it. The Simulator Effect runs in the LLM now.
+Wright gives words for both directions. At the 2006 Long Now seminar with Brian Eno he said that
+games "decompress" simple rules into worlds
+([t=398](https://youtu.be/Dfc-DQorohc?t=398)), and that "the computer game is just a compiler for
+that mental model" ([t=5665](https://youtu.be/Dfc-DQorohc?t=5665)). So:
 
-**One mechanism, two hosts. Name the direction; do not coin a second noun.** Wright supplies
-both words. The game is *"just a compiler for that mental model"*
-([Long Now 2006, t=5665](https://youtu.be/Dfc-DQorohc?t=5665)), and games *decompress simple
-rules into worlds*. So:
+- **Compile:** a few rules go in, and a person builds a richer model in their head.
+- **Decompile:** a few words go in, and a model produces a richer world, including names for
+  everything you didn't name.
 
-- **Compile** -- sparse rules in, richer model out, elaborated by the human.
-- **Decompile** -- a few words in, a richer world out, elaborated by the machine, including
-  names for everything the spec left unnamed.
+"Decompile" fits the second direction because a decompiler turns a compiled program back into
+plausible source code and makes up a name for everything the original names were stripped from.
+The result works but is not what was originally written, and nobody uses it without reading it.
 
-Decompilation is the honest word for the second one, because a decompiler returns plausible
-source from a stripped binary and fabricates every missing symbol. Useful, coherent, not
-what you wrote. Nobody ships decompiler output unread.
+### Comparing the output with what you meant
 
-The round trip is the method, and it is Wright's own answer when asked to open-source
-SimCity ([t=3929](https://youtu.be/Dfc-DQorohc?t=3929)): players arguing with the
-simulation's assumptions is success, because comparing their model against the game's makes
-their tacit assumptions coalesce. Write the sparse spec, read the elaboration, diff it
-against what you meant. **The diff localizes your under-specification.** See `DIFF` in
-[`SKILL.md`](SKILL.md#diff).
+At the same seminar, audience members asked Wright whether he would open-source SimCity so
+people could examine the political assumptions in its rules
+([t=3929](https://youtu.be/Dfc-DQorohc?t=3929)). Wright answered that players arguing with a
+simulation's assumptions is a success, because comparing their own view with the game's model
+makes them aware of assumptions they hadn't noticed they held.
 
-The mirror hazard is in there too: in this direction the risk is not imagining machinery
-that is not there, it is being credited with a specification you never wrote.
+The same works with a model. Write a short specification, read what the model makes of it, and
+compare that with what you meant. Every detail it invented marks something you left unsaid, and
+the details that feel wrong show where you did have an opinion you hadn't written down. See
+[DIFF in SKILL.md](SKILL.md#diff).
 
----
+The risk in this direction is the reverse of the player's: instead of imagining machinery that
+isn't there, you get credited with instructions you never gave.
 
-## The Danger: Mode-Collapse
+## The opposite problem: bland answers
 
-Single-agent LLM inference has a failure mode: mode-collapse to the bland statistical mean. Ask for creativity, get cliches. Ask for controversy, get mush.
+Asked a question with few constraints, a single model tends to give the most common, safest
+answer: clichés when you asked for something original, vague answers when you asked for an
+opinion.
 
-This is the Simulator Effect in reverse -- when you do not give constraints, the LLM collapses to the safest, most probable output.
+One remedy is the [adversarial-committee](../adversarial-committee/) skill: several characters
+with opposed views argue the question, and conclusions that hold up under their questioning are
+more useful than the average answer. The
+[adventure-uplift session](../../examples/adventure-4/characters/real-people/don-hopkins/sessions/adventure-uplift.md)
+is an example: 25 rounds of brainstorming with characters based on Barbara Liskov, James Gosling,
+Marvin Minsky and Ben Shneiderman.
 
-**Solution:** [adversarial-committee](../adversarial-committee/)
+## Background
 
-Multiple personas with opposing propensities. The skeptic, the visionary, the evidence prosecutor. They debate. The Simulator Effect runs differently in each lens. Stories that survive cross-examination are more robust than the mean.
+- **SimCity (1989).** Players believe the game models traffic, pollution and crime in detail. It
+  actually applies simple rules to a grid of map tiles.
+- **The Julie doll (told in 1996).** In a
+  [1996 Stanford lecture](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/transcript.md)
+  ([write-up](https://donhopkins.medium.com/will-wright-on-designing-user-interfaces-to-simulation-games-1996-video-update-2023-da098a51ef91)),
+  Wright described Worlds of Wonder's Julie, an expensive talking doll. In focus groups, girls
+  played with it for a while, then took the batteries out and kept playing. The doll kept
+  telling them what the story was, which got in the way of the story they were making up. He
+  concluded that characters should be simple enough to leave room for imagination, with
+  "structural ambiguity" like the adults' voices in Peanuts.
+- **The Sims (2000).** Players believe the characters have rich inner lives. Each character has
+  eight needs (hunger, energy, social and so on), and the objects around them advertise which
+  needs they satisfy. The zodiac signs had no code behind them at all.
+- **moollm (2025).** A language model fills in what the YAML files suggest, guided by comments
+  and familiar types.
 
-See: [adventure-uplift session](../../examples/adventure-4/characters/real-people/don-hopkins/sessions/adventure-uplift.md) -- 25 rounds of adversarial brainstorming with Liskov, Gosling, Minsky, Shneiderman.
+## Guidelines
 
----
+Characters:
 
-## The Lineage
+1. Choose names carefully; a name brings associations with it.
+2. Use familiar types: "grizzled bartender" says more than a custom personality matrix.
+3. Add YAML comments that hint at character.
+4. Leave gaps; readers imagine unstated details more richly than you would write them.
 
-```
-Julie Doll (1996)
-  Will Wright watches his daughter ignore the 
-  expensive doll and play with the box.
-  "The box has more structural ambiguity."
-      |
-      v
-SimCity (1989)
-  Players believe the simulation is modeling 
-  traffic patterns, pollution, crime...
-  Actually: simple cellular automata.
-      |
-      v
-The Sims (2000)
-  Players believe Sims have rich inner lives.
-  Actually: 16 motive bars and a utility function.
-  Zodiac: zero code, maximum perceived effect.
-      |
-      v
-MOOLLM (2025)
-  LLM fills in what YAML implies.
-  Comments shape interpretation.
-  Archetypes activate clusters.
-  The Simulator Effect runs in silicon now.
-```
+Rooms:
 
----
+1. Give three sensory details: sight, sound, smell.
+2. Leave one thing unexplained.
+3. Don't list everything in the room.
 
-## Practical Guidelines
+Interactions:
 
-### When Designing Characters
+1. Imply the cause: "She frowned when he entered."
+2. Don't name the emotion; let the reader or model infer it.
+3. Trust the reader, human or model, to fill the gaps.
 
-1. **Name them well** -- Names are K-lines
-2. **Use archetypes** -- "grizzled bartender" > custom personality matrix
-3. **Annotate with YAML Jazz** -- Comments seed imagination
-4. **Leave gaps** -- Unstated details get imagined richer
+## Related skills
 
-### When Designing Rooms
+| Skill | Relation |
+|-------|----------|
+| [k-lines](../k-lines/) | Names that bring back clusters of ideas; why this works |
+| [yaml-jazz](../yaml-jazz/) | YAML comments as meaningful hints |
+| [empathic-templates](../empathic-templates/) | Templates the model fills in from minimal cues |
+| [mind-mirror](../mind-mirror/) | Personality traits from Timothy Leary's model and The Sims |
+| [needs](../needs/) | Sims-style needs as numbers the model interprets |
+| [adversarial-committee](../adversarial-committee/) | Several opposed characters, against bland answers |
+| [constructionism](../constructionism/) | Learning by building your own model |
+| [procedural-rhetoric](../procedural-rhetoric/) | How a game's rules imply values |
+| [society-of-mind](../society-of-mind/) | Minsky's model of the mind as many agents |
+| [speed-of-light](../speed-of-light/) | Running many turns of a conversation in one model call |
+| [manufacturing-intelligence](../manufacturing-intelligence/) | A short phrase with many readings |
+| [moollm](../moollm/) | The project this skill belongs to |
 
-1. **Three sensory details** -- Sight, sound, smell
-2. **One mystery** -- Something unexplained
-3. **No exhaustive inventories** -- Let imagination furnish
-
-### When Designing Interactions
-
-1. **Imply causation** -- "She frowned when he entered"
-2. **Don't explain emotions** -- Let the reader/LLM infer
-3. **Trust the interpreter** -- Human or LLM will fill gaps
-
----
-
-## See Also
-
-- [sims-astrology.md](../../designs/sims/sims-astrology.md) -- The Astrillogical Effect
-- [EVAL-INCARNATE-FRAMEWORK.md#the-simulator-effect](../../designs/eval/EVAL-INCARNATE-FRAMEWORK.md#the-simulator-effect) -- Full theory
-- [k-lines/](../k-lines/) -- The mechanism
-- [adversarial-committee/](../adversarial-committee/) -- Many-voiced antidote to mode-collapse
-- [yaml-jazz/](../yaml-jazz/) -- Comments as imagination seeds
-- [empathic-templates/](../empathic-templates/) -- Smart generation
-- [constructionism/](../constructionism/) -- Players build mental models
-
----
+See also [EVAL-INCARNATE-FRAMEWORK.md](../../designs/eval/EVAL-INCARNATE-FRAMEWORK.md#the-simulator-effect),
+which covers the same idea at greater length.
 
 ## References
 
-- **Will Wright's Stanford Lecture** (1996) -- https://donhopkins.medium.com/will-wright-on-designing-user-interfaces-to-simulation-games-1996-video-update-2023-da098a51ef91
-- **Minsky, Society of Mind** (1985) -- K-lines theory
-- **Scott McCloud, Understanding Comics** (1993) -- Masking: simple faces, detailed worlds
-- **The Sims Design Documents** -- https://donhopkins.com/home/TheSimsDesignDocuments
-
----
-
-*"He designs games to run on two computers at once: the electronic one on the player's desk, running his shallow tame simulation, and the biological one in the player's head, running their deep wild imagination."*
-
-*The Simulator Effect is not a trick. It is how meaning works.*
+- Will Wright, lecture in Terry Winograd's class at Stanford, 1996:
+  [transcript](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/transcript.md),
+  [write-up with video](https://donhopkins.medium.com/will-wright-on-designing-user-interfaces-to-simulation-games-1996-video-update-2023-da098a51ef91)
+- Brian Eno and Will Wright, [*Playing with Time*](https://longnow.org/talks/02006-eno-wright/),
+  Long Now seminar, 2006 ([video](https://youtu.be/Dfc-DQorohc))
+- Marvin Minsky, [*The Society of Mind*](https://en.wikipedia.org/wiki/Society_of_Mind) (1986),
+  which introduces K-lines
+- Scott McCloud, [*Understanding Comics*](https://en.wikipedia.org/wiki/Understanding_Comics)
+  (1993): simply drawn faces let readers see themselves in a character
+- [The Sims design documents](https://donhopkins.com/home/TheSimsDesignDocuments)

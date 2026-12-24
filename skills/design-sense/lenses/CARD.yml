@@ -44,9 +44,9 @@ advertisements:
             handed one a person does not have"
     load: [interfaces-to-agency, direct-manipulation, self-revealing-gestures,
            reasoning-is-not-science]
-    note: "The audit is a grep: every capability guarded on `via` must be
-           justified. Withholding a capability instead of metering it is a
-           policy decision wearing an engineering costume."
+    note: "List every capability only an agent, or only a person, can use,
+           and give a reason for each. Withholding a capability instead of
+           rate-limiting it is a policy choice, not an engineering need."
 
   structuring-repos-docs-and-context:
     offer: "Files, formats, naming, LLM context budgets, progressive disclosure"
