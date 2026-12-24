@@ -121,17 +121,9 @@ Player 3: 🐢 "I'm walking the perimeter, laying down paths"
 
 ## Act II: Git as Foundation (19:57 - 20:10)
 
-**Summary:** Don shares his connection to Chris Crawford and the insight that git is not just version control but the *architectural foundation* of MOOLLM—a time machine AND multiverse engine. The conversation produces the deepest thinking blocks of the session as the assistant processes the implications.
+**Summary:** Don shares the insight that git is not just version control but the *architectural foundation* of MOOLLM—a time machine AND multiverse engine. The conversation produces the deepest thinking blocks of the session as the assistant processes the implications.
 
-### Scene 1: Crawford's Dream
-
-| Time | Event |
-|------|-------|
-| 19:57:01 | 📍 **User:** Connection to Chris Crawford, inspired by his work |
-| 19:57:07 | 🧠 9.1s thinking — Crawford/MOOLLM parallels |
-| 19:57:16 | 📤 4,221 chars — Crawford's storytelling engine connection |
-
-### Scene 2: The Foundation Insight
+### Scene 1: The Foundation Insight
 
 | Time | Event |
 |------|-------|
@@ -142,7 +134,7 @@ Player 3: 🐢 "I'm walking the perimeter, laying down paths"
 | 20:03:28 | 🧠 9.9s thinking — Soul archaeology concept |
 | 20:03:38 | 📤 5,835 chars — Git blame as narrative intent |
 
-### Scene 3: The Gears Mesh
+### Scene 2: The Gears Mesh
 
 | Time | Event |
 |------|-------|
