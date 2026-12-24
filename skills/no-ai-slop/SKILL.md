@@ -483,9 +483,7 @@ a responsibility. Denying that you judge is denying that you choose.
 
 ### The three forms
 
-This skill and [register-switching.md](../../designs/register-switching.md) call people who
-hide their judgment behind neutrality "the Gray Folk", and list three ways they do it, each with
-what they typically say.
+People hide their judgment behind neutrality in three ways, each with what they typically say.
 
 **1. Claiming objectivity**
 > "I'm just presenting the facts."
