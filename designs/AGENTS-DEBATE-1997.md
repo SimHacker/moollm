@@ -1,13 +1,20 @@
 # The 1997 agents debate
 
-In 1997 Ben Shneiderman and Pattie Maes debated "Direct Manipulation vs. Interface Agents," first
-at IUI 97 and then at CHI 97. The debate is often cited when direct manipulation and delegation to
-agents are discussed, and the question has returned with LLM agents. This is a reading of the
-published record: what each of them argued, the people around them who shaped the session, and two
-lines of work from the same years that bear on a question asked from the floor.
+In 1997 [Ben Shneiderman](https://en.wikipedia.org/wiki/Ben_Shneiderman) and
+[Pattie Maes](https://en.wikipedia.org/wiki/Pattie_Maes) debated "Direct Manipulation vs. Interface
+Agents," first at the Intelligent User Interfaces conference (IUI 97) and then at CHI 97, the main
+human-computer interaction conference. Shneiderman argued for
+[direct manipulation](https://en.wikipedia.org/wiki/Direct_manipulation_interface): visible objects
+that the user acts on directly, with quick, reversible results. Maes argued for interface agents:
+software that learns what the user wants and acts on their behalf. The debate is often cited when
+people discuss delegating work to software, and the question has come back with LLM agents.
 
-Every quotation is from the published transcript or a cited publication, in context. Corrections
-from anyone named here are welcome; see [Sources](#sources).
+This page is a reading of the published record: what each of them argued, the people around them
+who shaped the session, and two lines of work from the same years that bear on a question asked
+from the floor.
+
+Every quotation is from the published transcript or a cited publication. Corrections from anyone
+named here are welcome; see [Sources](#sources).
 
 **Primary source:** Ben Shneiderman and Pattie Maes, "Direct Manipulation vs. Interface Agents,"
 *interactions* 4(6), Nov/Dec 1997, pp. 42–61,
@@ -22,7 +29,7 @@ from anyone named here are welcome; see [Sources](#sources).
 - [The question from the floor](#the-question-from-the-floor)
 - [First answer: Ted Selker's COACH](#first-answer-ted-selkers-coach)
 - [Second answer: programming by demonstration](#second-answer-programming-by-demonstration)
-- [Why it is live now](#why-it-is-live-now)
+- [The question now](#the-question-now)
 - [Open questions](#open-questions)
 - [Sources](#sources)
 
@@ -44,8 +51,8 @@ That session ended with the two of them in partial agreement:
 > **Jim:** I think before they start kissing let's move on.
 
 Earlier, Shneiderman had said: "part of me is drawn to the idea of celebrating Pattie Maes and
-encouraging you to follow her example." The debate is usually remembered as an opposition, but the
-transcript also records each of them moving toward the other's position.
+encouraging you to follow her example." The debate is usually remembered as two opposed sides, but
+the transcript also records each of them moving toward the other's position.
 
 ## Ben Shneiderman's position
 
@@ -70,8 +77,9 @@ Three passages in the transcript are close to her position:
 - He quoted one of her principles with approval: "Make the user model available to the user… I
   don't see that being done in most of the work about agents." His complaint was that the field
   wasn't yet meeting her standard.
-- He cited Tom Sheridan on supervisory control in nuclear control rooms and cockpits, the
-  literature on how people and automation share control when the stakes are high.
+- He cited [Tom Sheridan](https://en.wikipedia.org/wiki/Thomas_B._Sheridan) on supervisory
+  control in nuclear control rooms and cockpits, the research on how people and automation share
+  control when the stakes are high.
 - He described a shared architecture: "Maybe the way agents will mature is as Pattie is
   suggesting; that the agents take care of the processes below the table, and there is a nice direct
   manipulation interface that the user sees."
@@ -116,8 +124,9 @@ of operation understandable; make explanations available; prefer gradual approac
 continuous feedback about the agent's state, actions and learning; allow variable degrees of
 autonomy, decided by the user; allow the user to program the agent (teach and forget); and use the
 language of the application rather than making the user learn a new one. She showed the slide again
-in a talk in October 2026. A bullet-by-bullet reading is in
-[Your slide 13](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/pattie-maes/agent-ui-solutions.md).
+in a talk in October 2026. There is a
+[bullet-by-bullet reading of slide 13](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/pattie-maes/agent-ui-solutions.md),
+written as a letter to her.
 
 ## The people who shaped the session
 
@@ -140,7 +149,8 @@ in a talk in October 2026. A bullet-by-bullet reading is in
   part of the responsibility himself, for not explaining the camera.
 - Members of the audience asked questions from the floor. One questioner argued that people anthropomorphize
   talking computers whether designers intend it or not, citing "research at Stanford recently,"
-  most likely Byron Reeves and Clifford Nass's work published as *The Media Equation* (1996). The
+  most likely Byron Reeves and [Clifford Nass](https://en.wikipedia.org/wiki/Clifford_Nass)'s work
+  published as [*The Media Equation*](https://en.wikipedia.org/wiki/The_Media_Equation) (1996). The
   transcript labels floor speakers only as "Question," so their names are not in the record.
 
 ## The question from the floor
@@ -156,12 +166,14 @@ years offer answers to the question.
 
 ## First answer: Ted Selker's COACH
 
-Ted Selker's COACH (Cognitive Adaptive Computer Help), built at IBM Almaden, watched a learner work
+[Ted Selker](https://en.wikipedia.org/wiki/Ted_Selker)'s COACH (Cognitive Adaptive Computer
+Help), built at IBM's Almaden research center, watched a learner work
 and offered adaptive, context-sensitive help ("COACH: A Teaching Agent that Learns," *CACM* 37(7),
 1994, [doi:10.1145/176789.176799](https://doi.org/10.1145/176789.176799), the same issue as Maes's
 paper). It was proactive and adaptive, as Maes asked, while it advised rather than acting on the
-user's behalf, never blocked, and could always be bypassed, as Shneiderman asked. Selker evaluated it against a control with the same interface and
-the same material, minus the proactive help.
+user's behalf, never blocked, and could always be bypassed, as Shneiderman asked. Selker compared
+it with a control version that had the same interface and the same material, minus the proactive
+help.
 
 In "A Conversation with Ted Selker" (*interactions* 4(5), Sept/Oct 1997, the issue before the
 debate transcript), he described the result:
@@ -173,7 +185,8 @@ debate transcript), he described the result:
 
 ## Second answer: programming by demonstration
 
-Shneiderman's "graphical macros tools" are what programming by demonstration builds: the user
+Shneiderman's "graphical macros tools" are what
+[programming by demonstration](https://en.wikipedia.org/wiki/Programming_by_demonstration) builds: the user
 performs a task by direct manipulation, and the system generalizes it into a program. The field's
 anthology had appeared four years earlier: *Watch What I Do: Programming by Demonstration*, edited
 by Allen Cypher with Daniel Halbert, David Kurlander, Henry Lieberman, David Maulsby, Brad Myers and
@@ -182,43 +195,44 @@ Alan Turransky (MIT Press, 1993; foreword by Alan Kay), with the full text onlin
 
 It addresses both sets of requirements:
 
-- Maes's: Cypher's Eager, built on HyperCard at Apple, ran in the background and noticed
+- Maes's: Cypher's [Eager](http://acypher.com/Eager/), built on HyperCard at Apple, ran in the background and noticed
   repetitive patterns by itself ("EAGER: Programming Repetitive Tasks by Example," CHI '91,
   [doi:10.1145/108844.108850](https://doi.org/10.1145/108844.108850)).
 - Shneiderman's: the user demonstrates on visible objects and their own data, and the system
   shows what it inferred before it acts. Eager highlighted the button, menu item or text it predicted
-  next in green, and corrected itself from what the user actually did. This puts "make the user model
-  available to the user," into the interface itself.
+  next in green, and corrected itself from what the user actually did. That is "make the user model
+  available to the user," built into the interface.
 
-The connection was made in the room. Answering a question, Maes said: "Henry Lieberman, sitting
+Someone in the room made the connection. Answering a question, Maes said: "Henry Lieberman, sitting
 here in the audience, did some interesting work where he taught an agent" by demonstration, using
-speech as a second channel to clarify intent. Lieberman was one of the anthology's editors, and
+speech as a second channel to clarify intent. [Henry Lieberman](https://en.wikipedia.org/wiki/Henry_Lieberman)
+was one of the anthology's editors, and
 later edited *Your Wish Is My Command: Programming by Example* (Morgan Kaufmann, 2001). Four years
 earlier he had given the opening talk, "Smart Interfaces to Smart Machines," at Selker's first New
 Paradigms for Using Computers workshop at IBM Almaden in 1993
 ([archived program](https://web.archive.org/web/20060210092923/http://www.almaden.ibm.com/almaden/npuc97/1993.htm)),
 so Lieberman is connected to both lines of work.
 
-There are plausible reasons the category was not proposed from the stage as a synthesis. Lieberman's work was cited as an
-example in Maes's answer, which is a different role from proposing a synthesis. Programming by
-demonstration was its own community, with its own vocabulary of intent inference and
-generalization, rather than a party to the debate. And in 1997 it was still research: the hard
-problem, inferring which generalization a person means from one or two examples, was unsolved, and
-Shneiderman's complaint was about tools people could actually use.
+Nobody on stage offered programming by demonstration as the answer to the question, and there
+are likely reasons. Maes cited Lieberman's work as an example, not as a middle way between the two
+positions. Programming by demonstration was its own research community, with its own vocabulary,
+and was not a side in the debate. And in 1997 it was still research: the hard problem, working out
+which generalization a person means from one or two examples, was unsolved, and Shneiderman's
+complaint was about tools people could actually use.
 
-## Why it is live now
+## The question now
 
 Both answers depended on inferring intent from very little evidence, and large language models
-changed that. Allen Cypher has written on his homepage that "with the advent of Large
+changed that. Allen Cypher has written on [his homepage](http://acypher.com/) that "with the advent of Large
 Language Models, my dream of End User Programming has come true," and that vibe coding exceeds what
 he had imagined.
 
 The question the 1997 record raises is whether it came true in the form both debaters asked for.
 Programming by demonstration had the user show the system what to do and see what it inferred.
 Much of today's agent tooling takes instructions in natural language and produces results the user
-cannot easily inspect before they take effect. Measured against the 1997 requirements, that meets
-Maes's call for capable delegation more fully than Shneiderman's call for comprehensibility,
-predictability and control, although Maes's own slide 13 includes requirements of both kinds.
+can't easily inspect before they take effect. Measured against the 1997 requirements, that does more
+for Maes's call for capable delegation than for Shneiderman's call for comprehensibility,
+predictability and control, although Maes's own slide 13 asks for both.
 
 [An interface to agency](INTERFACE-TO-AGENCY.md) takes up that question: anything an agent can do,
 a person should be able to do through the same interface, with programming by demonstration and by
@@ -248,14 +262,18 @@ These are gaps in the record that the people involved could fill:
 - Lieberman, H. (ed.) *Your Wish Is My Command: Programming by Example.* Morgan Kaufmann, 2001.
 - Sheridan, T. B. *Telerobotics, Automation, and Human Supervisory Control.* MIT Press, 1992.
 - Reeves, B. & Nass, C. *The Media Equation.* CSLI Publications / Cambridge University Press, 1996.
+- Cypher, A. Homepage. [acypher.com](http://acypher.com/)
 - IBM Almaden, First Annual NPUC program, 1993. [Archived](https://web.archive.org/web/20060210092923/http://www.almaden.ibm.com/almaden/npuc97/1993.htm)
 
 ## Related
 
-- [INTERFACE-TO-AGENCY.md](INTERFACE-TO-AGENCY.md) — the design argument this history supports
-- [AXES-NOT-CAMPS.md](AXES-NOT-CAMPS.md) — why the dichotomies are better treated as design choices than as sides
-- [skills/design-sense/masters/ben-shneiderman.md](../skills/design-sense/masters/ben-shneiderman.md) — his design principles as a loadable lens
-- People portrayed in Will Wright Show For Food, with invitations to talk:
+- [INTERFACE-TO-AGENCY.md](INTERFACE-TO-AGENCY.md): the design argument this history supports
+- [AXES-NOT-CAMPS.md](AXES-NOT-CAMPS.md): why pairs like "direct manipulation vs. agents" are better
+  treated as separate design choices than as two sides
+- [skills/design-sense/masters/ben-shneiderman.md](../skills/design-sense/masters/ben-shneiderman.md):
+  his design principles, written so a model can apply them in a review
+- Pages about these people in Will Wright Show For Food, a separate archive, with invitations to
+  talk:
   [Pattie Maes](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/pattie-maes/README.md) ·
   [Ben Shneiderman](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/ben-shneiderman/README.md) ·
   [Henry Lieberman](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/henry-lieberman/README.md) ·
