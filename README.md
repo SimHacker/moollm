@@ -19,7 +19,7 @@ Browse on GitHub, with nothing to install:
 
 | What | Where |
 |------|-------|
-| The main world: a pub, a street, a maze, 78 characters | [examples/adventure-4/](examples/adventure-4/) |
+| The main world: a pub, a street, a maze, 57 characters | [examples/adventure-4/](examples/adventure-4/) |
 | A photo archive generated and annotated inside the world | [Lane Neverending slideshow](examples/adventure-4/street/lane-neverending/slideshow/SLIDESHOW.md) |
 | MOOLLM interviewing itself | [a session transcript](examples/adventure-4/characters/real-people/don-hopkins/sessions/2026-01-28-moollm-interview.md) |
 | A maze of twisty little passages, all alike | [examples/all-alike-maze/](examples/all-alike-maze/) |
