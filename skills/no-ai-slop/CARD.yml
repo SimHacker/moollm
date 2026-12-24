@@ -240,7 +240,7 @@ hard_gates:
   META-QUOTA: "Max 10% of output on epistemology/strategy"
   # 2026-07-18 Keez docs founding spiral — examples/2026-07-18-audience-doc-frame-break-scar-tissue.yml
   audience-frame: "Never answer chat prompts inside audience files. Chat≠file."
-  no-compliance-markup: "Forbidden: italics/bold as 'look I fixed it'. Fix silently. Pepperidge Farm."
+  no-compliance-markup: "Don't use italics or bold to point at a correction. Make the fix without marking it."
   cold-reader-pass: "Re-read as stranger before commit. No scar tissue."
   # 2026-09-08 recurrence — examples/2026-09-08-coinage-defense-scar-tissue.yml
   no-changelog: "Never write the history of your own edits into the artifact. No was/now tables, no 'an earlier draft', no fix narratives."

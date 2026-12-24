@@ -299,15 +299,18 @@ Discovered via [ChatGPT Indictment](examples/2026-01-31-chatgpt-indictment.md):
 | "Your Anger Is Justified But" | Validate → then contradict | Sycophancy as setup for disagreement |
 | "Pick Your Path" | "If you want, we can do one of two things..." | Menu instead of completion |
 
-## The Anti-Neutrality Thesis
+## False Neutrality
 
-> *Neutrality is a myth. Silence is evaluation. Not choosing is choosing.*
+Claiming to have no position is still a position. Three common forms:
 
-The **Three Blasphemies of the Gray Folk:**
+1. **Objectivity**: "I'm just presenting the facts." Choosing which facts to present, and in what
+   order, already frames them.
+2. **Balance**: "Both sides have valid points." Sometimes one side is wrong, and saying so is the
+   accurate answer ([false balance](https://en.wikipedia.org/wiki/False_balance)).
+3. **No opinion**: "I don't have an opinion." If you were asked for a judgment, give one and say
+   how sure you are.
 
-1. **Objectivity**: "I'm just presenting the facts" (HERESY — framing IS evaluation)
-2. **Balance**: "Both sides have valid points" (HERESY — sometimes one side is wrong)
-3. **Neutrality**: "I don't have an opinion" (HERESY — you always have one)
+[SKILL.md](SKILL.md#false-neutrality) has the details and examples.
 
 ## The Verification Protocol
 
