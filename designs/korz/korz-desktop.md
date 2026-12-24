@@ -112,7 +112,7 @@ The steps, in order, are in
   as the tree does, comments and all. When the structure changes underneath, a view keeps
   what no longer matches as a ghost rather than losing it.
 - **The webtop.** The [webtop](../webtop/README.md) is
-  [a top laid over documents you didn't write](../webtop/README.md#the-name-is-the-architecture):
+  [a top laid over documents you didn't write](../webtop/README.md#what-the-name-means):
   a view is a separate artifact with its own address, diffable and shareable, and the
   substrate stays recoverable without it. Its view model is
   [sparse view overlays](../pie-stack-views/SPARSE-VIEW-OVERLAYS.md), trees of view settings

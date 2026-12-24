@@ -317,7 +317,7 @@ A link into your own corpus is a two-way valve. Pull, push, merge, and dedupe al
 A link into a page you can't edit, such as someone else's site, works one way. You can pull
 summaries and quotes from it, with attribution and a link to the passage they came from. Pushing
 can only mean cutting your redundant text and linking to theirs. Anything you'd want to add to the
-destination, such as a description or a correction, goes in the [top](README.md#the-name-is-the-architecture),
+destination, such as a description or a correction, goes in the [top](README.md#what-the-name-means),
 the webtop's layer over documents you can't edit. That layer is private by default and shared on
 purpose, which is the hub's conclusion from the public annotation layers that died.
 

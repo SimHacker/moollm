@@ -1,485 +1,412 @@
 # Read, unread, and the candle you leave burning
 
-*The reading overlay's missing layer. Everything about light, fog, dwell, and persistent
-cursors is already specified elsewhere in this repo — this document does not restate it. It
-adds the one thing none of those docs carries: **a verdict the reader issues, stored, and
-addressable**, and the gesture that writes it.*
+The webtop draws a reading layer over documents: what you have looked at, where you are now, and
+how much attention each part got. Other documents in this repository already cover most of that.
+This one adds the part they leave out: a verdict the reader gives about a passage ("read",
+"disputed", "come back to this"), stored as a record that can be linked to, and the gesture that
+records it.
 
-**The verdict layer burns candles, and the cursor layer carries torches.** That is a factoring
-rather than a rename: a torch is *held* — it moves with you, it lights what you are looking at
-now, it goes out when you leave, which is exactly a reading cursor
-([READING-CURSORS.md](READING-CURSORS.md)). A candle is *placed*. It stays where you put it, it
-burns while you are elsewhere, and its height records how long you stood there without anyone
-storing a number. A verdict is a thing you leave behind, so the verdict layer wants the object
-that stays.
+The design uses two light sources. A torch is the light a reading cursor carries
+([READING-CURSORS.md](READING-CURSORS.md)): it moves with you, lights what you're looking at, and
+goes out when you leave. A candle is a mark you place. It stays where you put it, and its height
+records how long you spent there. A verdict is something you leave behind, so verdicts are
+candles.
 
-## What already exists, so this doesn't rebuild it
+## What already exists
 
 | Piece | Where | What it already settles |
 |---|---|---|
-| Fog of war with memory, dimmers whose detents are the mipmap rungs, the torch cursor with jitter as active sensing, colored light as status | [mind-mirror/HALLS-AND-ROOMS.md](../../skills/mind-mirror/HALLS-AND-ROOMS.md) | Light lives in an overlay, not in the world. Verbs: `DIM` `SPOTLIGHT` `FLOODLIGHT` `DOUSE` `TINT` `FILL-OUT` `KISS` |
-| Light intensity *is* attention weight. The lit structure is the **P-pyramid** (Minsky also writes **P-tree**): an *anchored* attention mask over a graph that is not itself hierarchical. A **K-line** is the activator that reopens a band of it | [P-PYRAMID.md](../P-PYRAMID.md) · [MicropolisCore overlay](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/p-pyramid-attention-overlay.md) | Minsky's 1979 name for the overlay, and the window-manager mapping. **A rig is not a K-line if it stores every level** — the level-band principle says a K-line spans an intermediate band *below* its anchor, leaving the top free for current goals and the bottom free for current facts. Saving all of it is the hallucination case Minsky specifically warns against |
-| A reading cursor is a character with a location, a path, and pen-up/pen-down | [READING-CURSORS.md](READING-CURSORS.md) | Persistence, identity, consent, and "a place is not a boolean" |
-| `gloom` (unlit, not absent), `moor` (a live line to a live position) | [ROOM-STROLLING.md](ROOM-STROLLING.md) | The vocabulary, and why a moor beats a bookmark |
-| Dwell instrumented as an attention signal — `enterTime`, `exitTime`, `totalTime` | [pie-stack-views/RESELECTION.md](../pie-stack-views/RESELECTION.md) | **Origin: a student project in Ted Selker's orbit at the MIT Media Lab**, not any of Don's ports. Don's implementation is the **[JavaScript/IE5 pie menus](https://www.youtube.com/watch?v=R5k4gJK-aWw)**, where he credits the Media Lab on camera at 4:27; it later shipped in OpenLaszlo and OLPC Micropolis. **And the exact gesture this document specifies is on that tape:** a menu cancelled with no selection still writes a verdict from dwell alone (5:16). Linger writes, pen-up not required, demonstrated ~1999 |
-| Reversible progressive disclosure driven by radial distance | [pie-stack-views/PUMPING-UP-PIE-MENUS.md](../pie-stack-views/PUMPING-UP-PIE-MENUS.md) | Fog pushed aside by appetite, folded back on the way in |
-| `BRIEF` as adaptive detail computed from visit history | [adventure/SKILL.md](../../skills/adventure/SKILL.md) | 1977 shipped the idea that a revisit gets a *different* description, not a shorter one |
-| A saved view is an opinion, recorded as data | [pie-stack-views/VIEWS-AS-TESTIMONY.md](../pie-stack-views/VIEWS-AS-TESTIMONY.md) | Why reader state is publishable rather than private telemetry |
+| Lighting as a separate layer over a map of rooms: unexplored parts drawn dark and remembered once seen (the "fog of war" of strategy games), dimmers whose settings are the levels of detail, a torch for the cursor, coloured light for status | [mind-mirror/HALLS-AND-ROOMS.md](../../skills/mind-mirror/HALLS-AND-ROOMS.md) | Light belongs to the overlay, not to the document. The editing verbs: `DIM` `SPOTLIGHT` `FLOODLIGHT` `DOUSE` `TINT` `FILL-OUT` `KISS` |
+| Light intensity as attention. Marvin Minsky called this kind of attention map over a graph a P-pyramid, and a [K-line](https://en.wikipedia.org/wiki/K-line_(artificial_intelligence)) is a record that reopens part of it | [P-PYRAMID.md](../P-PYRAMID.md) · [MicropolisCore overlay](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/p-pyramid-attention-overlay.md) | Minsky's 1979 terms for this overlay, mapped onto a window manager. A saved set of lights that stores every level is not a K-line: Minsky's K-lines cover a middle band, leaving the top free for current goals and the bottom for current facts |
+| A reading cursor is a character with a location, a path, and a pen that can be up (not recording) or down (recording) | [READING-CURSORS.md](READING-CURSORS.md) | Saving reading positions, identity, consent, and that a position is more than a yes/no flag |
+| `gloom` (unlit, but there) and `moor` (a live link to another reader's current position) | [ROOM-STROLLING.md](ROOM-STROLLING.md) | The terms, and why a moor is better than a bookmark |
+| Dwell time on each menu item, recorded as `enterTime`, `exitTime`, `totalTime` | [pie-stack-views/RESELECTION.md](../pie-stack-views/RESELECTION.md) | The idea came from a student project connected to [Ted Selker](https://en.wikipedia.org/wiki/Ted_Selker) at the MIT Media Lab. Don Hopkins implemented it in his [JavaScript pie menus for IE5](https://www.youtube.com/watch?v=R5k4gJK-aWw), crediting the Media Lab [at 4:27](https://www.youtube.com/watch?v=R5k4gJK-aWw&t=267s), and it later shipped in OpenLaszlo and OLPC Micropolis. The same video shows a menu cancelled with no selection still recording dwell [at 5:16](https://www.youtube.com/watch?v=R5k4gJK-aWw&t=316s), the gesture this page uses |
+| Detail revealed and hidden by how far the pointer moves from the menu centre | [pie-stack-views/PUMPING-UP-PIE-MENUS.md](../pie-stack-views/PUMPING-UP-PIE-MENUS.md) | Revealing more detail can be undone by moving back |
+| `BRIEF` mode: shorter room descriptions on a second visit | [adventure/SKILL.md](../../skills/adventure/SKILL.md) | Text adventures in 1977 already gave a revisited room a different description |
+| A saved view is a recorded opinion | [pie-stack-views/VIEWS-AS-TESTIMONY.md](../pie-stack-views/VIEWS-AS-TESTIMONY.md) | Why a reader's state can be published rather than kept as private telemetry |
 
-**The gap:** every one of those stores *where attention went*. None stores **what the reader
-concluded**, and none offers a gesture for saying so. Dwell is spent on inferring interest
-and then discarded. `visited` is a flag the system sets. Nothing in the corpus can answer
-*have I dealt with this*, which is the question that actually governs whether you can come
-back to a thread a second time.
+All of these record where attention went. None records what the reader concluded, and none offers
+a way to say it. Dwell time is used to guess interest and then thrown away. `visited` is a flag
+the browser sets. Nothing can answer "have I dealt with this?", which decides whether you can come
+back to a long thread.
 
 ## Read is not visited, and it is not one bit
 
-`visited` is a fact about the machine's history. **Read is a verdict, issued by a reader,
-about a thing.** The distinction matters because the states are not ordered on one axis:
+`visited` is a fact about the browser's history. "Read" is a verdict given by a reader about a
+passage. The verdicts don't fall on one scale:
 
 | Verdict | Means | Light |
 |---|---|---|
-| `gloaming` | Exists, never entered | Unlit — and honestly so |
-| `seen` | Entered, no verdict issued | Lit, cold, no colour |
-| `gloom` | Entered, looked at, **found not worth the wax** | Guttered by hand; a stub, not a fresh taper |
-| `read` | Dealt with; do not show me again unless it changes | Steady warm |
+| `gloaming` | Exists, never opened | Unlit |
+| `seen` | Opened, no verdict given | Lit, no colour |
+| `gloom` | Opened, looked at, and judged not worth the time | Burned down by hand |
+| `read` | Dealt with; don't show it again unless it changes | Steady, warm |
 | `understood` | I could explain this to someone | Steady, saturated |
-| `unread-again` | I read it, and it changed under me | **Relit** — the important one |
-| `priority: 1..3` | Must read; ranked | Pulse rate carries the rank |
-| `parked` | Read enough for now, deliberately shelved | Dimmed *by hand*, which is different from dim by neglect |
-| `disputed` | Read and I disagree | `TINT` red — a verdict, not an error |
-| `open-question` | Read and it opened something | `TINT` purple, per the existing colour convention |
+| `unread-again` | I read it, and it has changed since | Relit |
+| `priority: 1..3` | Must read, ranked | Pulses; faster for higher priority |
+| `parked` | Read enough for now, set aside on purpose | Dimmed by hand, which differs from dim by neglect |
+| `disputed` | Read, and I disagree | `TINT` red |
+| `open-question` | Read, and it raised a question | `TINT` purple, the existing colour for questions |
 
-`READING-CURSORS.md` already makes the argument this table implements: browser history
-colours a link purple whether you skimmed it or extracted three quotes from it, and those
-are not the same event. This is that complaint given a storage format.
+[READING-CURSORS.md](READING-CURSORS.md) makes the argument this table implements: a browser
+colours a link purple whether you skimmed the page or took three quotes from it, and those aren't
+the same.
 
-### Why `gloom` and `gloaming` are two states: the word was a face before it was a room
+### Why `gloom` and `gloaming` are separate
 
-The earlier lattice spent `gloom` on "never entered," which is the modern sense and the wrong
-one for this design. Looked up, the word turns out to have made precisely the error this document
-exists to correct.
+[ROOM-STROLLING.md](ROOM-STROLLING.md) uses `gloom` for anything unlit. This page splits that
+in two, following the words' origins
+([Etymonline: gloom](https://www.etymonline.com/word/gloom),
+[gloaming](https://www.etymonline.com/word/gloaming)). "Gloom" first meant a sullen look (late
+14th century as a verb, "look sullen or displeased"); the sense of darkness was added later, first
+recorded in Milton in 1629. "Gloaming" is unrelated: Old English *glōmung*, twilight. So `gloom`
+here is a reader's judgement (looked, and wasn't impressed), and `gloaming` is a light level
+(never entered). The judgement differs from `disputed` ("I disagree") and from `parked`
+("later").
 
-| | Origin | What it originally denoted |
+### Unvisited rooms at the side
+
+The path you've walked is lit. Rooms you didn't enter are drawn along the sides as dark doorways,
+not left out, which gives [PLAYABLE-CORPUS.md](PLAYABLE-CORPUS.md)'s unvisited exits a light
+level. As on a stage, where the wings are dark and things enter from them, new material should
+appear at the edge of the path you walked, in the dark, rather than as a badge on a tab. A relit
+room is new material arriving from the side.
+
+## The gesture: lingering marks a passage read, the menu changes it
+
+Pointing at a passage and staying there marks it read. That is the default. It costs nothing to
+build, because pie menus already measure dwell time per item
+([RESELECTION.md](../pie-stack-views/RESELECTION.md)) using the same timer that opens a menu after
+a pause. Today that number is used to predict the next item and then discarded. Here it records
+the verdict instead.
+
+Three rules keep this from being intrusive:
+
+1. **It can be turned off.** With the cursor's pen up ([READING-CURSORS.md](READING-CURSORS.md)),
+   you read without recording, as a Logo turtle moves without drawing.
+2. **One action undoes it.** That is the test in
+   [view-state-is-the-users](../../skills/design-sense/lenses/view-state-is-the-users.md): if you
+   can't get back to where you were in zero or one actions, the state isn't really yours.
+3. **Each cursor has its own threshold.** A skimming cursor should need longer before it marks
+   something read than a studying one.
+
+The menu is the existing room-editing menu. Most of the actions a reader needs are already verbs
+there, which suggests this belongs in the same vocabulary:
+
+| Action | Existing verb | New? |
 |---|---|---|
-| **gloom** | v. late 14c. *gloumen* "look sullen or displeased"; n. 1590s, Scottish, **"a sullen look."** Origin unknown — compare Norwegian dialectal *glome* "to stare somberly," Dutch *gluren* "to leer" | **A viewer's face.** A judgment, rendered as an expression |
-| **gloaming** | Old English *glōmung* ← *glōm* "twilight" ← related to *glōwan* "to glow," Proto-Germanic *\*glō-* | **A light level.** Literally the glow of sunset or sunrise |
-
-They are not the same word and etymologists explicitly decline to relate them; they converged by
-sound. And **the darkness sense of "gloom" is Milton's, first recorded in 1629** — layered on top
-of the sullen-face sense, after which English stopped hearing the face.
-
-So the language performed the `visited`-versus-`read` confusion four hundred years ago: *a
-verdict issued by a reader got reinterpreted as a property of the place.* Restoring the split
-costs nothing and buys a state the lattice was missing — **read, and judged not worth the wax**,
-which is distinct from `disputed` ("I disagree with this") and from `parked` ("later"). Gloom is
-"I looked, somberly, and that was that."
-
-The root is also a **dwell** word. *Glome*, to stare somberly. *Gluren*, to leer. Prolonged
-looking is inside the etymology of the term for the unlit state, in a design whose central
-gesture is *linger writes*. And Milton's own phrase for the result — **"darkness visible"** — is
-what a fog-of-war render actually is: not absence, but rendered absence.
-
-`verified: Etymonline s.v. gloom, gloaming; OED gloaming (< glóm, probably Germanic *glô-, "the
-glow of sunset or sunrise"). Etymonline states of gloom: "Not considered to be related to Old
-English glom 'twilight'." Darkness sense "first recorded 1629 in Milton's poetry." Gloaming fell
-from currency outside Yorkshire dialect, preserved in Scots, reintroduced by Burns after 1785.`
-
-**And the subsystem has a name for free: `MOOLG`** — `GLOOM` reversed, which lands in the
-family alongside moollm, mooco and MOOAM. The lighting and attention layer, named by reading its
-darkest state backwards.
-
-### The wings: dark rooms offstage, along the secondary axis
-
-The lit path you walked is one axis. **The rooms you did not enter hang off it perpendicular, in
-the gloaming** — visible as dark doorways rather than as absence, which is
-[`PLAYABLE-CORPUS.md`](PLAYABLE-CORPUS.md)'s unvisited exit given a light level.
-
-The staging is literal and worth borrowing whole: onstage is lit, the wings are dark, and **the
-wings are where things arrive from.** So new material entering a corpus should appear at the edge
-of the walked path in the gloaming, upstage of where you are, rather than as a badge on a tab.
-A relit room is something coming in from the wings.
-
-## The gesture: linger writes, the menu overrides
-
-**Pointing at something and lingering marks it read.** That is the whole default, and it is
-free because the instrumentation shipped decades ago — `RESELECTION.md` accumulates per-item
-dwell totals, and the pie menu's dwell-to-open timing is the same clock. Today that number
-is spent on predicting the next item and then thrown away. Spend it on the verdict instead.
-
-Three properties make the default safe rather than creepy:
-
-1. **It is a control, not a property.** Pen-up/pen-down from `READING-CURSORS.md` is the
-   privacy gate: a cursor with the pen up reads without recording. The turtle already
-   solved this.
-2. **It is reversible in one action**, which is the test
-   [view-state-is-the-users](../../skills/design-sense/lenses/view-state-is-the-users.md)
-   demands: zero or one action back to where you were, or the state isn't yours.
-3. **The threshold is per-cursor**, because a cursor carries its own model. A skimming
-   cursor should need longer to claim it read something than a studying one.
-
-And the menu is the one you already have. The adventure editing verbs *are* the read-state
-verbs, which is the evidence this layer belongs in the same vocabulary rather than a new one:
-
-| Don's gesture | Existing verb | New? |
-|---|---|---|
-| mark as read | linger (default) | the default is new; the dwell isn't |
-| mark as unread | — | **new: `RELIGHT`** |
-| mark needs-reading, priority 1/2/3 | `TINT` + pulse | ranking is new |
-| shrink and keep | `DIM` to a lower rung | existing |
+| mark as read | linger (default) | the default is new; the dwell timing isn't |
+| mark as unread | none | new: `RELIGHT` |
+| mark as needs reading, priority 1/2/3 | `TINT` plus pulse | ranking is new |
+| shrink and keep | `DIM` to a less detailed level | existing |
 | shrink and hide | `DOUSE` | existing |
 | expand and keep | `DIM` up, pinned | existing |
 | expand | `SPOTLIGHT` | existing |
-| summarize and fork to a new room, bidirectional | `FILL-OUT` + `KISS` | **new: `FORK`**, which is `FILL-OUT` into a fresh room plus a `KISS` back |
+| summarize into a new room, linked both ways | `FILL-OUT` + `KISS` | new: `FORK`, which writes a summary into a new room and links it back |
 
-`FORK` is the one worth building first, because it is the only verb on the list that
-*creates* rather than annotates, and because the bidirectional link is what keeps a forked
-thought from becoming an orphan — the failure mode of every note-taking app that offers
-"extract to new note."
+`FORK` should be built first. It is the only verb that creates something rather than marking it,
+and the link back keeps the new note from being lost, which is what happens to notes made with
+"extract to new note" in most note-taking apps.
 
-## Unread is a diff, not a flag
+## Unread is a change, not a flag
 
-The state that makes a thread readable twice is not *unread*; it is **changed since your
-verdict**. New comments arrive at particular places in a graph, and the thing a reader needs
-is not a notification count but a **relit room** in a map they already know.
+What lets you read a thread a second time isn't an "unread" flag. It is knowing what changed
+since you gave your verdict. New comments arrive at particular places in a thread, and what a
+reader needs is to see those places relit on a map they already know, not a notification count.
 
-The mechanism is already available: `READING-CURSORS.md` notes that a versioned corpus lets
-a stale cursor report what moved under it, which no bookmark can do. So:
+[READING-CURSORS.md](READING-CURSORS.md) already notes that a versioned collection lets an old
+reading position report what changed under it. So a verdict records the version it was given
+against:
 
 ```yaml
 verdict:
-  by: don                      # whose verdict — light has an author
+  by: don                      # whose verdict
   target: quora/agi-answer#haig-shahinian
   state: read
   at: 2026-09-16T11:04:00Z
-  corpus_version: 4f1c2ab      # what it looked like when I said so
+  corpus_version: 4f1c2ab      # the version I was reading when I said so
 ```
 
-A verdict is stale when `corpus_version` no longer matches. Stale plus `read` equals
-`unread-again`, and the renderer relights exactly that room and nothing else. You return to
-a map where the four places that changed are glowing and the two hundred you dealt with stay
-warm and quiet.
+A verdict is out of date when `corpus_version` no longer matches. Out of date plus `read` means
+`unread-again`, and the renderer relights that room and nothing else. You come back to a map where
+the four places that changed are lit and the two hundred you already dealt with stay as they were.
 
-This is the Quora failure inverted. Quora drops you a thousand miles from where you were
-with no record that you had ever been anywhere. The same corpus with verdicts on it opens
-with your own lighting rig intact and four rooms newly lit.
+Quora works the opposite way: come back to a long thread and it has lost your place, with no
+record that you read any of it. The same thread with verdicts opens with your own marks intact and
+four rooms newly lit.
 
-## Candles are objects, which is what makes them yours
+## Candles are objects
 
-A candle is not a pixel, a colour, or a CSS class. It is **an object in the room, with a
-file, an author, and a diff** — which is what makes the whole layer addressable, shareable,
-and arguable instead of being per-browser telemetry.
+A candle is not a pixel, a colour or a CSS class. It is an object in the room, with a file, an
+author and a history in git. That is what lets it be linked to, shared and argued about, instead
+of being telemetry stored in one browser.
 
 ```yaml
 candle:
-  color: purple                # per the existing convention: an open question
-  author: don                  # human-authored
-  reason: "Haig's closure argument — does autopoiesis answer this?"
+  color: purple                # an open question
+  author: don                  # a person, not a model
+  reason: "Does this answer the objection in the comment above?"
   lit: 2026-09-19
-  lit_from: bonnie/three-locks # provenance: whose flame this came off. DIRECTED, once, at birth
-  kissed:                      # UNDIRECTED, repeatable: toasts. Weight, not count
+  lit_from: bonnie/three-locks # whose candle this was lit from: directed, recorded once
+  kissed:                      # candles touched later: undirected, repeatable
     - {with: bonnie/oedipus-aliasing, on: 2026-09-19}
     - {with: alan/tinkertoy-cora, on: 2026-09-21}
-  height: 0.62                 # DERIVED from accumulated dwell. Not declared
-  guttering: false             # true when the verdict has gone stale
-  scent: korz/dispatch         # crosses walls; see below
+  height: 0.62                 # computed from accumulated dwell time, not set by hand
+  guttering: false             # true when the verdict is out of date
+  scent: korz/dispatch         # topic tag that reaches neighbouring rooms; see below
 ```
 
-Two edges, and they are different claims: `lit_from` says *I came here because of you*, `kissed` says
-*we are both here and we agree*. The second is repeatable with the same person on purpose — that
-repetition is the signal, and it is [why the kiss is a toast](#the-kiss-is-a-toast-and-it-is-a-different-edge-from-the-lighting).
+The two links mean different things. `lit_from` says "I came here because of you". `kissed` says
+"we're both here and we agree". The second can be repeated with the same person, and the
+repetition is the signal; see [the toast](#touching-two-lit-candles-is-a-toast).
 
-### The height is the whole argument for candles
+### Height
 
-A torch has one bit and a radius. **A candle is an integrator.** It starts tall, it burns down,
-and its height *is* elapsed attention — so the display and the datum are the same object, and
-nobody has to store a counter or decide on a decay curve. The earlier torch record declared
-`lifetime: 90d` and `flicker: 0.2` because a torch cannot record its own history. A candle does
-not need either field: **it got shorter by being attended to.**
+A candle starts tall and burns down, so its height shows how much time you spent there. The display
+and the data are the same thing, and nothing needs a separate counter or a chosen decay curve. A
+torch can't record its own history, so a torch-based record would need fields like a lifetime and
+a flicker rate. A candle doesn't.
 
-Which makes several states physical rather than numeric:
+This makes several states visible:
 
 | Candle | State | Replaces |
 |---|---|---|
-| Tall, fresh taper | Just marked, little time spent | — |
-| Burned to a stub | Long dwell; this room cost you something | a dwell total nobody displays |
-| **Guttering** | The verdict is going stale — `corpus_version` drifting | `lifetime: 90d`, a timestamp you must compute against |
-| **Blown out** | Explicit dismissal | `DOUSE`, which currently conflates this with decay |
-| **Burned all the way down** | Decayed by neglect, honestly | the flattering version, where 2019's careful reading still glows |
-| **Relit stub** | `unread-again`, and it burns shorter than a fresh one | `RELIGHT`, now with the cost visible |
+| Tall | Just marked, little time spent | |
+| Burned to a stub | Long dwell; this passage took effort | a dwell total nobody displays |
+| Guttering | The verdict is going out of date: `corpus_version` has moved | a timestamp you have to compare |
+| Blown out | Dismissed on purpose | `DOUSE`, which currently covers both this and decay |
+| Burned all the way down | Faded through neglect | a careful reading from years ago still shown as current |
+| Relit stub | `unread-again`, burning shorter than a fresh candle | `RELIGHT`, with the cost shown |
 
-Blown out versus burned down is a distinction the verb set was missing: **"I am done with this"
-and "I have forgotten this" are different verdicts**, and one of them is an act.
+Blown out and burned down are different verdicts: "I'm done with this" and "I've forgotten this".
+Only the first is something you did.
 
-### Wax accumulates, which gives you the long view for free
+### Wax builds up
 
-Enough visits and the leftovers pile up — stubs, pools, a drift of wax. Nobody computes that
-view; it is the residue of the marks themselves. A room with a shrine in it is a room you keep
-coming back to, legible at a glance, and **coloured wax pools mix**, so a passage read many ways
-by many readers marbles. Disagreement rendered as a material rather than as a conflict marker.
+After many visits the leftovers accumulate: stubs and pools of wax. That gives a long-term view
+nobody had to compute. A room with a lot of wax is one you keep coming back to. Coloured wax pools
+mix, so a passage many readers marked in different ways shows mixed colours, which displays
+disagreement without a conflict marker.
 
-Soot does the same thing upward. Smoke rises, so trails aggregate into the ladder — and long
-attention stains the ceiling, which is an aggregate nobody had to aggregate.
+Soot does the same upward. Smoke rises, so long attention also shows on the less detailed levels
+above it, like a stained ceiling.
 
-### The entry candle stays lit while you dive, which makes the trail a stack
+### The trail stays lit as you go deeper
 
-Light a candle at the top-level entry and it keeps burning as you descend, so the trail of
-coloured candles down through a corpus is a tree with **durations at every level**. Which is
-exactly the purpose-bound stack from
-[`../korz/korz-prime/examples/purpose-dimension.md`](../korz/korz-prime/examples/purpose-dimension.md):
-not merely how you got here, but what each level was *for* and what it cost. The candle tree is
-that trace, rendered, and it is the thing an automatic inverter would need in order to run the
-descent backwards.
+A candle lit at the top of a document keeps burning as you go into its sections, so the candles
+down through a collection form a tree with a duration at each level. This is the purpose stack
+from [../korz/korz-prime/examples/purpose-dimension.md](../korz/korz-prime/examples/purpose-dimension.md):
+not just how you got here, but what each step was for and how long it took. It is also what
+you'd need to retrace the path backwards.
 
-### Grey Walter built this in 1949, with an actual candle, and it was the evidence
+### Grey Walter did this in 1949 with real candles
 
-Not an analogy. **Walter mounted lit candles on the backs of his tortoises and photographed them
-in the dark on long exposures, so that each robot's path through the room drew itself as a streak
-of light.** Taken at his house, late 1949 or early 1950, in the same work Alan Kay cites as *"the
-original turtle guy."*
+[W. Grey Walter](https://en.wikipedia.org/wiki/William_Grey_Walter) built small light-seeking
+robots he called tortoises. He mounted lit candles on their backs and photographed them in the
+dark with long exposures, so each robot's path drew itself as a line of light. The photographs
+were taken at his house around late 1949 or early 1950. Alan Kay calls Walter
+["the original turtle guy"](https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/alan-kay/sources/2026-09-19-grey-walter-minsky-essay).
 
-Four properties of those photographs are four sections of this document, arrived at independently
-and better:
+The photographs match four parts of this design:
 
 | The photograph | This design |
 |---|---|
-| Path drawn by a carried candle, integrated over time | The trail, and height as elapsed attention |
-| **Two** tortoises in one frame, Elsie crossing Elmer's track | Many users' candles in one view |
-| Headlamp trace and candle trace distinguishable in the same image | Two channels, one render — cursor versus verdict |
-| The photocell had to be **shielded from its own candle** | See below. This is the one we would have shipped wrong |
+| The path drawn by a carried candle over time | The trail, and height as time spent |
+| Two tortoises in one frame, one crossing the other's track | Several readers' candles in one view |
+| The headlamp trace and the candle trace both visible in one image | Cursor and verdict shown together |
+| The light sensor had to be shielded from the robot's own candle | See below |
 
-**The trail was the testimony, and that is why the photographs still matter.** Holland went to the
-Burden Neurological Institute archives decades later to establish that the behaviour described in
-Walter's papers was actually produced by the machines rather than idealised in prose — and the
-candle traces are what settled it. A rendered path was the verification record, which is the whole
-argument of
-[VIEWS-AS-TESTIMONY](../pie-stack-views/VIEWS-AS-TESTIMONY.md)
-handed over by a neurophysiologist who was not making that argument.
+Decades later Owen Holland went through the Burden Neurological Institute archives to check
+whether the robots really behaved as Walter's papers described, and the candle photographs were
+part of the evidence. A drawn path served as the record, which is the argument of
+[VIEWS-AS-TESTIMONY](../pie-stack-views/VIEWS-AS-TESTIMONY.md).
 
-And the shielding is a design constraint, not a footnote. The tortoise steered by a photocell
-seeking light while carrying a light, so without a metal screen behind the sensor **the instrument
-that recorded its attention would have captured it** — the machine chasing the mark it had just
-made. Every attention overlay has this bug available: dwell that marks a place, where the mark
-itself attracts the next dwell, and the reader orbits their own candle. *Your own trail must be
-invisible to your own sensor.* One of the photographs shows the screen.
+The shielding matters for this design. The tortoise steered toward light while carrying a light,
+so without a metal screen behind its sensor it would have followed its own candle. Any attention
+overlay can have the same bug: a mark left by dwelling attracts more dwelling, and the reader
+circles their own marks. A reader's own trail must not feed back into what draws their attention.
+One of the photographs shows the screen.
 
-`verified: Holland, "The first biologically inspired robots," Robotica 21(4), 2003 — time-exposure
-photographs from the BNI archives, "tortoises carrying candles trace out their trajectories,"
-taken at Grey Walter's house probably late 1949 or early 1950, with the photocell shield visible
-in one. Walter's own account of Machina speculatrix opens with the Mock Turtle's "we called him
-Tortoise because he taught us."`
+Source: Owen Holland, ["The first biologically inspired robots"](https://cse-robotics.engr.tamu.edu/dshell/cs689/papers/holland02first.pdf),
+*Robotica* 21(4), 2003: time-exposure photographs from the institute's archives in which
+"tortoises carrying candles trace out their trajectories", taken at Walter's house, probably late
+1949 or early 1950, with the sensor shield visible in one.
 
-### Scent is the channel the torch never had
+### Scent reaches the next room
 
-A candle's scent **crosses walls**, which is the one property no lighting model gives you: a
-low-resolution, directional, ambient signal that something is burning nearby, without a badge and
-without naming it. That is the Sims advertisement broadcast as a gradient field
-([sims-advertisements](../korz/korz-prime/examples/sims-advertisements.md)), and it is what
-fog-of-war adjacency actually needs — you should be able to smell activity in the next room
-before you can see it.
+A candle's scent passes through walls. That gives the overlay something lighting can't: a vague,
+directional signal that something is happening nearby, without a badge and without saying what.
+It works like the advertisements in The Sims, where objects broadcast what needs they satisfy to
+characters nearby
+([sims-advertisements](../korz/korz-prime/examples/sims-advertisements.md)). You should be able to
+tell there's activity in the next room before you can see it.
 
-Scent also carries the semantic tag, which is why the field above is a path rather than a mood:
-what is burning next door is `korz/dispatch`, and that is how you decide whether to walk over.
+The scent also carries a topic tag, which is why the field in the record above is a path:
+`korz/dispatch` tells you what's going on next door, so you can decide whether to go and look.
 
-### Lighting one candle from another is a citation, and the gesture already exists
+### Lighting one candle from another is a citation
 
-This is the property with the most leverage and it is not in any existing doc. **You light your
-candle from somebody else's flame**, and that records an edge: who you got it from. Paschal
-candles, Olympic torches, vigils — the gesture is universally legible and it produces a
-provenance graph as a side effect of a thing people already do.
+You can light your candle from someone else's, and that records who you got it from. The gesture
+is familiar from vigils and torch relays, and it builds a record of sources as a side effect.
 
-Which is [k-line activation](../../skills/design-sense/lenses/k-line-activation.md) as a physical
-act, and it means "I read this because Bonnie's candle was burning here" is recorded by the
-reading rather than reconstructed afterward. `lit_from` is one field and it buys the whole
-citation layer.
+This is [k-line activation](../../skills/design-sense/lenses/k-line-activation.md) as a physical
+act: "I read this because Bonnie's candle was burning here" is recorded when it happens instead of
+being reconstructed later. `lit_from` is one field and it provides the whole citation layer.
 
-**And Jefferson already wrote the argument for why this is free.** In the 1813 letter to Isaac
-McPherson that is the founding American text on whether ideas can be owned, he reached for exactly
-this gesture:
+Thomas Jefferson used the same image in his
+[letter to Isaac McPherson of 13 August 1813](https://press-pubs.uchicago.edu/founders/documents/a1_8_8s12.html),
+on whether ideas can be owned:
 
 > He who receives an idea from me, receives instruction himself without lessening mine; as he who
 > lights his taper at mine, receives light without darkening me.
 
-`verified: Thomas Jefferson to Isaac McPherson, 13 August 1813.` Non-rivalrous transfer is the
-property that makes a citation graph costless to build: **the edge is recorded and the source loses
-nothing**, which is why this gesture can be the primitive and a checkout or a lock cannot.
+Because the source loses nothing, the citation costs nothing to make, which is why lighting can be
+the basic operation where a checkout or a lock couldn't.
 
-### The kiss is a toast, and it is a different edge from the lighting
+### Touching two lit candles is a toast
 
-Don's move, and it splits the mechanism in two. Two burning candles touched together is **not** the
-same act as lighting a new one from an old one, and taking the difference seriously gives two edge
-types that were about to get conflated into one field:
+Touching two burning candles together is a different act from lighting a new one from an old one,
+and it gives a second kind of link:
 
 | | `lit_from` | `kissed` |
 |---|---|---|
-| Gesture | new wick into an existing flame | two lit candles touched, wick to wick |
-| Direction | **directed** — I took fire from you | **undirected** — neither is the source |
-| When | once, at the candle's birth | **repeatable**, any time, as often as you like |
-| Claim | *derivation* — I came here because of you | **concurrence** — we are both here, and we agree |
-| Graph it builds | a citation tree | a **dense weighted co-attention mesh** |
-| Analogue | Jefferson's taper | **clinking glasses** |
+| Gesture | a new wick held to a burning one | two burning wicks touched |
+| Direction | directed: I took the flame from you | undirected: neither is the source |
+| When | once, when the candle is lit | any time, as often as you like |
+| Meaning | I came here because of you | we're both here, and we agree |
+| What it builds | a citation tree | a weighted network of shared attention |
+| Comparable to | Jefferson's taper | clinking glasses |
 
-**The kiss gesture IS a toast.**
-A toast is mutual, symmetric, consumes nothing, and is *worth repeating with the same person* — that
-last property is what a citation edge cannot express and what agreement actually needs. Drinking
-cultures that insist on eye contact during the clink have the same intuition: the ritual is not about
-the glasses, it is about the confirmed mutuality, and the confirmation is the content.
+A toast is mutual, costs nothing, and is worth repeating with the same person. A citation link
+can't express that last property, and agreement needs it. So two people who keep meeting in the
+same rooms and touching candles build up a link with weight, not just a count: a record of
+repeated shared attention, which a recommender usually has to infer from behaviour without asking.
+Here the readers state it on purpose.
 
-So two people who keep meeting in the same rooms and toasting accumulate **edge weight**, not edge
-count — a record of repeated co-attention which is precisely the signal a recommender normally has to
-infer from behaviour behind your back. Here the users are stating it, deliberately, with a gesture
-they already understand.
+### Build-up has a limit
 
-### Accumulation has a hard limit, and a bridge in Paris is the proof
+People leave padlocks on bridge railings to mark a commitment
+([love locks](https://en.wikipedia.org/wiki/Love_lock)). On the
+[Pont des Arts](https://en.wikipedia.org/wiki/Pont_des_Arts) in Paris, part of the parapet
+collapsed under their weight in June 2014, and from 1 June 2015 the city cut them all off, by then
+about 45 tons of locks. The gesture was voluntary and meaningful, and it damaged what it was
+attached to.
 
-Don's analogy is **love locks** — padlocks left on bridge railings to proclaim a commitment — and it
-is the right analogy including the part that hurts.
+Anything that only accumulates has this problem, including [wax](#wax-builds-up). Wax provides
+the long-term view and it is also weight. So the limit goes in the design from the start:
 
-**In June 2014 a section of the Pont des Arts parapet collapsed under the weight of the locks, and in
-June 2015 Paris removed them: roughly forty-five tons of hardware.** The gesture was legible,
-voluntary, meaningful, and it destroyed the thing it was attached to.
+- **Show totals, not every item.** A room shows how deep the wax is, not ten thousand stubs. Each
+  candle stays addressable, but the view doesn't draw them all.
+- **Old wax settles.** Over time it merges and loses the identity of individual candles while
+  keeping the depth.
+- **The count is never a score.** A candle count would be a streak, like Duolingo's, and a streak
+  measures compliance, not understanding.
 
-That is the failure mode of every accumulate-forever affordance, and this document has already
-specified one: [wax accumulates](#wax-accumulates-which-gives-you-the-long-view-for-free). Wax is
-load-bearing for the long view and it is also **weight on a railing**. So the limit belongs in the
-spec rather than in a retrospective:
+### Flame spreads through doors
 
-- **Aggregate rather than enumerate.** A room renders *depth of wax*, not ten thousand individual
-  stubs. The individual candle stays addressable; the view does not attempt to draw all of them.
-- **Wax is subject to entropy on purpose.** Old wax settles, merges, and loses per-candle identity
-  while preserving the depth. Forgetting is a feature that keeps the parapet up.
-- **Never make the count the score.** Already stated above — a count is a streak, a streak is
-  Duolingo — and the bridge is why it is also a structural hazard rather than only a motivational
-  one.
+If flame passes between candles, it passes between rooms, through doors: air and fire move
+through an open door and stop at a closed one. The graph of rooms then carries attention as well
+as navigation:
 
-The honest version of the padlock comparison is therefore: **yes, and Paris had to cut them off with
-angle grinders.** Design the grinder in from the start and call it decay.
+- **A door's state is a physical setting, not a permission.** Open, ajar, closed or sealed sets
+  how much passes through. The dark `gloaming` and `gloom` rooms are what low flow looks like.
+- **A closed door is a firebreak, which is the privacy model.** Private by default and shared on
+  purpose becomes the same mechanism as containment. Attention can't leak through a wall you
+  didn't open, and you can see which doors you opened.
+- **The fuel is unread material.** New material arrives at particular places in the graph, which
+  is what [unread as a change](#unread-is-a-change-not-a-flag) computes. A room with new changes
+  catches easily; a room you've fully read won't burn again until something changes there.
 
-### Fire inhabits a graph of rooms, and doors are its conductance
+That makes the model the [forest-fire model](https://en.wikipedia.org/wiki/Forest-fire_model), a
+cellular automaton whose behaviour is well studied: fuel regrows, fire spreads to neighbouring
+cells that have fuel, burned cells don't reignite, and the system stays near a critical point with
+occasional large spreads. That's a fair description of how attention moves through a collection:
+mostly local, sometimes sweeping a whole region. It's cheap to simulate, and this repository
+already covers the family ([case-cellular-automata](../korz/case-cellular-automata.md)).
 
-The consequence Don drew that the rest of the document had not: if flame passes between candles, then
-**flame passes between rooms**, and it does so through the openings — air and fire move through an
-open door and stop at a closed one. Which means the room graph is not just navigation. It is the
-**conduction network of the attention field**, and three things fall out at once:
+In the model's other regime, fire burns everything: all lit, nothing dark, nothing left to read
+from the contrast, like marking everything read. Two limits prevent this, both already in the
+design: fuel regrows only where something changed, so an unchanged collection stops burning; and
+doors start closed, so a spread needs consent to cross into another space.
 
-- **A door's state is a physical parameter, not a permission flag.** Open, ajar, closed, sealed —
-  a conductance, and the gloaming/gloom states in
-  [the wings](#the-wings-dark-rooms-offstage-along-the-secondary-axis) become what the field looks
-  like at low conduction rather than a separate mechanism.
-- **A closed door is a firebreak, and that is the privacy model stated in physics.** The scoping
-  warning above — private by default, sharing an explicit act — stops being policy bolted onto a
-  visual and becomes the same mechanism as containment. **You cannot leak attention through a wall
-  you did not open**, and the user can see which doors they opened.
-- **This is a reaction-diffusion system with fuel**, which is Don's framing and the correct one:
-  consumption and production, not just spread. Attention burns something. **The fuel is the unread**
-  — new material, arriving at particular locations in the graph, which is exactly what
-  [unread-as-a-diff](#unread-is-a-diff-not-a-flag) already computes. A room with fresh diffs is dry
-  tinder; a room you have fully read is burnt over and will not carry flame again until something
-  changes there.
+Open question: can a candle be relit from the wax of someone who has left, as a memorial, or is a
+flame that went out final? This is the same question as whether a reader's trail survives when
+the reader is gone, and it should be decided together with the memorial case below.
 
-**Which means the model is the forest-fire cellular automaton, and that is good news** because its
-dynamics are known rather than speculative: fuel regrows, ignition spreads to adjacent loaded cells,
-burnt cells resist, and the system sits near criticality with occasional large cascades. That is a
-recognisable and *desirable* description of how attention actually moves through a corpus — mostly
-local, occasionally a front that sweeps a whole region. Cheap to simulate, and this repo already
-studies the family ([case-cellular-automata](../korz/case-cellular-automata.md), and CAM6 for the
-interactive version).
+### Memorial candles
 
-The danger is the same model's other regime. **Unchecked fire burns the corpus flat** — everything
-lit, nothing dark, no gradient left to read, which is the visual equivalent of marking all as read.
-Two dampers, both already present for other reasons: **fuel regenerates only where something actually
-changed**, so a static corpus stops burning; and **doors default closed**, so cascades need consent to
-cross a membrane.
+A candle lit for a person is the oldest way of marking attention, and the archive this design
+serves includes many people who can no longer light their own: Marvin Minsky, Seymour Papert,
+Lynn Conway, Hugh Daniel, Tom Lord. A candle in such a person's room, with an author, a reason and
+a date, is exactly the verdict record this page specifies. It is also the one case where showing
+the total across all readers is clearly right.
 
-`open: whether a candle can be relit from the wax of someone who has left the room — memorial`
-`re-ignition — or whether a departed flame is final. This is the same question as whether`
-`transmigration preserves the trail, and it wants deciding with the memorial case, not separately.`
+The risk needs stating once. The [annotation history in the webtop README](README.md#earlier-annotation-layers)
+shows that the layers public by default closed and the one with private and group scopes is still
+running. Candles are vivid, which makes a leak worse. So: private by default, sharing on purpose,
+and totals anonymous unless someone signs on purpose.
 
-### The memorial case is not a metaphor
+### What follows from candles being objects
 
-A candle lit for a person is the oldest attention-marking technology there is, and this archive is
-full of people who cannot light their own: Minsky, Papert, Lynn Conway, Hugh Daniel, Thomas Lord.
-A votive candle in a dead person's room, with an author and a reason and a date, is **exactly the
-verdict record this document specifies** — and it is the one case where the aggregate view across
-all readers is unambiguously the right thing to render.
+**Light shows who made it.** The overlay can be written by people or produced by a simulation or
+model. Because a candle has an `author`, a model's guess about what deserves attention and a
+person's deliberate mark can be told apart at a glance. An unsigned light is a recommendation
+engine.
 
-Which is also where the danger lives, so state it once: the annotation graveyard in the
-[webtop README](README.md) says the three public-by-default layers died and the one with private
-and group scopes is still running. **Candles are vivid, and vividness makes a leak worse.**
-Private by default, sharing an explicit act, aggregate views anonymous unless signed on purpose.
-And the anti-prosthetic shape to refuse by name: a candle count is a streak, a streak is
-Duolingo, and a streak measures compliance rather than understanding.
+**Lights can be published.** A set of candles with authors is a statement of how someone read
+something ([VIEWS-AS-TESTIMONY.md](../pie-stack-views/VIEWS-AS-TESTIMONY.md)), so "here is how I
+read this thread" can be shared. Two readers' sets can be diffed, which settles more than either
+restating their position.
 
-Four consequences fall out of "the candle is an object" and each one closes a hole in an existing
-doc:
+**Candles burn down on purpose.** A light that never dims misreports what you understand now: you
+read something carefully in 2019 and couldn't explain it today. Fading keeps the overlay accurate,
+the same discipline
+[reasoning-is-not-science](../../skills/design-sense/lenses/reasoning-is-not-science.md) asks
+for: a record you can't quietly lose, including when it counts against you. Fading is chosen per
+verdict, and `understood` should fade faster than `read`, because it claims more.
 
-**Light carries provenance.** Don said the overlay should be both human-authored *and*
-simulation- or model-expressed. If a candle has an `author`, then a model's guess about what
-deserves attention and a person's deliberate mark are **distinguishable at a glance**, which
-is the difference between a prosthetic and a slot machine. An unsigned light is a
-recommendation engine.
+**A convention makes a trail readable.** Minecraft players light caves by putting torches on the
+right-hand wall going in, so on the way back the torches are on the left and you can tell which way
+is out. A mark that shows direction is more useful than a mark that shows intensity. A `moor`
+already records where you started from, and the candle should show it too. Wax drips down, so a
+lopsided pool records which way you were facing.
 
-**Lights can be published.** A lighting rig with authors is testimony
-([VIEWS-AS-TESTIMONY.md](../pie-stack-views/VIEWS-AS-TESTIMONY.md)), so "here is how I read
-this thread" becomes a shareable artifact — and two readers' rigs can be diffed, which is a
-better argument than either of them restating their position.
+## From dark to colour
 
-**Candles burn down, and that is a feature.** A light that never dims lies about your current
-understanding: you read that carefully in 2019 and you could not explain it today. Lifetimes
-make the overlay report the truth rather than the flattering version, which is the same
-discipline
-[reasoning-is-not-science](../../skills/design-sense/lenses/reasoning-is-not-science.md)
-asks for — the grade recorded where you can't quietly lose it, including against yourself.
-Decay is opt-in per verdict; `understood` should decay faster than `read`, because it claims
-more.
-
-**A convention makes a breadcrumb readable.** Minecraft's torch practice is not "place light
-where interesting" — it is *torches on the right wall going in*, so the asymmetry tells you
-which way is out. That is the whole reason the habit works in a branching cave, and it is
-the lesson for the overlay: a mark that encodes direction beats a mark that encodes
-intensity. `moor` already knows where you cast off from; the candle should show it — and a
-candle carries the convention better than a torch does, because wax drips *down* and a lopsided
-pool records which way you were facing when you stood there.
-
-## The coloring book is the progression, not the metaphor
-
-Don's arrival sequence — dark and monochrome, then lit, then coloured, then animated — is a
-render of the verdict lattice, and the point is that **the colours are the reader's
-expression rather than a completion percentage**:
+The overlay moves from dark and monochrome, to lit, to coloured, to animated. That sequence is a
+way of drawing the verdicts, and the colours are the reader's choices, not a completion
+percentage:
 
 ```text
 gloaming  →  seen  →  read  →  understood  →  annotated  →  forked
-twilight     cold     warm     saturated     tinted        connected
+twilight     cold     warm     saturated     tinted        linked
 ```
 
-Paint-by-numbers would mean the system chooses the colours and you fill them in. A colouring
-book means the palette and the placement are yours, which is why `TINT` takes a `reason`.
-The physical instance already exists and is already documented: the De Pijp ride where the
-bike is the crayon and a completed district fills in
-([ebike ride gestures](https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ebike-safari/design/sources/ride-gestures-2026-09.md)),
-whose inverse is OpenStrollMap's `gloom` — the streets you have not ridden, a property of a
-reader and not of a city
-([OPENSTROLLMAP.md](OPENSTROLLMAP.md)).
+In paint-by-numbers the system picks the colours and you fill them in. In a colouring book the
+colours and where they go are yours, which is why `TINT` takes a `reason`. A physical version
+exists: a bike ride through De Pijp in Amsterdam where the route colours in the streets and a
+finished district fills in
+([ebike ride gestures](https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ebike-safari/design/sources/ride-gestures-2026-09.md)).
+The reverse is OpenStrollMap's `gloom`, the streets you haven't ridden, which belongs to a reader
+and not to the city ([OPENSTROLLMAP.md](OPENSTROLLMAP.md)).
 
 ## What to build first
 
-1. **The verdict record** — the YAML above, in `CURSOR-STORAGE.md`'s format, with
-   `corpus_version` so staleness is computable. Nothing renders yet; the data model is the
-   whole first step, and it is small.
-2. **Linger writes `read`**, pen-up respected. The dwell accumulator exists; wire its output
-   to a verdict instead of to a prediction. (The Svelte `PieMenu` port still has dwell
-   timing unrestored — that is the blocking dependency, noted in the pie-stack-views README.)
-3. **`RELIGHT` on stale-plus-read**, rendered as a relit room on a map you already know.
-   This is the feature that makes a thread readable twice and it is the one Quora's
-   absence of it produced a whole recap shelf to work around.
-4. `FORK`, with the back-link. Then ranking, then decay.
+1. **The verdict record:** the YAML above, in [CURSOR-STORAGE.md](CURSOR-STORAGE.md)'s format,
+   with `corpus_version` so it can tell when it's out of date. Nothing is drawn yet; the data model
+   is the first step, and it's small.
+2. **Lingering writes `read`**, unless the pen is up. The dwell timer exists; send its output to a
+   verdict instead of a prediction. The Svelte `PieMenu` port hasn't restored dwell timing yet,
+   which blocks this (noted in the pie-stack-views README).
+3. **`RELIGHT` on out-of-date plus read**, drawn as a relit room on a map you already know. This is
+   what makes a thread readable a second time.
+4. `FORK`, with the link back. Then ranking, then fading.
 
-**See also:** [READING-CURSORS.md](READING-CURSORS.md) — the reader this state belongs to ·
-[../../skills/mind-mirror/HALLS-AND-ROOMS.md](../../skills/mind-mirror/HALLS-AND-ROOMS.md)
-— the lights it modulates ·
-[../../skills/design-sense/lenses/view-state-is-the-users.md](../../skills/design-sense/lenses/view-state-is-the-users.md)
-— the lens that says losing this is a data-loss bug ·
-[PLAYABLE-CORPUS.md](PLAYABLE-CORPUS.md) — the unvisited exit as the honest statement that
-there is more
+**See also:** [READING-CURSORS.md](READING-CURSORS.md), the reader these verdicts belong to ·
+[../../skills/mind-mirror/HALLS-AND-ROOMS.md](../../skills/mind-mirror/HALLS-AND-ROOMS.md), the
+lights they change ·
+[../../skills/design-sense/lenses/view-state-is-the-users.md](../../skills/design-sense/lenses/view-state-is-the-users.md),
+which treats losing this state as data loss ·
+[PLAYABLE-CORPUS.md](PLAYABLE-CORPUS.md), where unvisited exits show there is more
 
 ↑ [webtop hub](README.md)
