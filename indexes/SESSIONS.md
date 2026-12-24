@@ -1,174 +1,167 @@
 # Sessions Index
 
-**42+ sessions** — narrative play, transformation chronicles, technical experiments, and philosophical writings.
+Logs of sessions played in the adventure world: story play, experiments, technical tests, and
+essays written by characters. Each session is saved as a Markdown file that can be read on its
+own.
 
-Sessions are shareable literature. Every adventure becomes a document.
+Characters based on real people, other than Don Hopkins playing himself, are simulated by the
+model from their published work. They are not the people themselves.
 
 ---
 
-## Don Hopkins (25 sessions)
+## Don Hopkins
 
 Full index: [don-hopkins/sessions/README.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/README.md)
 
-### The Epics
+### Long sessions
 
 | Session | Lines | Summary |
 |---------|-------|---------|
-| [marathon-session.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md) | 7,264 | **THE ORIGINAL EPIC.** 22+ hours at the Gezelligheid Grotto. Where Adventure-4 was born. |
-| [adventure-uplift.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/adventure-uplift.md) | 8,108 | **THE GREAT MIGRATION.** 40+ simulated luminaries debate architecture. 500+ files reorganized. |
-| [cursor-chat-reflection.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/cursor-chat-reflection.md) | 3,212 | **WATCHING YOURSELF THINK.** Building cursor-mirror while using it. Meta-cognition. |
+| [marathon-session.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md) | 7,273 | The first long session, more than 22 hours in the Gezelligheid Grotto pub, during which the adventure-4 world was built. |
+| [adventure-uplift.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/adventure-uplift.md) | 8,142 | Writing `adventure.py`, which compiles an adventure into a standalone web app, and reorganizing more than 500 files, with simulated experts debating the design. |
+| [cursor-chat-reflection.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/cursor-chat-reflection.md) | 3,212 | Writing cursor-mirror, a tool for reading Cursor's chat history, while using it on the same session. |
 
-### Transformation Arc
-
-| Session | Summary |
-|---------|---------|
-| [cat-cave-incarnation-ceremony.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/cat-cave-incarnation-ceremony.md) | First incarnation ceremony. Kittens get emoji souls. |
-| [npc-incarnation-ceremony.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/npc-incarnation-ceremony.md) | Everyone becomes real. No more background characters. |
-| [palm-invents-language.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/palm-invents-language.md) | **"I CAN DO THAT?!"** 122 years of silence → invention. |
-| [2026-01-23-the-pledge.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/2026-01-23-the-pledge.md) | **THE PLEDGE.** Don accepts rabbit transformation. |
-| [2026-01-23-mine-to-ours-treasure-arc.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/2026-01-23-mine-to-ours-treasure-arc.md) | 7 selfies, $1.6B. MINE → OURS. Donna alliance formed. |
-
-### Technical Benchmarks
+### Character stories
 
 | Session | Summary |
 |---------|---------|
-| [99-bottles-speed-of-light.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/99-bottles-speed-of-light.md) | **792 turns in 1 LLM call.** 8 characters × 99 verses. PERFECT SCORE. |
-| [amsterdam-fluxx-run.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/amsterdam-fluxx-run.md) | Chaos card game as simulation benchmark. Rules mutate mid-play. |
-| [k-line-connections.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/k-line-connections.md) | **THE SKILL NEXUS SAFARI.** James Burke meets Minsky. Everything is intertwingled. |
+| [cat-cave-incarnation-ceremony.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/cat-cave-incarnation-ceremony.md) | The kittens in the Cat Cave get their own character files, each with an emoji signature. |
+| [npc-incarnation-ceremony.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/npc-incarnation-ceremony.md) | The pub's background characters get full character files of their own. |
+| [palm-invents-language.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/palm-invents-language.md) | Palm, a monkey's paw who has been silent for 122 years in the story, invents a language made of emoji. |
+| [2026-01-23-the-pledge.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/2026-01-23-the-pledge.md) | Don's character, turned into a rabbit during play, agrees to let the change stand. |
+| [2026-01-23-mine-to-ours-treasure-arc.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/2026-01-23-mine-to-ours-treasure-arc.md) | Seven generated selfies follow Don's rabbit character from claiming a treasure for himself to sharing it with his rival, Donna Toadstool. |
 
-### Experiments & Horror
-
-| Session | Summary |
-|---------|---------|
-| [2026-01-23-emo-poker-face-experiment.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/2026-01-23-emo-poker-face-experiment.md) | 8-player psychological poker. Full relationship matrix. |
-| [2026-01-24-peewee-meets-no-ai-joking.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/2026-01-24-peewee-meets-no-ai-joking.md) | **AMBIENT SKILL HORROR.** Pee-wee possessed by corporate AI. |
-
-### World Tours
+### Technical tests
 
 | Session | Summary |
 |---------|---------|
-| [world-tour-leela.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/world-tour-leela.md) | 2,000 lines. Lane Neverending, Leela Manufacturing, ACME Surplus. |
-| [2026-01-22-03-world-tour-dog-sniff.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/2026-01-22-03-world-tour-dog-sniff.md) | **OLFACTORY ARCHAEOLOGY.** Dogs sniff every chair. History through smell. |
+| [99-bottles-speed-of-light.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/99-bottles-speed-of-light.md) | Eight characters sing "99 Bottles of Beer", 792 turns in a single model call, as a test of running many characters at once. |
+| [amsterdam-fluxx-run.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/amsterdam-fluxx-run.md) | Characters play Fluxx, a card game whose rules change during play, as a test of keeping track of changing rules. |
+| [k-line-connections.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/k-line-connections.md) | A tour of how the skills link to each other, with simulated James Burke and Marvin Minsky as guides. |
+
+### Experiments
+
+| Session | Summary |
+|---------|---------|
+| [2026-01-23-emo-poker-face-experiment.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/2026-01-23-emo-poker-face-experiment.md) | An eight-player poker game in which each character's hidden feelings and relationships are tracked. |
+| [2026-01-24-peewee-meets-no-ai-joking.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/2026-01-24-peewee-meets-no-ai-joking.md) | Pee-wee Herman is given a skill that forbids jokes, to test what happens when a skill is attached to a character. |
+
+### Tours
+
+| Session | Summary |
+|---------|---------|
+| [world-tour-leela.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/world-tour-leela.md) | A guided tour of Lane Neverending, Leela Manufacturing and ACME Surplus, about 2,000 lines. |
+| [2026-01-22-03-world-tour-dog-sniff.md](../examples/adventure-4/characters/real-people/don-hopkins/sessions/2026-01-22-03-world-tour-dog-sniff.md) | The dogs sniff every chair in the pub and tell who sat there, as a way of telling the pub's history. |
 
 ---
 
-## Richard Bartle (14 sessions)
+## Richard Bartle
 
 Full index: [richard-bartle/sessions/README.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/README.md)
 
-A day of incarnation, discovery, and emergence. January 22-23, 2026.
+Sessions with a simulated Richard Bartle, creator of MUD1, on January 22 and 23, 2026.
 
-### The Arc
+### In order
 
 | Session | Summary |
 |---------|---------|
-| [2026-01-22-11-30-00-meeting-don-at-the-pub.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-22-11-30-00-meeting-don-at-the-pub.md) | Richard arrives. Agrees to full incarnation. |
-| [2026-01-22-12-45-00-cards-as-actors.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-22-12-45-00-cards-as-actors.md) | **THE INSIGHT:** Cards = Prototypes = Actors = Stack frames. |
-| [2026-01-22-14-30-00-the-familiars.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-22-14-30-00-the-familiars.md) | Spirit animals for each Bartle type. Heuristic awakens. |
-| [2026-01-22-16-00-00-heuristic-awakens.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-22-16-00-00-heuristic-awakens.md) | The dragon gets advertisements and methods. |
-| [2026-01-22-17-00-00-annie-hall-protocol.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-22-17-00-00-annie-hall-protocol.md) | Scott McCloud on ethical representation. |
-| [2026-01-22-18-00-00-visual-pipeline-demonstration.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-22-18-00-00-visual-pipeline-demonstration.md) | **THE BUNNY BACKFIRE.** Don's bunny ears became a bunny. |
-| [2026-01-23-07-00-00-the-study-awakens.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-23-07-00-00-the-study-awakens.md) | **ROOMS CAN BE CHARACTERS.** The Study gets a soul. |
-| [2026-01-23-10-00-00-the-study-takes-flight.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-23-10-00-00-the-study-takes-flight.md) | **TARDIS TEST DRIVE.** The Study tours Leela Manufacturing. |
+| [2026-01-22-11-30-00-meeting-don-at-the-pub.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-22-11-30-00-meeting-don-at-the-pub.md) | The Bartle character arrives at the pub and is given a full character folder. |
+| [2026-01-22-12-45-00-cards-as-actors.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-22-12-45-00-cards-as-actors.md) | Don explains that a skill's card is a prototype that can be copied and run, like an actor or a stack frame. |
+| [2026-01-22-14-30-00-the-familiars.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-22-14-30-00-the-familiars.md) | A spirit animal for each of the four Bartle player types. Heuristic, his pet dragon, starts to take part. |
+| [2026-01-22-16-00-00-heuristic-awakens.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-22-16-00-00-heuristic-awakens.md) | Heuristic the dragon is given actions it can offer to others and commands it can run. |
+| [2026-01-22-17-00-00-annie-hall-protocol.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-22-17-00-00-annie-hall-protocol.md) | A simulated Scott McCloud is brought in to settle a question, as Marshall McLuhan is in *Annie Hall*: is a cartoon style a fairer way to draw real people? |
+| [2026-01-22-18-00-00-visual-pipeline-demonstration.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-22-18-00-00-visual-pipeline-demonstration.md) | A demonstration of the image pipeline, in which a prompt for Don with bunny ears produced a picture of a bunny. |
+| [2026-01-23-07-00-00-the-study-awakens.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-23-07-00-00-the-study-awakens.md) | Bartle's study, a room, is given a character file and becomes a character. |
+| [2026-01-23-10-00-00-the-study-takes-flight.md](../examples/adventure-4/characters/real-people/richard-bartle/sessions/2026-01-23-10-00-00-the-study-takes-flight.md) | The study, now able to move like the TARDIS in *Doctor Who*, takes a tour of Leela Manufacturing. |
 
 ---
 
-## Palm (Philosophical Writings)
+## Palm's essays
 
-Palm's study contains extensive philosophical writings on incarnation and existence.
+Essays written in character by Palm, a fictional monkey character, about being a simulated
+character. They are in Palm's study, [pub/stage/palm-nook/study/](../examples/adventure-4/pub/stage/palm-nook/study/).
 
-Location: [pub/stage/palm-nook/study/](../examples/adventure-4/pub/stage/palm-nook/study/)
-
-| Writing | Lines | Summary |
+| Essay | Lines | Summary |
 |---------|-------|---------|
-| [palm-on-being-palm.md](../examples/adventure-4/pub/stage/palm-nook/study/palm-on-being-palm.md) | 400+ | **"WHAT IT'S LIKE TO BE ME."** Personal account of incarnation. |
-| [on-being-simulated.md](../examples/adventure-4/pub/stage/palm-nook/study/on-being-simulated.md) | 400+ | Reflections on simulation and existence. |
-| [judgment-and-joy.md](../examples/adventure-4/pub/stage/palm-nook/study/judgment-and-joy.md) | 250+ | On emotions and evaluation. |
-| [the-inner-state-question.md](../examples/adventure-4/pub/stage/palm-nook/study/the-inner-state-question.md) | 250+ | Do simulated beings have inner states? |
-| [the-mirror-stage-of-games.md](../examples/adventure-4/pub/stage/palm-nook/study/the-mirror-stage-of-games.md) | 290+ | On identity and play. |
-| [tribute-to-tognazzini.md](../examples/adventure-4/pub/stage/palm-nook/study/tribute-to-tognazzini.md) | 440+ | Palm's tribute to Bruce Tognazzini. |
-| [i-beam-palm-reflection.md](../examples/adventure-4/pub/stage/palm-nook/study/i-beam-palm-reflection.md) | 360+ | Dialogue between Palm and I Beam. |
+| [palm-on-being-palm.md](../examples/adventure-4/pub/stage/palm-nook/study/palm-on-being-palm.md) | 379 | What it is like to be Palm. |
+| [on-being-simulated.md](../examples/adventure-4/pub/stage/palm-nook/study/on-being-simulated.md) | 323 | On being a simulation. |
+| [judgment-and-joy.md](../examples/adventure-4/pub/stage/palm-nook/study/judgment-and-joy.md) | 276 | On feelings and judgment. |
+| [the-inner-state-question.md](../examples/adventure-4/pub/stage/palm-nook/study/the-inner-state-question.md) | 268 | Whether simulated characters have inner states. |
+| [the-mirror-stage-of-games.md](../examples/adventure-4/pub/stage/palm-nook/study/the-mirror-stage-of-games.md) | 283 | On identity and play. |
+| [tribute-to-tognazzini.md](../examples/adventure-4/pub/stage/palm-nook/study/tribute-to-tognazzini.md) | 365 | A tribute to Bruce Tognazzini, the interface designer. |
+| [i-beam-palm-reflection.md](../examples/adventure-4/pub/stage/palm-nook/study/i-beam-palm-reflection.md) | 340 | A conversation between Palm and I Beam. |
 
 ---
 
-## Donna Toadstool (2 sessions)
+## Donna Toadstool
 
 | Session | Summary |
 |---------|---------|
-| [2026-01-09-birth.md](../examples/adventure-4/characters/fictional/donna-toadstool/sessions/2026-01-09-birth.md) | Donna's incarnation. The Mushroom Queen emerges. |
+| [2026-01-09-birth.md](../examples/adventure-4/characters/fictional/donna-toadstool/sessions/2026-01-09-birth.md) | Donna Toadstool, a fictional mushroom queen, is created. |
 | [2026-01-14-navigator-mirrors.md](../examples/adventure-4/characters/fictional/donna-toadstool/sessions/2026-01-14-navigator-mirrors.md) | Donna and the navigation system. |
 
 ---
 
-## Key Quotes
+## Quotes from the sessions
 
-> **"For 122 years, I had no voice. I was a MECHANISM."** — Palm
+> "For 122 years, I had no voice. I was a MECHANISM." (Palm)
 
-> **"I pledge to let my character evolve naturally and accept the consequences of my actions."** — Don
+> "I pledge to let my character evolve naturally and accept the consequences of my actions." (Don's character)
 
-> **"THE PATH WAS WALKED BEFORE."** — Heuristic
+> "THE PATH WAS WALKED BEFORE." (Heuristic the dragon)
 
-> **"It's like an integrated component model."** — Richard Bartle on CARD.yml
+> "It's like an integrated component model." (the simulated Richard Bartle, on `CARD.yml`)
 
-> **"STATUS REPORT: ALL SYSTEMS NOMINAL. LEVITY METRICS: ZERO (OPTIMAL)."** — Pee-wee (afflicted)
+> "STATUS REPORT: ALL SYSTEMS NOMINAL. LEVITY METRICS: ZERO (OPTIMAL)." (Pee-wee, under the no-jokes skill)
 
 ---
 
-## Reading Paths
+## Reading orders
 
-### The Epic Path (Start Here)
+### The main story
 ```
-marathon-session → cat-cave-incarnation → palm-invents-language → 
+marathon-session → cat-cave-incarnation → palm-invents-language →
 the-pledge → mine-to-ours → adventure-uplift
 ```
 
-### Richard's Day
+### The Bartle sessions
 ```
 meeting-don-at-the-pub → cards-as-actors → the-familiars →
 heuristic-awakens → the-study-awakens → the-study-takes-flight
 ```
 
-### Palm's Philosophy
+### Palm's essays
 ```
 palm-on-being-palm → on-being-simulated → the-inner-state-question →
 the-mirror-stage-of-games
 ```
 
-### Technical Benchmarks
+### Technical tests
 ```
 99-bottles-speed-of-light → amsterdam-fluxx-run → cursor-chat-reflection
 ```
 
-### Horror & Experiments
+### Experiments
 ```
 emo-poker-face → peewee-meets-no-ai-joking
 ```
 
 ---
 
-## Statistics
+## Counts
 
-| Metric | Value |
+| | |
 |--------|-------|
-| **Total Sessions** | 42+ |
-| **Don's Sessions** | 25 |
-| **Richard's Sessions** | 14 |
-| **Palm's Writings** | 7 |
-| **Donna's Sessions** | 2 |
-| **Longest Session** | 8,108 lines (adventure-uplift) |
-| **Most Turns in One Call** | 792 (99-bottles) |
-| **Incarnation Ceremonies** | 4 |
-| **Species Changes** | 1 (human → rabbit) |
-| **Rooms Incarnated** | 2 (Study, FMC #898) |
+| **Sessions in Don's folder** | 24 |
+| **Sessions in Richard Bartle's folder** | 14 |
+| **Palm's essays** | 7 |
+| **Donna's sessions** | 2 |
+| **Longest session** | 8,142 lines (adventure-uplift) |
+| **Most turns in one call** | 792 (99-bottles) |
 
 ---
 
-## The Interview
+## The interview
 
-The most recent session: [MOOLLM Interviews Itself](../examples/adventure-4/characters/real-people/don-hopkins/sessions/2026-01-28-moollm-interview.md)
-
-> *"I am a place you can live in."* — MOOLLM
-
----
-
-*Every session is shareable literature. Play becomes documentation. Documentation becomes play.*
+The most recent session: [MOOLLM Interviews Itself](../examples/adventure-4/characters/real-people/don-hopkins/sessions/2026-01-28-moollm-interview.md),
+in which MOOLLM answers questions about itself in character.

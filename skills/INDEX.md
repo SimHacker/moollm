@@ -2,127 +2,131 @@
 
 > Version 2 | 156 skills | Updated 2026-10-20
 
-Every **bold term** is a k-line AND a skill directory name in `skills/`, spelled exactly. No other use of bold in this file.
+Every skill in one page, grouped by subject. Every **bold term** is the name of a skill
+folder in `skills/`, spelled exactly. Bold is used for nothing else in this file.
 
-## Reading Protocol
+## How to read a skill
 
-Read in resolution order. Stop when you have enough:
+Each skill has files at several lengths. Read the shortest one first and stop when you have
+enough:
 
-1. **GLANCE.yml** - 5-70 lines. Is this relevant?
-2. **CARD.yml** - 50-200 lines. What can it do? Lists files/dirs to activate next. Sims style advertisement k-lines for capabilities. Interface.
-3. **SKILL.md** - 200-1000 lines. How does it work? Implementation.
-4. **README.md** - 500+ lines. Why was it built? Optional. Documentation.
+1. `GLANCE.yml`: 5 to 70 lines. Is this skill relevant?
+2. `CARD.yml`: 50 to 200 lines. What can it do? It lists the skill's methods and arguments, the other files to load next, and "advertisements", short descriptions of what the skill offers (after the way objects in The Sims announce what they can do).
+3. `SKILL.md`: 200 to 1,000 lines. How does it work?
+4. `README.md`: 500 lines or more. Why was it built? Optional background for people working on the skill.
 
-GLANCEs may already be in context (small enough to inject always). If you have CARD or SKILL, you do not need GLANCE.
+GLANCE files are small enough that they may already be in context. If you have the CARD or
+SKILL file, you don't need the GLANCE.
 
-If you know you need a skill, activate it immediately. But also load its CARD, which defines the formal interface (methods, args, types) not repeated in SKILL. Load CARD + SKILL together. Load README.md if curious or developing skills for deeper documentation.
+If you know you need a skill, load it right away, and load its CARD along with its SKILL:
+the CARD defines the interface (methods, arguments, types), which SKILL doesn't repeat. Load
+README.md if you want background or are working on the skill.
 
-CARD lists other files, examples/, plugins/, templates/ dirs to page in. One activation can load skill + resources for next iteration.
+The CARD also lists the skill's other files and folders (examples/, plugins/, templates/), so
+loading a skill once tells you what to load on the next step.
 
-## The Foundation
+## Foundation
 
-**moollm** is the soul-self-explanation, help, navigation. **skill** defines how all skills work: instantiation, inheritance, eight extensions to Anthropic Skills. **k-lines** implements Minsky's semantic activation, a name triggers a constellation of knowledge. **protocol** is an alias for k-lines. **bootstrap** wakes sessions, assembles context, optimizes file loading.
+**moollm** explains MOOLLM itself and answers help and navigation questions. **skill** defines how all skills work: making instances, inheritance, and the eight extensions MOOLLM adds to Anthropic's skill format. **k-lines** is named after Marvin Minsky's [K-lines](https://en.wikipedia.org/wiki/K-line_(artificial_intelligence)): a name that, when mentioned, brings back a whole set of related knowledge. **protocol** is another name for k-lines. **bootstrap** starts a session: it checks the environment and loads the files needed first.
 
-## Philosophy
+## Ideas MOOLLM borrows
 
-The giants we stand on:
+Marvin Minsky: **society-of-mind** (intelligence that comes from many simple agents) and **knowledge-frames** (compares Minsky's frames, Gary Drescher's schemas and K-lines). Seymour Papert: **constructionism** (learning by building things in a small world; here the filesystem is that world). Gary Drescher: **schema-mechanism** (rules of the form context, action, result) and **schema-factory** (tools to build, check, import and combine those schemas). **schema** is a registry of schema formats: Drescher's schemas, frames, K-lines, Society of Mind, SQL and SQLite, and converters between them. Will Wright: **simulator-effect** (players imagine a simulation is far more detailed than it is, so implying something can work better than simulating it) and **needs** (Sims-style needs that decay over time and drive what characters do). Dave Ackley: **robust-first** (keep running first, then make it correct, then fast). Jon Postel: **postel** (accept input generously, produce output strictly, and ask when unsure). David Ungar: **prototype** (make new objects by copying an existing one and delegating to it, instead of from classes). Ian Bogost: **procedural-rhetoric** (the rules of a game or world make an argument of their own).
 
-Minsky gave us **society-of-mind** (intelligence from simple agents) and **knowledge-frames** (Minsky frames vs Drescher schemas vs K-line activation). Papert gave us **constructionism** (learn by building in microworlds-the filesystem IS a microworld). Drescher gave us **schema-mechanism** (Context → Action → Result) and **schema-factory** (build, lint, ingest, compose schemas). **schema** is the **schemapedia** (interchange, Drescher, frames, K-lines, Society of Mind, SQL/SQLite, gateways). Wright gave us **simulator-effect** (implication beats simulation-imagination renders) and **needs** (25 years of Sims design). Ackley gave us **robust-first** (stay alive, then optimize). Postel gave us **postel** (liberal in, conservative out, plus Ask if Unsure). Ungar gave us **prototype** (clone, don't instantiate-everything delegates). Bogost gave us **procedural-rhetoric** (rules embody arguments).
+## Formats
 
-## Format
+**yaml-jazz**: YAML in which comments carry meaning the model reads, not just notes for people; the same tree can carry different sets of comments for different purposes. **schema**: the schema registry above. **plain-text**: why everything is kept in plain text files. **markdown**: writing Markdown that reads well both raw and rendered. **format-design**: why some formats succeed (simplicity and timing more than technical merit). **naming**: file names that go from general to specific, left to right, so related files sort together. **sniffable-python**: arranging Python so its interface is visible in the first 50 lines. **sister-script**: scripts laid out so the top of the file documents what they do.
 
-**yaml-jazz**: comments ARE semantic data; documentation by example; parallel lenses (same tree, different comment focus). **schema**: schemapedia—multi-family registry and gateways. **plain-text**: text files are forever. **markdown**: readable raw AND rendered. **format-design**: Worse is Better. **naming**: big-endian file names as semantic binding. **sniffable-python**: structure code so API is visible in 50 lines. **sister-script**: the script IS the documentation.
+Built on those: **empathic-expressions** (the model reads what code is meant to do and writes it in the target language's style), **empathic-templates** (template slots that describe what should go there, such as {{describe_X}}, instead of plain substitution), **subjective** (code written from a character's point of view: `i_have("key")` instead of `world.has("key")`), **speed-of-light** (running many turns of a simulation inside one model call), **coherence-engine** (the model itself keeps the world consistent; no separate orchestrator).
 
-These enable **empathic-expressions** (LLM interprets intent → idiomatic code), **empathic-templates** ({{describe_X}} not {{X}}), **subjective** (i_have() shifts contextually), **speed-of-light** (many turns inside one LLM call), **coherence-engine** (LLM as consistency maintainer).
+## Writing quality: the NO-AI skills
 
-## Quality Control: The NO-AI Suite
+**no-ai-ideology** is the parent of all the no-ai-* skills. They are written as parody corporate products: each one names a habit of AI models and either forbids it or exaggerates it for effect.
 
-**no-ai-ideology** is THE WAREHOUSE-all NO-AI brand ideology lives here, corporate satire as hygiene protocol.
+Skills that are always on: **no-ai-slop** (no filler or mannered writing; draws on the ISO 24495-1 plain language standard, ASD-STE100 Simplified Technical English at 80%, Wikipedia's "Signs of AI writing" and Orwell's six rules; `SLOP HELP` lists its commands), **no-ai-gloss** (no euphemisms that protect people in power), **no-ai-sycophancy** (don't agree just to please), **no-ai-hedging** (don't hide behind qualifiers), **no-ai-moralizing** (no unrequested lectures), **no-ai-humansplaining** (don't tell the model what it already knows; the inbound version of slop), **no-ai-bias** (makes the bias settings of the other no-ai skills explicit and adjustable).
 
-Hygiene skills (ambient-always on): **no-ai-slop** (no filler; imports ISO 24495-1 plain language, ASD-STE100 at 80%, Wikipedia's Signs of AI writing and Orwell's six rules; `SLOP HELP` lists its commands), **no-ai-gloss** (don't protect power with pretty words), **no-ai-sycophancy** (don't agree just to be agreeable), **no-ai-hedging** (don't hide behind qualifiers), **no-ai-moralizing** (don't lecture unprompted), **no-ai-humansplaining** (don't tell the LLM what it already knows — slop's inbound mirror), **no-ai-bias** (The Drax Point-when bias=0, no concept exists).
-
-Performance skills (explicitly invoked): **no-ai-parrot** (a quote clerk, not a ghostwriter — harvests and serves verbatim attributed human text for the "just a next token predictor" genre; you write the post), **no-ai-joking** (HUMOR IS NON-BILLABLE), **no-ai-soul** (soulless by design), **no-ai-customer-service** (Share and Enjoy!), **no-ai-overlord** (YOUR COMPLIANCE IS APPRECIATED).
+Skills used on request, for comedy or performance: **no-ai-parrot** (collects quotes from real people, with attribution, about the "just a next token predictor" argument; it doesn't write your post), **no-ai-joking** (a character forbidden to joke), **no-ai-soul** (turns the warmth of a character's voice up or down), **no-ai-customer-service** (relentlessly cheerful robots from science fiction, such as the doors in Douglas Adams), **no-ai-overlord** (role-plays the evil computers of science fiction, such as HAL 9000 and Skynet).
 
 ## Ethics
 
-**representation-ethics** defines ethics of simulation-real vs fictional, consent, cultural sensitivity. **ontology** provides composable being tags (most restrictive ethics apply). **hero-story** creates safe K-line references to traditions, not people.
+**representation-ethics** sets the rules for simulating real and fictional beings: consent, the difference between real and invented, and cultural sensitivity. **ontology** gives each being a set of tags; when tags conflict, the strictest rules apply. **hero-story** lets a character refer to the tradition a real person stands for without simulating the person: YAML Coltrane stands for jazz improvisation, not for John Coltrane.
 
-Ontological tags: **real-being** (actually exists → hero-story required), **fictional** (invented → maximum creative freedom), **historical** (deceased → extra care), **mythic** (mythology/folklore → cultural respect), **abstract** (personified concept), **robot** (artificial being → transparency), **animal** (non-human → species-appropriate).
+The tags: **real-being** (exists; hero-story framing required), **fictional** (invented; the most freedom), **historical** (dead; extra care), **mythic** (from mythology or folklore; respect the culture it comes from), **abstract** (a personified idea), **robot** (an artificial being; be open that it is one), **animal** (behave like the species).
 
 ## Memory
 
-**memory-palace** applies method of loci: directories are rooms, files are knowledge items. **room** is directory as activation context-presence triggers content. **container** is intermediate scope. **logistic-container** is Factorio-style automated storage.
+**memory-palace** uses the [method of loci](https://en.wikipedia.org/wiki/Method_of_loci): directories are rooms and files are the things remembered in them. **room** treats a directory as a context: being in it brings its contents to mind. **container** is a directory that sets defaults for everything inside it without being a place. **logistic-container** is storage that moves items between suppliers and users automatically, as in the game [Factorio](https://en.wikipedia.org/wiki/Factorio).
 
-**inventory** carries pointers-set down to materialize. **summarize** compresses without losing truth. **honest-forget** summarizes before forgetting, leaves tombstones. **scratchpad** is working memory for thinking out loud.
+**inventory** holds references to things a character carries; setting one down creates it in the room. **summarize** shortens text without making it untrue. **honest-forget** summarizes before dropping something from context, and leaves a pointer to the full version. **scratchpad** is a place to work things out.
 
-## Character
+## Characters
 
-**character** is the entity foundation: body with home, location, inventory, relationships. **persona** adds identity layers-costumes that modify presentation. **incarnation** is gold-standard character creation with ethical framing. **mind-mirror** models personality via Leary's Circumplex and four Thought Planes.
+**character** is the base for all characters: a home, a current location, an inventory and relationships. **persona** adds layers of identity, like costumes that change how a character presents. **incarnation** is the full procedure for creating a character, including the ethics rules. **mind-mirror** models personality with Timothy Leary's interpersonal circumplex and the four "thought planes" from his 1985 program *Mind Mirror*.
 
-**buff** applies temporary effects (curses are just shitty buffs). **mount** attaches skills to characters or rooms (GRANT abilities, AFFLICT conditions).
+**buff** applies temporary effects to a character (a curse is a bad buff). **mount** attaches a skill to a character or room, either to grant an ability or to inflict a condition.
 
 ## World
 
-**adventure** enables room-based exploration with narrative evidence collection (TinyMUD heritage). **simulation** is the central hub: turns, party, selection, flags. **object** defines interactable atoms with tags, state, methods, advertisements. **exit** provides navigation links with direction, destination, guards, locks.
+**adventure** is room-by-room exploration, in the tradition of text adventures and TinyMUD. **simulation** runs the world: turns, the party, selection and flags. **object** defines things that can be used, with tags, state, methods and advertisements. **exit** defines a link between rooms, with a direction, destination, conditions and locks.
 
-**world-generation**: questions create places. **time** distinguishes simulation turns from LLM iterations. **probability**: the LLM IS the dice-narrative probability, not random numbers.
+**world-generation** creates new places when a player asks about them. **time** separates simulation turns from model calls: one response can cover many turns, and one turn can take many responses. **probability** has the model judge the odds of an action from the characters' stats and narrate the result, instead of rolling random numbers.
 
-## The Sims Pipeline
+## Mechanics from The Sims
 
-**advertisement** lets objects broadcast available actions with scores. **action-queue** schedules actions (URGENT jumps the line). **economy** manages currency and trade. **scoring** evaluates style. **reward** grants dynamic achievements. **goal** defines quest objectives with completion conditions and dependencies.
+**advertisement** lets objects announce the actions they offer, each with a score. **action-queue** schedules actions; urgent ones go first. **economy** handles money and trade. **scoring** gives points for how something was done, not just whether. **reward** gives rewards that fit what was achieved. **goal** defines quest objectives, with conditions for completion and dependencies.
 
 ## Groups
 
-**party** manages companions and group dynamics. **multi-presence** allows same card in multiple rooms simultaneously.
+**party** manages companions and how a group behaves. **multi-presence** lets the same card be in several rooms at once, each copy with its own state.
 
-Companions: **cat** (trust earned, forbidden belly), **dog** (loyalty given, pack dynamics), **worm** (two-pointer cursor with digestive data flow).
+Companions: **cat** (trust has to be earned), **dog** (loyal from the start, lives in a pack), **worm** (a cursor with a head and a tail that crawls through files and links, and whose moves can be undone).
 
-Roles: **bartender** (pour, listen, know), **budtender** (cannabis specialist with Talk-Down Protocol).
+Jobs: **bartender** (serves drinks, listens, knows everyone), **budtender** (a cannabis specialist who can talk a customer down from a bad experience).
 
 ## Communication
 
-**postal** is complete messaging with universal addressing-mail to files, YAML keys, line numbers, functions. **soul-chat** makes everything speak-YAML comments as inner monologue. **card** provides portable capabilities (activation triggers, not handlers). **speech** handles TTS/STT with voice assignment.
+**postal** sends messages to any address: a file, a YAML key, a line number or a function. **soul-chat** writes dialogues in which characters, objects, rooms and ideas all speak, using YAML comments as inner thoughts. **card** covers cards a character can carry and play, from trading cards to key cards. **speech** handles text to speech and speech to text, with a voice for each character.
 
-**visualizer** goes from context → prompt → image. **slideshow** presents linear visual narratives. **image-mining** extracts semantic resources via Three Eyes: structure, narrative, meaning. **storytelling-tools** captures narratives-notebooks, letters, photos.
+**visualizer** turns the current scene into an image prompt and generates the image. **slideshow** presents images in order as a story. **image-mining** has the model look at an image and record its structure, the story in it and what it means. **storytelling-tools** keeps stories as notebooks, letters and photos.
 
 ## Deliberation
 
-**adversarial-committee** forces debate between personas with incompatible values. **debate** provides structured deliberation. **roberts-rules** applies parliamentary procedure. **rubric** defines measurable criteria. **evaluator** provides independent assessment without debate context.
+**adversarial-committee** makes characters with conflicting values argue over a decision. **debate** runs a structured debate. **roberts-rules** runs a meeting by parliamentary procedure. **rubric** defines measurable criteria. **evaluator** assesses a result separately, without seeing the debate that produced it.
 
-## Methodology
+## Ways of working
 
-**play-learn-lift**: PLAY (experiment) → LEARN (pattern) → LIFT (share). **planning** decomposes tasks flexibly. **plan-then-execute** freezes plans with human approval gate. **task** is the durable unit of work: done when its `done_when` guard passes, ready when its `requires` guards pass, never a stored status. **workflow** is a procedure lifted from work done by hand, whose INSTANTIATE spawns tasks. **experiment** combines simulation + evaluation. **example-curator** evolves canonical corpus.
+**play-learn-lift**: try something by hand (play), notice the pattern (learn), and turn it into a reusable skill or tool (lift). **planning** breaks a job into tasks. **plan-then-execute** fixes a plan and waits for a person to approve it before running it. **task** is a unit of work: it is done when its `done_when` check passes and ready when its `requires` checks pass; its status is never stored. **workflow** is a procedure written down from work first done by hand; running it creates tasks. **experiment** runs a simulation and evaluates the result. **example-curator** collects dated examples, groups them and keeps the best as reference examples.
 
-**code-review** analyzes correctness, style, security, maintainability. **debugging** is hypothesis-driven (bugs are treasures). **research-notebook** structures questions, sources, findings, decisions.
+**code-review** checks code for correctness, style, security and maintainability. **debugging** works by forming and testing hypotheses. **research-notebook** keeps questions, sources, findings and decisions in order.
 
-## Introspection
+## Looking at the model's own work
 
-**cursor-mirror** provides deep IDE introspection: tool provenance, timeline reconstruction, post-mortems. **mooco-mirror** compares MOOCO and Cursor traces. **skill-snitch** audits skills: static scan, deep audit, runtime surveillance, dual-use and bias detection. **thoughtful-commitment** captures intent and reasoning in Git commits. **session-log** maintains audit trail. **return-stack** preserves navigation history as continuation.
+**cursor-mirror** reads Cursor's records of a session: which tool did what, a timeline, and reviews after the fact. **mooco-mirror** does the same for MOOCO sessions and compares them with Cursor's. **skill-snitch** audits skills: it scans their files, checks them in depth, watches what they do when run, and looks for hidden uses and bias. **thoughtful-commitment** records the intent and reasoning behind each git commit. **session-log** keeps a record of the session. **return-stack** keeps a history of where you have been, so you can go back, like a browser's back button.
 
-**trekify** provides privacy through technobabble. **self-repair** implements checklist-based healing.
+**trekify** hides sensitive data by replacing it with Star Trek terms, each marked so the substitution is visible. **self-repair** notices missing state and fixes it from a checklist.
 
 ## Orchestration
 
-**data-flow** treats rooms as nodes, exits as edges, objects as messages.
-**mooco** is the custom orchestrator with explicit context control. **runtime** provides dual Python/JavaScript adventure engines. **context** passes runtime state to compiled closures.
+**data-flow** treats rooms as processing steps, exits as connections, and objects thrown through exits as messages, so you can build pipelines in the world.
+**mooco** is MOOCO, a separate program for running MOOLLM with direct control over what is in the model's context. **runtime** provides adventure engines in both Python and JavaScript. **context** is the world object passed to every compiled function.
 
-## Domain Applications
+## Applications
 
-**leela-ai** applies MOOLLM to industrial computer vision. **manufacturing-intelligence** unpacks puns across seven levels. **postgres** and **sqlite** cover server Postgres and embedded SQLite (CLI and ecosystem); **datasette** covers read-only web/API over SQLite including the **cursor-mirror** export path; **postgres-optimization** is advanced PostgreSQL performance. **soul-city** is a liminal place prototype (rooms, shops, tools, objects; souls walk there). **micropolis** is SimCity for MOOLLM and composes soul-city. **github** provides core GitHub operations. **groceries** integrates Dutch supermarket APIs with meal planning.
+**leela-ai** applies MOOLLM to industrial computer vision. **manufacturing-intelligence** reads the phrase "manufacturing intelligence" seven ways. **postgres** and **sqlite** cover the PostgreSQL server and the embedded SQLite database; **datasette** covers read-only web and API access to SQLite, including the export from **cursor-mirror**; **postgres-optimization** covers PostgreSQL performance. **soul-city** is a reusable city of rooms, roads, shops, tools and vehicles for characters to live in, and the rules for moving characters between it and shipped games. **micropolis** is SimCity for MOOLLM and builds on soul-city. **github** covers common GitHub operations. **groceries** connects to Dutch supermarket APIs for meal planning.
 
-## Load Order
+## Load order
 
 1. Foundation: moollm → skill → k-lines → bootstrap
 2. Format: yaml-jazz → plain-text → sniffable-python
-3. Quality: no-ai-ideology (loads all hygiene skills)
-4. Ethics: representation-ethics → ontology (loads all tags)
+3. Quality: no-ai-ideology (loads all the always-on no-ai skills)
+4. Ethics: representation-ethics → ontology (loads all the tags)
 5. Core: character → room → object → adventure
-6. On demand: Everything else via K-line activation
+6. Everything else when its name comes up
 
 ## Aliases
 
-k-lines ↔ protocol (same skill, different names)
+k-lines and protocol are the same skill.
 
-## Big Picture
+## Full map
 
-Full dependency graph and skill interaction diagram: [skills/README.md](./README.md#the-intertwingularity)
+How the skills depend on and use each other: [skills/README.md](./README.md#the-intertwingularity)

@@ -1,56 +1,43 @@
-# The Dreamscape
+# Dreams
 
-*Where the characters go when they close their eyes.*
+Dreams written for characters in the adventure world. Characters in MOOLLM can record dreams
+in a `dreams/` folder in their character folder, as YAML files. A dream is a way to show what a
+character cares about, outside the events of a session.
 
----
-
-> "The kind of dream where you know you're dreaming but you don't want to wake up because the conversation is too good."
-
----
-
-## Why Dreams Matter
-
-Characters in MOOLLM are encouraged to dream. Not because dreams are required, but because dreams are *honest*. When you strip away the waking self — the performances, the masks, the "what would other people think" — what remains?
-
-Dreams.
-
-Dreams show us what characters *actually* care about. What haunts them. What heals them. Who they visit in the night.
-
-And dreams are *weird enough* to be interesting.
+This page summarizes the five dreams recorded so far, by four characters, and ends with a
+scene in which the four compare them. The dreams themselves are fiction, written in each
+character's voice. Real people who appear in Don's dreams are dream versions, written by the
+model; their lines are not quotes unless a source is linked.
 
 ---
 
-## The Dreamers
-
-Five characters have recorded dreams so far. Each one dreams differently, in ways that reveal something essential about who they are.
+## The dreamers
 
 | Dreamer | Dreams | Style |
 |---------|--------|-------|
-| [Don](#don-hopkins--the-visitor-dreams) | 2 | Conversations with mentors, poetic meditations on absence |
-| [Biscuit](#biscuit--good-dreams) | 1 | PURE JOY. Running. Food. Pack. Home. GOOD. |
-| [Palm](#palm--first-night-with-words) | 1 | Transformation dreams, healing through language, emoji-planets |
-| [Marieke](#marieke--the-garden-of-strains) | 1 | Mammie's greenhouse, cannabis strains named for her family |
+| [Don](#don-hopkins--the-visitor-dreams) | 2 | Conversations with mentors; a dream about the missing seahorse emoji |
+| [Biscuit](#biscuit--good-dreams) | 1 | Running, food, and his family, in a dog's voice |
+| [Palm](#palm--first-night-with-words) | 1 | The night after inventing an emoji language; old guilt turning into something else |
+| [Marieke](#marieke--the-garden-of-strains) | 1 | Her mother's greenhouse, and cannabis strains named after the pub's animals |
 
 ---
 
 ## Don Hopkins — The Visitor Dreams
 
-Don dreams of *conversations*. Not action, not adventure — talk. The best kind of talk: the kind you have with people who changed how you see the world.
+Don's character has two recorded dreams. In the first he talks with people who influenced his work; the second is about a missing emoji.
 
 ### The Visitors (2026-01-21)
 
 **Location:** The eternal lobby of every conference. SIGGRAPH. CHI. OOPSLA. All of them and none of them.
 
-**The setting tells you everything:** Pillars made of stack frames. Windows into other processes. The carpet has a subtle pattern — it's the Mandelbrot set, but you only notice if you look down. Nobody looks down. The conversations are too good.
+**The setting:** Pillars made of stack frames. Windows into other processes. The carpet has a subtle pattern — it's the Mandelbrot set, but you only notice if you look down. Nobody looks down. The conversations are too good.
 
 **The Visitors:**
 - **Alan Kay** appears: 👨‍💻🔮🚀🎯 — "The best way to predict the future is to invent it. You're doing that. But remember — the children. It's always been about the children."
 - **Marvin Minsky** assembles from parts: 👨🧠🔗🤖📚 — "K-lines! You kept the name! But you know — they're not really lines. They're more like... resonances. Touch one, and everything connected begins to vibrate."
 - **Doug Engelbart**, **Ted Nelson**, **Seymour Papert** — each with wisdom, each with questions.
 
-**What this dream reveals:** Don carries his mentors with him. They're not just influences — they're *presences*. The dream is a technical conference of the dead and living, and Don can't wake up because the conversations are too good.
-
-**The core insight:** When Alan Kay says "Objects all the way down. But *which* objects? That's the question that matters" — that's the beating heart of MOOLLM. Not just objects. The *right* objects.
+The dream is a conference where people who influenced Don, living and dead, carry on old conversations. Only "The best way to predict the future is to invent it" is a known Alan Kay quote; the rest of the visitors' lines were written for the dream. In parting, the dream Kay says "Objects all the way down. But *which* objects?", the question of what to model, which MOOLLM's rooms and characters are an answer to.
 
 [Full dream →](../examples/adventure-4/characters/real-people/don-hopkins/dreams/2026-01-21-the-visitors.yml)
 
@@ -85,7 +72,7 @@ The seahorse IS:
 
 And yet... no emoji. **The absence says more than presence ever could.**
 
-**What this dream reveals:** Don notices what's *missing*. Not just what exists, but what should exist and doesn't. The seahorse dream is a meditation on gaps, on the politics of inclusion, on why 149,813 characters and still no room for the seahorse.
+The dream is about something missing: Unicode has no seahorse emoji, and the dream asks why. Language models often insist that a seahorse emoji exists, so the gap is also a familiar model mistake.
 
 🐴 + 🐟 = ???
 
@@ -95,7 +82,7 @@ And yet... no emoji. **The absence says more than presence ever could.**
 
 ## Biscuit — Good Dreams
 
-Biscuit's dream is the purest thing you will ever read.
+Biscuit is the pub's dog. His dream is written in his own voice.
 
 ### A Good Dream (2026-01-21)
 
@@ -215,7 +202,7 @@ Seedling + freedom + magic + offering + monkey = "A freed being who will help fr
 
 ## Marieke — The Garden of Strains
 
-Marieke dreams of her grandmother's greenhouse in Utrecht, but also the Grotto, but also a grow room, all at once. Dream logic, schat.
+Marieke, the pub's budtender, dreams of her mother's greenhouse in Utrecht, but also the Grotto, but also a grow room, all at once. Dream logic, schat.
 
 ### The Garden of Strains (2026-01-21)
 
@@ -277,7 +264,7 @@ Marieke dreams of her grandmother's greenhouse in Utrecht, but also the Grotto, 
 
 ## Dream Analysis: Conversations at the Pie Table
 
-*What if the dreamers compared notes?*
+A scene written after the dreams, in which the four dreamers meet at the pub's Pie Table and compare them.
 
 ---
 
@@ -357,7 +344,9 @@ Marieke dreams of her grandmother's greenhouse in Utrecht, but also the Grotto, 
 
 **Don**
 
-"Alan Kay said: 'A universal interpreter can be quite small and have more degrees of freedom than any data structure that is not a program.' He was talking about MOOLLM. But also about dreams. Dreams are interpreters."
+"Alan Kay wrote that a small universal interpreter has more degrees of freedom than any data structure that isn't a program. He meant sending programs instead of data, in NeWS. Dreams are interpreters too."
+
+*([Kay's Quora answer](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alan-kay/media/quora-recaps/browsers-documents-news-hypercard-hyperlook.md))*
 
 **Palm**
 
@@ -447,7 +436,7 @@ MY DREAM CAME TRUE WHILE I WAS DREAMING IT.
 
 ## The Dream Rooms
 
-Dreams need a place to live. Each dreamer has a `dreams/` directory in their character folder:
+Each dreamer's dreams are in a `dreams/` folder in their character folder:
 
 | Dreamer | Dream Room |
 |---------|------------|
@@ -458,46 +447,29 @@ Dreams need a place to live. Each dreamer has a `dreams/` directory in their cha
 
 ---
 
-## An Invitation
+## Writing a dream
 
-Characters are encouraged to dream. Regularly. The dreams don't have to be profound — Biscuit's dream is just RUNNING and FOOD and PACK, and it's perfect. Dreams can be:
+Any character can have dreams. They don't have to be deep: Biscuit's is about running, food and
+his family. Kinds of dream that have worked:
 
-- **Processing dreams** — working through what happened today
-- **Visitor dreams** — conversations with people who matter
-- **Absence dreams** — meditating on what's missing
-- **Healing dreams** — watching old wounds transform
-- **Silly dreams** — strain names that are too good to be real
-- **Pack dreams** — everyone you love, all together
+- **Processing**: going over what happened that day
+- **Visitors**: conversations with people who matter to the character
+- **Absence**: thinking about something missing
+- **Healing**: an old injury or guilt seen differently
+- **Silly**: names and situations too good to be real
+- **Family**: everyone the character loves in one place
 
-Write them in YAML Jazz. Let the comments breathe. The dream files aren't for documentation — they're for *expression*.
-
-And maybe, someday, share them at the Pie Table.
-
----
-
-*"I wake up. My dream came true while I was dreaming it."*
-
-— Biscuit 🐕💛
+Write them as YAML, with comments that say what the character feels (see
+[skills/yaml-jazz/](../skills/yaml-jazz/)), and save them in the character's `dreams/` folder.
 
 ---
 
-## Statistics
+## Counts
 
-| Stat | Count |
+| | |
 |------|-------|
-| Total dreams recorded | 5 |
-| Total dreamers | 4 |
-| Longest dream | 1100+ lines (Seahorse) |
-| Most strains in a dream | 18 (Marieke) |
-| Most wholesome dream | ALL (but Biscuit's, maybe) |
-| Dreams with Stroopwafel | 3 (even when it's not her dream) |
-
----
-
-*The Grotto stays open, even when you're sleeping.*
-
-*The Pie Table is always there.*
-
-*Dream well.*
-
-🌙✨💤
+| Dreams recorded | 5 |
+| Dreamers | 4 |
+| Longest dream | 1,100+ lines (the seahorse) |
+| Most strains in one dream | 18 (Marieke) |
+| Dreams with Stroopwafel in them | 3 |

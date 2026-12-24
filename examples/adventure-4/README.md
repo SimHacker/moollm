@@ -1,62 +1,74 @@
 # 🎮 Adventure 4: The Gezelligheid Grotto
 
-> *The world evolved. The pub transformed. The cats remember.*
+The main MOOLLM world: a text adventure in which every room is a folder and every object and
+character is a file. It has a pub (the Gezelligheid Grotto, from the Dutch word for coziness),
+a garden, a kitchen, a costume shop, a dark maze, a street of shops, and the characters who
+live there. You play it by opening the repository in an AI coding editor and typing commands;
+the model reads the files and plays the world.
 
-## Soul City bootstrap
+## How characters are built
 
-adventure-4 is a **Soul City instance** (bootstrap map) — characters walk with inventory; a soul (zero or more minds) rides along. Ontology: [`skills/soul-city/SOUL-MODEL.md`](../../skills/soul-city/SOUL-MODEL.md). **Skills:** [`character`](../../skills/character/) · [`soul`](../../skills/soul/) · [`mind`](../../skills/mind/) · [`room`](../../skills/room/) · [`vehicle`](../../skills/vehicle/). Soul Plaza: [`street/lane-neverending/e2/soul-plaza/`](street/lane-neverending/e2/soul-plaza/).
+adventure-4 is built on [Soul City](../../skills/soul-city/), a reusable setting of rooms,
+streets and shops. In Soul City a character is a body with a location and an inventory, plus a
+"soul": the part that persists and carries the character's identity, which can hold one or more
+minds. [`skills/soul-city/SOUL-MODEL.md`](../../skills/soul-city/SOUL-MODEL.md) explains the
+layers. The skills involved: [`character`](../../skills/character/) ·
+[`soul`](../../skills/soul/) · [`mind`](../../skills/mind/) · [`room`](../../skills/room/) ·
+[`vehicle`](../../skills/vehicle/). The street's central square is
+[`street/lane-neverending/e2/soul-plaza/`](street/lane-neverending/e2/soul-plaza/).
 
 ## 🌍 Overview
 
-Adventure 4 builds on the enriched world from adventure-2 and adventure-3, with significant architectural evolution:
-
-- **Directory-based characters** — Each player has their own folder
-- **The Cat Cave** — A TARDIS-like nested room with 10 cats
-- **The Pie Menu Round Table** — Debate furniture with compass-stable seats
-- **The Gong of Gezelligheid** — Attention, mercy, and musical chairs
-- **Marieke the Budtender** — Amsterdam coffeeshop vibes
+- **Characters in folders**: each character has its own folder, with a `CHARACTER.yml` file and anything else that belongs to them
+- **The Cat Cave**: a small cabinet in the pub that is much bigger inside, home to 10 cats
+- **The Pie Menu Round Table**: a table for debates, with seats named by compass direction
+- **The Gong of Gezelligheid**: a gong for pausing a conversation or ending one
+- **Marieke the budtender**: runs the pub's cannabis counter, as in an Amsterdam coffeeshop
 
 ## 📁 Structure
 
 ```
 adventure-4/
 ├── ADVENTURE.yml           # Simulation state (turn, flags, party)
-├── LOG.md                  # Summary table (quick reference)
-├── TRANSCRIPT.md           # Pure narration (rich reading)
-├── README.md               # This file (static description)
+├── LOG.md                  # Summary table of turns
+├── TRANSCRIPT.md           # The story as narration
+├── README.md               # This file
 │
-├── characters/             # Player characters (directory per player)
-│   ├── player/             # Default hero (customize in coatroom)
-│   ├── don-hopkins/        # Consciousness programmer
-│   └── bumblewick.../      # Our beloved hero from adventure-2
+├── characters/             # One folder per character
+│   ├── real-people/        # Characters based on real people (don-hopkins, richard-bartle, ...)
+│   ├── fictional/          # Invented characters (bumblewick-fantastipants, marieke, ...)
+│   ├── animals/            # Cats, dogs, a monkey, turtles, a worm
+│   └── robots/, abstract/, liminal/
 │
-├── personas/               # Wearable identities
-│   └── captain-ashford.yml # The Grue Slayer persona
+├── personas/               # Identities a character can put on
+│   └── captain-ashford.yml # Captain Ashford, the grue slayer
 │
-├── garden/                 # Back garden (spawn point, GET LAMP here!)
-├── kitchen/                # Mother's domain (note, fridge, Tom)
-├── coatroom/               # Maurice's identity laboratory
-├── pub/                    # The Gezelligheid Grotto → Gezelligheid Grotto
-│   ├── cat-cave/           # TARDIS-like cat retreat
+├── garden/                 # Back garden: where you start, and where the lamp is
+├── kitchen/                # Mother's note, the fridge, the ACME catalog
+├── coatroom/               # Costume shop with Maurice's mirror
+├── pub/                    # The Gezelligheid Grotto
+│   ├── bar/cat-cave/       # The Cat Cave
 │   ├── pie-table.yml       # Round table with addressable seats
-│   ├── gong.yml            # Attention and mercy
-│   └── menu-strains.yml    # Cannabis menu (Dutch themed)
-├── maze/                   # 10 rooms of darkness
-├── end/                    # Treasury
-└── home/                   # The goal
+│   ├── gong.yml            # The gong
+│   └── menus/              # Drinks, snacks, games and the cannabis menu
+├── street/                 # Lane Neverending and its shops
+├── forest/                 # The meadow
+├── maze/                   # Ten dark rooms and a crystal cave
+├── end/                    # The treasury
+└── home/                   # Where you finish
 ```
 
 ## 🎯 Goals
 
-From Mother's note on the kitchen table:
+[Mother's note](kitchen/mothers-note.yml) on the kitchen table asks you to:
 
-1. **Find treasure** — Somewhere in the maze
-2. **Bring gold home** — Mother wants proof
-3. **Return home safely** — Complete the adventure!
+1. **Find treasure** somewhere past the maze
+2. **Bring gold home**
+3. **Come home safely**
 
-*Plus promises you'll make yourself...*
+Replying to the note, with whatever promises you choose to make, is part of the game.
 
-## 🗺️ World Map
+## 🗺️ World map
 
 ```mermaid
 flowchart TB
@@ -80,7 +92,7 @@ flowchart TB
     subgraph HUB["🚪 THE HUB"]
         direction LR
         KITCHEN["🍳 KITCHEN<br/>Mom's note<br/>Fridge, ACME catalog"]
-        START["⭐ START<br/>Chamber of<br/>Commencement<br/>🪔 LAMP"]
+        START["⭐ GARDEN (start)<br/>🪔 LAMP"]
         COATROOM["🎭 COATROOM<br/>Maurice's mirror<br/>Personas"]
     end
     
@@ -135,18 +147,18 @@ flowchart TB
     style GARDEN fill:#98FB98
 ```
 
-**Legend:** Solid lines = normal exits | Dotted lines = up/down
+**Legend:** solid lines are ordinary exits; dotted lines go up or down.
 
-## ✨ What's New in Adventure 4
+## ✨ Features
 
 ### 🥧 The Pie Menu Round Table
 
-An octagonal table with compass-stable seats (N, NE, E, SE, S, SW, W, NW).
+An eight-sided table with seats named by compass direction (N, NE, E, SE, S, SW, W, NW).
 
-- **Addressable seats:** `pub/pie-table.yml#SW`
-- **Built-in Robert's Rules** for structured debate
-- **SUMMON_PANEL** — Instant diverse voices for any topic
-- **MUSICAL_CHAIRS** — The slices stay, the chairs go
+- **Addressable seats:** `pub/pie-table.yml#SW` refers to one seat
+- **Robert's Rules** for running a debate
+- **SUMMON_PANEL**: fills the seats with characters who hold different views on a topic
+- **MUSICAL_CHAIRS**: a game of musical chairs around the table; the last one seated wins
 
 ### 🔔 The Gong of Gezelligheid
 
@@ -154,68 +166,70 @@ An octagonal table with compass-stable seats (N, NE, E, SE, S, SW, W, NW).
 |---------|--------|
 | 1 | All conversation pauses |
 | 2 | Emergency interrupt |
-| 3 | **Mercy ending** (The Gong Show) |
+| 3 | Ends a failing performance or a stuck debate, as on *The Gong Show* |
 
 ### 🐱 The Cat Cave
 
-A modest wooden cabinet that's bigger on the inside.
+A small wooden cabinet that is bigger on the inside.
 
-- **Exterior:** 60cm × 40cm × 50cm
-- **Interior:** At least 50 meters. Possibly infinite.
-- **Residents:** Terpie, Stroopwafel, and 8 terpene kittens
-- **Zones:** Vestibule, Nap Zone, Great Hall, The Depths
+- **Outside:** 60 cm × 40 cm × 50 cm
+- **Inside:** at least 50 meters, possibly endless
+- **Residents:** Terpie, Stroopwafel and their 8 kittens, each named after a terpene
+- **Areas:** Vestibule, Nap Zone, Great Hall, The Depths
 
-### 🌿 Amsterdam Coffeeshop Theme
+### 🌿 The cannabis counter
 
 Marieke van der Berg runs the budtending station.
 
-- **Menu:** Lucky strains with MOOLLM-themed names
-- **Effect:** Buffs grant temporary psychological effects
-- **Wisdom:** "Gezelligheid cannot be translated, only experienced."
+- **Menu:** strains with MOOLLM-themed names
+- **Effect:** each strain gives a temporary effect on the character (a "buff")
+- **Her line:** "Gezelligheid cannot be translated, only experienced."
 
-## 📜 Session Logs
+## 📜 Session logs
 
 | File | Purpose |
 |------|---------|
-| **[LOG.md](./LOG.md)** | Summary table — turns, locations, files changed |
-| **[TRANSCRIPT.md](./TRANSCRIPT.md)** | Pure narration — story, YAML objects, mermaid diagrams |
+| **[LOG.md](./LOG.md)** | Summary table: turns, locations, files changed |
+| **[TRANSCRIPT.md](./TRANSCRIPT.md)** | The story as narration, with YAML objects and diagrams |
 
-The LOG is for quick reference. The TRANSCRIPT is for reading.
+This README describes the world and doesn't change during play. Play is recorded in LOG.md
+and TRANSCRIPT.md.
 
-**This README is static.** All play state goes to LOG.md and TRANSCRIPT.md.
+## 🧬 Earlier adventures
 
-## 🧬 Lineage
+The earlier worlds are kept in [examples/old/](../old/):
 
-| Adventure | Hero | Achievement |
+| Adventure | Hero | What happened |
 |-----------|------|-------------|
-| 1 | *(template)* | World created |
-| 2 | **Captain Ashford** | Slew grue with cheese, 8/8 promises |
-| 3 | **Don Hopkins** | Built the architecture, met the cats |
-| 4 | **???** | *Your story here* |
+| [1](../old/adventure-1/) | *(template)* | The first version of the world |
+| [2](../old/adventure-2/) | **Captain Ashford** | Killed the grue with cheese and kept all 8 promises |
+| [3](../old/adventure-3/) | **Don Hopkins** | Built the structure of the world and met the cats |
+| 4 | *(you)* | This world |
 
-## 🎬 Quick Start
+## 🎬 Quick start
 
 ```
-> GET LAMP              # In garden/ — don't enter maze without it
-> GO WEST               # Kitchen — read Mother's note!
-> READ NOTE             # Make promises. Write back.
-> GO SOUTH              # Pub — meet Marieke. Visit the Cat Cave.
-> GO NORTH              # Into the maze... lamp ready?
+> GET LAMP              # In the garden. Don't go into the maze without it.
+> GO WEST               # The kitchen
+> READ NOTE             # Mother's note. Make promises and write back.
+> GO EAST               # Back to the garden
+> GO NORTH              # The pub: meet Marieke, visit the Cat Cave
+> GO SOUTH              # Back to the garden; south again is the maze
 ```
 
-## 🎞️ Visual Galleries
+## 🎞️ Picture galleries
 
-The adventure includes 14 narrative slideshows with 100+ images — generated, mined, and cross-referenced.
+The world has 14 slideshows with more than 100 generated images, each with captions and the
+prompts it was made from.
 
-**[📋 Full Slideshow Index](../../indexes/SLIDESHOWS.md)** — Complete catalog with descriptions.
-**[🌀 Master Synthesis](./MASTER-SYNTHESIS-SLIDESHOW.md)** — All timelines woven chronologically.
+**[📋 Slideshow index](../../indexes/SLIDESHOWS.md)**: every slideshow, with a description.
+**[🌀 All slideshows in story order](./MASTER-SYNTHESIS-SLIDESHOW.md)**
 
-**Quick Links:**
-- [The ACME Heist](./street/lane-neverending/leela-manufacturing/lobby/acme-heist-footage/SLIDESHOW.md) (10) — Surveillance footage
-- [Donna's Selfies](./characters/fictional/donna-toadstool/selfies/SLIDESHOW.md) (11) — Heist from inside
-- [Don's MINE to OURS](./characters/real-people/don-hopkins/selfies/SLIDESHOW.md) (7) — Transformation arc
-- [The Great Picnic](./forest/meadow/picnic-footage/SLIDESHOW.md) (21) — Epic meadow journey
-
+**Some of them:**
+- [The ACME Heist](./street/lane-neverending/leela-manufacturing/lobby/acme-heist-footage/SLIDESHOW.md) (10): security camera pictures of a break-in
+- [Donna's Selfies](./characters/fictional/donna-toadstool/selfies/SLIDESHOW.md) (11): the same heist from the control room
+- [Don's MINE to OURS](./characters/real-people/don-hopkins/selfies/SLIDESHOW.md) (7): Don's rabbit character learns to share
+- [The Great Picnic](./forest/meadow/picnic-footage/SLIDESHOW.md) (21): a picnic in the meadow
 
 ---
 
@@ -225,11 +239,5 @@ The adventure includes 14 narrative slideshows with 100+ images — generated, m
 |----------|---------|
 | [ADVENTURE.yml](./ADVENTURE.yml) | Simulation state |
 | [skills/](../../skills/) | Game mechanics |
-| [kitchen/mothers-note.yml](./kitchen/mothers-note.yml) | The heart of the game |
-| [pub/README.md](./pub/README.md) | Cat family, strain menu |
-
----
-
-*Forked from adventure-3 on January 5, 2026.*
-
-*The cats remember. The gong waits. What will YOU do?*
+| [kitchen/mothers-note.yml](./kitchen/mothers-note.yml) | Mother's letter, which sets up the game |
+| [pub/README.md](./pub/README.md) | The pub, its cat family and menus |

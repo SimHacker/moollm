@@ -1,51 +1,50 @@
 # Indexes
 
-**One canonical source for each category.**
-
-The [README](../README.md) points here. These files point everywhere else. No duplication — semantic mip map at work.
+The [README](../README.md) links here. Each file in this folder is a list of one kind of thing in
+the repository, with a link and a short description for each entry, so that each list is kept in
+one place.
 
 ---
 
 ## Contents
 
-| Index | What's There |
+| Index | What it lists |
 |-------|--------------|
-| [DREAMS.md](./DREAMS.md) | 5 dreams from 4 dreamers — visitor dreams, healing dreams, GOOD DREAMS |
-| [DESIGNS.md](./DESIGNS.md) | 135 design docs — Sims archaeology, EVAL genre, ethics, architecture |
-| [SESSIONS.md](./SESSIONS.md) | 42+ sessions — narrative play, transformations, philosophical writings |
-| [ANIMALS.md](./ANIMALS.md) | 24 incarnated animals — monkeys, cats, kittens, dogs, puppies, turtles, worms |
-| [SLIDESHOWS.md](./SLIDESHOWS.md) | 14 slideshows, 100+ images, narrative visual galleries |
-| [PIONEERS.md](./PIONEERS.md) | The lineage — 22 giants we stand on |
-| [XANADU.md](./XANADU.md) | Could this be a substrate for Xanadu? The answer, told in order |
-| [FLUXX.md](./FLUXX.md) | Amsterdam Fluxx Championship — stats, cards, analysis |
+| [DREAMS.md](./DREAMS.md) | Dream sequences written for characters in the adventure world, and the design notes behind them |
+| [DESIGNS.md](./DESIGNS.md) | Design documents: research on The Sims, the theory behind characters, ethics, and system architecture |
+| [SESSIONS.md](./SESSIONS.md) | Transcripts and logs of play sessions and writing sessions |
+| [ANIMALS.md](./ANIMALS.md) | The animal characters in the adventure world: monkeys, cats, dogs, turtles, worms and others |
+| [SLIDESHOWS.md](./SLIDESHOWS.md) | Picture galleries made in the world, with captions and the prompts behind each image |
+| [PIONEERS.md](./PIONEERS.md) | The people and systems whose work MOOLLM builds on, with links to sources |
+| [XANADU.md](./XANADU.md) | Whether MOOLLM could support the features Ted Nelson's Project Xanadu asked for |
+| [FLUXX.md](./FLUXX.md) | A simulated tournament of the card game Fluxx: results, cards made during play, and analysis |
 
 ---
 
-## Other Indexes (Elsewhere)
+## Other indexes
 
 | Index | Location |
 |-------|----------|
-| **Skills** | [skills/INDEX.md](../skills/INDEX.md) — 117 skills in one dense read |
-| **Characters** | [examples/adventure-4/characters/](../examples/adventure-4/characters/) — 46 incarnated characters |
-| **Rooms** | [examples/adventure-4/](../examples/adventure-4/) — 101 rooms to explore |
-| **Framework** | [designs/eval/EVAL-INCARNATE-FRAMEWORK.md](../designs/eval/EVAL-INCARNATE-FRAMEWORK.md) — The deep philosophy |
+| **Skills** | [skills/INDEX.md](../skills/INDEX.md): every skill, one line each |
+| **Characters** | [examples/adventure-4/characters/](../examples/adventure-4/characters/): the characters in the main adventure world |
+| **Rooms** | [examples/adventure-4/](../examples/adventure-4/): the main adventure world and its rooms |
+| **Framework** | [designs/eval/EVAL-INCARNATE-FRAMEWORK.md](../designs/eval/EVAL-INCARNATE-FRAMEWORK.md): the overall design, in which skills are programs the model runs and rooms and characters are folders |
 
 ---
 
-## The Pattern
+## How the files are layered
 
-This is the mip map in action:
+Each level is shorter than the one below it, so a reader or a model can stop at the level of
+detail it needs:
 
 ```
-README.md (intro, 3 links)
+README.md (introduction)
     ↓
-indexes/ (consolidated lists)
+indexes/ (lists)
     ↓
 skills/INDEX.md, examples/adventure-4/
     ↓
-Individual GLANCE.yml files
+GLANCE.yml files (a few lines per skill or object)
     ↓
 Full SKILL.md, CHARACTER.yml, ROOM.yml
 ```
-
-Read what you need. Zoom in when curious. No wasted tokens.

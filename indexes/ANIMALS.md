@@ -1,8 +1,9 @@
-# Animal Sanctuary
+# Animals
 
-**24 incarnated animals** — souls with full CHARACTER.yml files, dreams, and personalities.
+The 24 animal characters in the adventure world. Each has its own folder with a `CHARACTER.yml`
+file that describes its personality, history and relationships, and some have recorded dreams.
 
-All animals live at [examples/adventure-4/characters/animals/](../examples/adventure-4/characters/animals/)
+They are all in [examples/adventure-4/characters/animals/](../examples/adventure-4/characters/animals/).
 
 ---
 
@@ -10,7 +11,7 @@ All animals live at [examples/adventure-4/characters/animals/](../examples/adven
 
 | Name | Description | Location |
 |------|-------------|----------|
-| [**Palm**](../examples/adventure-4/characters/animals/monkey-palm/) | Wise capuchin, once a cursed jade amulet, now whole and philosophical. Banana daiquiris. | pub/bar |
+| [**Palm**](../examples/adventure-4/characters/animals/monkey-palm/) | A capuchin monkey who was once the cursed paw from W. W. Jacobs's story "[The Monkey's Paw](https://en.wikipedia.org/wiki/The_Monkey%27s_Paw)", and now writes philosophy. Drinks banana daiquiris. | pub/bar |
 
 ---
 
@@ -18,25 +19,26 @@ All animals live at [examples/adventure-4/characters/animals/](../examples/adven
 
 | Name | Description | Location |
 |------|-------------|----------|
-| [**Stroopwafel**](../examples/adventure-4/characters/animals/cat-stroopwafel/) | The Matriarch of Many. Mother of eight. Hunter of mice. JUDGING. | Cat Cave |
-| [**Terpie**](../examples/adventure-4/characters/animals/cat-terpie/) | The Patriarch of Mellow. Father of eight. Perpetually half-closed all-seeing eyes. | Cat Cave |
+| [**Stroopwafel**](../examples/adventure-4/characters/animals/cat-stroopwafel/) | Mother of the eight kittens. Hunts mice and judges everyone. | Cat Cave |
+| [**Terpie**](../examples/adventure-4/characters/animals/cat-terpie/) | Father of the eight kittens. Very relaxed, eyes always half closed. | Cat Cave |
 
 ---
 
-## Kittens (8 Terpene-Named)
+## Kittens
 
-All children of Stroopwafel and Terpie. Each named after a cannabis terpene.
+The eight children of Stroopwafel and Terpie. Each is named after a terpene, one of the
+aromatic compounds in cannabis, and the Aroma column gives that terpene's smell.
 
 | Name | Terpene | Personality | Aroma |
 |------|---------|-------------|-------|
-| [**Myrcene**](../examples/adventure-4/characters/animals/kitten-myrcene/) | Myrcene | The Cuddle Puddle | Earthy, musky, herbal |
-| [**Limonene** (Lemon)](../examples/adventure-4/characters/animals/kitten-limonene/) | Limonene | The Zooming Kitten. ALWAYS moving. | Citrus, bright |
-| [**Linalool**](../examples/adventure-4/characters/animals/kitten-linalool/) | Linalool | The Floaty One. Serene. | Floral, lavender |
-| [**Pinene**](../examples/adventure-4/characters/animals/kitten-pinene/) | Pinene | The Alert One. Ears always up. | Pine, forest |
-| [**Caryophyllene**](../examples/adventure-4/characters/animals/kitten-caryophyllene/) | Caryophyllene | The Spicy One. Feisty. | Peppery, spicy |
-| [**Humulene**](../examples/adventure-4/characters/animals/kitten-humulene/) | Humulene | The Wise One. Old soul. | Hoppy, woody |
-| [**Terpinolene**](../examples/adventure-4/characters/animals/kitten-terpinolene/) | Terpinolene | The Dreamer. Stares at nothing. | Herbal, floral |
-| [**Ocimene**](../examples/adventure-4/characters/animals/kitten-ocimene/) | Ocimene | The Sweet One. Makes biscuits. | Sweet, tropical |
+| [**Myrcene**](../examples/adventure-4/characters/animals/kitten-myrcene/) | Myrcene | Likes to cuddle | Earthy, musky, herbal |
+| [**Limonene** (Lemon)](../examples/adventure-4/characters/animals/kitten-limonene/) | Limonene | Always running around | Citrus, bright |
+| [**Linalool**](../examples/adventure-4/characters/animals/kitten-linalool/) | Linalool | Calm | Floral, lavender |
+| [**Pinene**](../examples/adventure-4/characters/animals/kitten-pinene/) | Pinene | Alert, ears always up | Pine, forest |
+| [**Caryophyllene**](../examples/adventure-4/characters/animals/kitten-caryophyllene/) | Caryophyllene | Feisty | Peppery, spicy |
+| [**Humulene**](../examples/adventure-4/characters/animals/kitten-humulene/) | Humulene | Wise for a kitten | Hoppy, woody |
+| [**Terpinolene**](../examples/adventure-4/characters/animals/kitten-terpinolene/) | Terpinolene | A dreamer who stares into space | Herbal, floral |
+| [**Ocimene**](../examples/adventure-4/characters/animals/kitten-ocimene/) | Ocimene | Sweet; kneads with their paws | Sweet, tropical |
 
 ---
 
@@ -44,14 +46,14 @@ All children of Stroopwafel and Terpie. Each named after a cannabis terpene.
 
 | Name | Description | Location |
 |------|-------------|----------|
-| [**Biscuit**](../examples/adventure-4/characters/animals/dog-biscuit/) | I AM BISCUIT. Pub Comfort Dog. 65 lbs of pure love. Cannot look sad. | Cat Cave |
-| [**Butterscotch**](../examples/adventure-4/characters/animals/dog-butterscotch/) | Biscuit's partner. Love of his life. | Cat Cave |
+| [**Biscuit**](../examples/adventure-4/characters/animals/dog-biscuit/) | The pub's comfort dog, a 65-pound dog who was taken in by the cats. Cannot look sad. | Cat Cave |
+| [**Butterscotch**](../examples/adventure-4/characters/animals/dog-butterscotch/) | Biscuit's partner. | Cat Cave |
 
 ---
 
-## Puppies (8)
+## Puppies
 
-All children of Biscuit and Butterscotch.
+The eight children of Biscuit and Butterscotch.
 
 | Name | Personality |
 |------|-------------|
@@ -70,8 +72,8 @@ All children of Biscuit and Butterscotch.
 
 | Name | Description | Location |
 |------|-------------|----------|
-| [**Logo Turtle**](../examples/adventure-4/characters/animals/logo-turtle/) | Papert's turtle. Draws spirographs. Seymour's legacy. | varies |
-| [**Theo**](../examples/adventure-4/characters/animals/turtle-theo/) | The thinking turtle. | varies |
+| [**Logo Turtle**](../examples/adventure-4/characters/animals/logo-turtle/) | The turtle from Seymour Papert's Logo language, which draws as it moves. | varies |
+| [**Theo**](../examples/adventure-4/characters/animals/turtle-theo/) | Theo, another folder for the same Logo turtle character. | varies |
 
 ---
 
@@ -79,13 +81,14 @@ All children of Biscuit and Butterscotch.
 
 | Name | Description | Location |
 |------|-------------|----------|
-| [**Confetti Crawler**](../examples/adventure-4/characters/animals/worm-confetti-crawler/) | Cursor familiar. Rainbow confetti trails. Celebrates small wins. | everywhere |
+| [**Confetti Crawler**](../examples/adventure-4/characters/animals/worm-confetti-crawler/) | A worm that sprinkles emoji confetti, modeled on Rip Taylor on *The Gong Show*. Celebrates small wins. | everywhere |
 
 ---
 
-## Guestbook Visitors
+## Guestbook visitors
 
-Animals and creatures who've signed the pub guestbook but may not have full incarnations yet.
+Animals and other creatures who have signed the pub guestbook, some of whom don't have a
+character folder yet.
 
 See: [pub/guestbook/](../examples/adventure-4/pub/guestbook/)
 
@@ -100,10 +103,4 @@ See: [pub/guestbook/](../examples/adventure-4/pub/guestbook/)
 
 ## The Cat Cave
 
-Most animals congregate in the [Cat Cave](../examples/adventure-4/pub/bar/cat-cave/) — a cozy alcove behind the bar where Biscuit was first accepted by Terpie.
-
-**Population**: 2 cats + 8 kittens + 2 dogs + 8 puppies = 20 warm bodies in one pile.
-
----
-
-*"Don't talk about before. There was cold. Hunger. Then the pub door was open."* — Biscuit
+Most of the animals live in the [Cat Cave](../examples/adventure-4/pub/bar/cat-cave/), an alcove behind the bar where Terpie first accepted Biscuit: 2 cats, 8 kittens, 2 dogs and 8 puppies.
