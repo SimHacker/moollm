@@ -1,74 +1,57 @@
 # MOOLLM: A Tour for Hackers
 
-> **If you like taking things apart to see how they work, building things to understand them, or making systems do things they weren't supposed to — welcome.**
+This page is a technical tour of MOOLLM for people who like to take systems apart: what the
+pieces are, how they fit, and which files to read.
 
----
+## What it is
 
-## What You're Looking At
+MOOLLM uses a git repository as a world that a language model runs. The model plays the part
+that `eval()` plays in Lisp: it reads text and carries it out.
 
-MOOLLM treats the LLM as `eval()` for a microworld operating system.
-
-That might sound abstract. Here's what it means concretely:
-
-| Metaphor | Reality |
+| In the world | In the repo |
 |----------|---------|
-| The filesystem | is the world |
-| Directories | are rooms |
-| YAML files | are state |
-| Walk around | by changing directories |
-| Pick things up | by reading files |
-| Change the world | by writing files |
+| The world | the filesystem |
+| Rooms | directories |
+| Object and character state | YAML files |
+| Walking around | changing directories |
+| Looking at things | reading files |
+| Changing the world | writing files |
 
-Skills are programs. Characters are objects. The LLM runs them.
+Skills are Markdown and YAML instructions that the model reads and follows, much like programs.
+Characters are files that the model can play. If you have written Lisp macros, built or played
+a [MUD or MOO](https://en.wikipedia.org/wiki/MOO), or designed games where players did things
+you didn't plan, much of this will look familiar.
 
-If you've ever:
-- Written Lisp macros to extend the language
-- Built MUDs/MOOs and watched players surprise you
-- Made games where emergent behavior exceeded your simulation
-- Argued about Minsky vs McCarthy vs Papert
-- Believed that systems should be inspectable
+## Many characters in one model call
 
-...you'll recognize what we're doing here.
+In most multi-agent systems, each agent is a separate model call. Agent A's output is turned
+into text, sent to the API, and parsed by agent B, and so on. Every hop adds latency and cost,
+and some detail is lost each time something is summarized for the next agent.
 
----
+MOOLLM can instead simulate several characters inside a single model response. They share one
+context, so they can interrupt and answer each other directly. The project calls this
+speed-of-light simulation, and calls the one-call-per-agent approach "carrier pigeon".
 
-## The Core Hack: Speed of Light
+One example: a 33-turn game of [Fluxx](https://en.wikipedia.org/wiki/Fluxx) with a dozen
+characters (including cats), run in one API call where a call per turn would have needed 33
+([transcript](../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md#33-turns-of-pure-gezelligheid)).
+The full argument and the numbers are in
+[SPEED-OF-LIGHT-VS-CARRIER-PIGEON.md](SPEED-OF-LIGHT-VS-CARRIER-PIGEON.md), and the protocol is
+the [speed-of-light](../skills/speed-of-light/) skill.
 
-Most "AI agent" systems work like carrier pigeons:
+## Skills
 
-```
-Agent A thinks → serialize → API call → wait 500ms →
-  Agent B parses → thinks → serialize → API call → wait 500ms →
-    Agent C parses → thinks → ...
-```
+There are over 150 skills, listed in [skills/INDEX.md](../skills/INDEX.md). Some groups:
 
-Every boundary crossing: +latency, +noise, +cost, -coherence.
+### Inspecting what the model did
 
-**MOOLLM runs multiple agents inside one LLM call.**
-
-No serialization between them. No API round-trips. They share context. They interrupt each other. They riff. They argue.
-
-We ran a 33-turn card game with 12 characters in one API call. Traditional approach: 33+ round-trips. [Read the transcript](../examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md#-day-2--speed-of-light-simulation).
-
-[Full architectural argument](SPEED-OF-LIGHT-VS-CARRIER-PIGEON.md)
-
----
-
-## Stop 1: The Skill Ecosystem
-
-There are 117+ skills. Here are some categories:
-
-### Introspection (Watch Yourself Think)
-
-| Skill | What It Does |
+| Skill | What it does |
 |-------|--------------|
-| [cursor-mirror](../skills/cursor-mirror/) | 59 commands to inspect Cursor's internals — what it read, what it thought, what tools it called |
-| [skill-snitch](../skills/skill-snitch/) | Security audit for skills — static analysis + runtime surveillance |
-| [thoughtful-commit](../skills/thoughtful-commitment/) | Git commits that link to the reasoning that produced them |
+| [cursor-mirror](../skills/cursor-mirror/) | Reads Cursor's local database to show what the model read, what it reasoned, and which tools it called. 73 commands. |
+| [skill-snitch](../skills/skill-snitch/) | Audits skills: scans their files for risky patterns and compares what a skill says it will do with what it did. |
+| [thoughtful-commitment](../skills/thoughtful-commitment/) | Git commits that link to the reasoning that produced them. |
 
-cursor-mirror lets you watch the LLM's context assembly, tool calls, and thinking blocks. It's `strace` for AI.
-
-### Constraints (What Not To Do)
+### Rules against common model habits
 
 ```
 no-ai-slop       no-ai-bias        no-ai-joking
@@ -77,67 +60,56 @@ no-ai-moralizing no-ai-ideology    no-ai-customer-service
 no-ai-overlord   no-ai-soul
 ```
 
-These don't DO anything — they PREVENT behaviors. Load them all and the output becomes stark, direct, honest. No corporate-speak. No hedging. No sycophancy.
+These skills don't add abilities. Each one describes a habit to avoid, such as padding, flattery,
+hedging or moralizing, with examples. [no-ai-slop](../skills/no-ai-slop/SKILL.md) is the main one.
 
-### Simulation (Many Agents, One Mind)
+### Several viewpoints at once
 
-| Skill | The Hack |
+| Skill | What it does |
 |-------|----------|
-| [adversarial-committee](../skills/adversarial-committee/) | Multiple personas with incompatible values debate in real-time |
-| [society-of-mind](../skills/society-of-mind/) | Minsky's architecture: intelligence as agent interactions |
-| [speed-of-light](../skills/speed-of-light/) | The protocol for running many turns in one call |
+| [adversarial-committee](../skills/adversarial-committee/) | Several characters with conflicting values argue a question out. |
+| [society-of-mind](../skills/society-of-mind/) | Marvin Minsky's model of the mind as many small agents ([*The Society of Mind*](https://en.wikipedia.org/wiki/Society_of_Mind)). |
+| [speed-of-light](../skills/speed-of-light/) | How to run many turns in one call. |
 
-Standard ChatGPT gives you the statistical center — the bland, inoffensive average. An adversarial committee gives you the *shape* of the opinion space.
+Asking a model a question once tends to get the most typical answer. A committee of characters
+with different priorities shows the range of answers and where they disagree.
 
----
+## Reading a skill at the right level of detail
 
-## Stop 2: The Semantic Image Pyramid
-
-How do you organize documentation for 121 skills without drowning in text?
-
-**MOO-Maps**: multi-resolution reading, like MIP-maps for textures.
+Each skill has files at several sizes, so the model can read only as much as it needs. The idea
+is borrowed from [mipmaps](https://en.wikipedia.org/wiki/Mipmap), the smaller copies of a
+texture that graphics hardware uses for distant surfaces.
 
 ```
-Level        Size        Question
+File          Size            Question it answers
 ─────────────────────────────────────────────────
-👁️ GLANCE.yml   5-70 lines    "Is this relevant?"
-📇 CARD.yml     50-200 lines  "What can it do?"
-📜 SKILL.md     200-1000      "How does it work?"
-📚 README.md    500+          "Why was it built?"
+GLANCE.yml    5-70 lines      Is this relevant?
+CARD.yml      50-200 lines    What can it do?
+SKILL.md      200-1000 lines  How does it work?
+README.md     500+ lines      Why was it built?
 ```
 
-**The rule:** Never load a lower level without loading the level above first.
+Read them in that order and stop when you have enough. All the GLANCE files together are small
+enough to put in every prompt. The rules are in
+[constitution-core.md §15](../kernel/constitution-core.md#15-the-semantic-image-pyramid-concentrated-not-dry-universal).
 
-You can inject ALL glances into every prompt — they're tiny. CARD.yml gives you the interface. SKILL.md gives you the protocol. README.md is for deep context you rarely need.
+## Where the ideas come from
 
----
-
-## Stop 3: The Lineage
-
-This isn't new. It's a synthesis:
-
-| Tradition | What MOOLLM Takes |
+| Source | What MOOLLM takes from it |
 |-----------|-------------------|
-| **Adventure / Zork / LambdaMOO** | Filesystem as navigable space. Directories are rooms. |
-| **Logo (Papert, 1980)** | Microworlds that teach by being explored. The turtle was just the beginning. |
-| **Society of Mind (Minsky, 1986)** | K-lines: names as activation vectors. Many agents as one mind. |
-| **Self (Ungar/Smith, 1987)** | Prototype-based inheritance. Objects as clones, not classes. |
-| **The Sims (Wright, 2000)** | Object advertisements. Minimal simulation + player imagination = emergence. |
-| **Constructionism (Papert/Resnick)** | Build to understand. Play first, formalize later. |
+| [Colossal Cave Adventure](https://en.wikipedia.org/wiki/Colossal_Cave_Adventure), [Zork](https://en.wikipedia.org/wiki/Zork), [LambdaMOO](https://en.wikipedia.org/wiki/LambdaMOO) | A world made of rooms you move between, which players can extend. Here the rooms are directories. |
+| [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)) (Seymour Papert) | [Microworlds](https://en.wikipedia.org/wiki/Microworld): small worlds you learn by exploring. |
+| [*The Society of Mind*](https://en.wikipedia.org/wiki/Society_of_Mind) (Minsky, 1986) | [K-lines](https://en.wikipedia.org/wiki/K-line_(artificial_intelligence)), cues that bring back a whole set of related ideas. In MOOLLM, names do that for the model. Also the idea of a mind as many agents. |
+| [Self](https://en.wikipedia.org/wiki/Self_(programming_language)) (Ungar and Smith, 1987) | Objects made by copying other objects, with no classes. See [object-system/](object-system/README.md). |
+| [The Sims](https://en.wikipedia.org/wiki/The_Sims_(video_game)) (Will Wright, 2000) | Advertisements: each object announces what it can do for a character, and the character picks the best offer. A simple simulation that leaves the rest to the player's imagination. |
+| [Constructionism](https://en.wikipedia.org/wiki/Constructionism_(learning_theory)) (Papert, Resnick) | Learning by building things. Play first and formalize later. |
 
-If you're from the MIT AI Lab tradition: **this is that, for LLMs.**
+[MOO-HERITAGE.md](MOO-HERITAGE.md) goes into the MOO side in more detail.
 
-If you built MUDs: **this is that, with an LLM as the runtime.**
+## YAML with meaningful comments
 
-If you made games: **this is The Sims design philosophy applied to agents.**
-
----
-
-## Stop 4: YAML Jazz
-
-Why YAML instead of code?
-
-Because comments aren't ignored — they're semantic.
+MOOLLM stores state in YAML, and the comments matter. A normal parser drops them, but the model
+reads them:
 
 ```yaml
 character:
@@ -148,136 +120,114 @@ character:
     - protective        # of those he considers family
 ```
 
-The LLM reads `# but secretly wants to believe` and acts accordingly. The comment IS part of the program.
+The model reads `# but secretly wants to believe` and plays Marcus that way. The project calls
+this YAML Jazz; see the [yaml-jazz](../skills/yaml-jazz/) skill.
 
-This is **YAML Jazz**: structured data with semantic annotation. The model doesn't parse it — it *understands* it.
+## Play, learn, lift
 
----
-
-## Stop 5: Play-Learn-Lift
-
-The methodology:
+This is how new skills get made:
 
 ```
-PLAY → Try things. Make mistakes. Explore freely.
-  │     Low stakes. No spec. Just tinker.
-  │
-  ▼
-LEARN → Notice patterns. What worked? What failed?
-  │      Document for yourself.
-  │
-  ▼
-LIFT → Share for others. Make it reusable.
-       Turn your learning into a skill.
+PLAY  → Try things with no spec. Mistakes are cheap.
+LEARN → Notice what worked and what failed. Write it down for yourself.
+LIFT  → Turn it into something others can reuse: a skill.
 ```
 
-This is how MOOLLM grows. Someone plays with an idea. They notice a pattern. They lift it into a skill others can use.
+An example is the Confetti Crawler, which sprinkles emoji into the comments of YAML files.
+Written as prose instructions, the model kept getting it wrong: it skipped passes, lost state
+between steps and made up rules. The procedure was moved into a Python script that the skill
+calls, and now it gives the same result every time
+([case study](../skills/cursor-mirror/docs/CASE-STUDY-CONFETTI-CRAWLER.md)). The method is
+described in the [play-learn-lift](../skills/play-learn-lift/) skill.
 
-The Confetti Crawler (an emoji-spraying "worm familiar") started as play. Failed repeatedly as prose instructions. Got lifted into a Python sister script. Now it's a reusable skill.
+## Inspecting a session
 
----
-
-## Stop 6: Introspection
-
-**cursor-mirror** is the German toilet of AI.
-
-> *German toilets have a shelf. You can inspect what you've produced before flushing.*
-
-Most AI systems are French toilets — thoughts disappear instantly. cursor-mirror lets you examine:
-
-- What files did it read?
-- What was it thinking? (reasoning blocks)
-- What tools did it call?
-- What context was assembled?
+cursor-mirror shows what happened in a Cursor session after the fact, much as
+[strace](https://en.wikipedia.org/wiki/Strace) shows what a process did:
 
 ```bash
-cursor-mirror timeline @1      # Full event sequence
-cursor-mirror thinking @1      # Reasoning blocks
-cursor-mirror context-sources @1  # What went into context
-cursor-mirror tools @1 -v      # Every tool call
+cursor-mirror timeline @1         # Every event, in order
+cursor-mirror thinking @1         # The model's reasoning blocks
+cursor-mirror context-sources @1  # What went into the context
+cursor-mirror tools @1 -v         # Every tool call
 ```
 
-This is `strace` + `tcpdump` + `lsof` for LLMs.
+`@1` means the conversation with the most messages, `@2` the next, and so on. The full command list is in
+[skills/cursor-mirror/docs/COMMANDS.md](../skills/cursor-mirror/docs/COMMANDS.md).
 
----
+## Auditing skills
 
-## Stop 7: Trust and Security
+skill-snitch checks a skill before and after you use it:
 
-**skill-snitch** audits skills:
+- It scans the skill's files for patterns such as embedded secrets, sending data off the
+  machine, or dangerous commands.
+- It compares the tools a skill declares with the tools a session shows it used.
+- It assigns a trust level, from GREEN for core skills through BLUE, YELLOW and ORANGE to RED.
 
-- **Static analysis**: Patterns for secrets, exfiltration, dangerous ops
-- **Runtime surveillance**: What did it *actually* do vs what it *declared*?
-- **Trust tiers**: GREEN (core) → BLUE (verified) → YELLOW (community) → RED (dangerous)
+The patterns and rules are YAML files you can add to; see
+[SKILL-SNITCH-EXTENSIBILITY.md](SKILL-SNITCH-EXTENSIBILITY.md). The name comes from
+[Little Snitch](https://www.obdev.at/products/littlesnitch/), the macOS tool that shows which
+programs make network connections.
 
-The whole thing is [extensible via YAML](SKILL-SNITCH-EXTENSIBILITY.md):
-- Add your own patterns for new threats
-- Define surfaces (where to look)
-- Write analyzers (behavioral rules)
-
-It's Little Snitch for LLM agents.
-
----
-
-## Getting Started
+## Getting started
 
 ```bash
-git clone https://github.com/SimHacker/moollm
+git clone https://github.com/SimHacker/moollm.git
 cd moollm
 cursor .
 ```
 
-The `.cursorrules` and `.cursor/rules/` auto-load.
+In Cursor, the rules in `.cursorrules` and `.cursor/rules/` load automatically. Drivers for
+other tools, including Claude Code and GitHub Copilot, are in
+[kernel/drivers/](../kernel/drivers/README.md).
 
-**Read in this order:**
+Suggested reading order:
 
-1. `skills/INDEX.md` — 121 skills, narrative form
-2. `skills/bootstrap/CARD.yml` — how sessions wake up
-3. This document — you are here
-4. `designs/SPEED-OF-LIGHT-VS-CARRIER-PIGEON.md` — the core architectural argument
+1. [skills/INDEX.md](../skills/INDEX.md): every skill, with a short description
+2. [skills/bootstrap/CARD.yml](../skills/bootstrap/CARD.yml): what happens at the start of a session
+3. This page
+4. [SPEED-OF-LIGHT-VS-CARRIER-PIGEON.md](SPEED-OF-LIGHT-VS-CARRIER-PIGEON.md): running many characters in one call
 
-**Try something:**
+Something to try:
 
 ```
 "Invoke the adversarial-committee skill to debate whether MOOLLM is useful"
 ```
 
-Watch what happens. Use cursor-mirror to see what it did.
-
----
+Then use cursor-mirror to see what the model read and did.
 
 ## FAQ
 
-**Q: Is this prompt engineering?**
+**Is this prompt engineering?**
 
-Prompt engineering optimizes one prompt. MOOLLM creates a persistent microworld with state, inheritance, and composition. Skills call skills. Characters remember. Sessions build on sessions.
+Prompt engineering tunes a single prompt. MOOLLM keeps state in files between sessions:
+characters remember what happened, skills use other skills, and objects inherit from other
+objects.
 
-**Q: Is this just The Sims in text?**
+**Is this The Sims in text?**
 
-Yes. The Sims proved: object advertisements + minimal simulation + player imagination = emergent behavior. We're applying that to LLM agents.
+Partly. It borrows The Sims' approach: objects advertise what they offer, the simulation stays
+simple, and the player's imagination fills in the rest.
 
-**Q: Why not just use MCP/function calling?**
+**Why not use MCP or function calling for each agent?**
 
-MCP operates BETWEEN calls — carrier pigeons. MOOLLM operates DURING one call — speed of light. For multi-agent simulation, the difference is 33 round-trips vs 1.
+With [MCP](https://modelcontextprotocol.io/) or function calling, each step goes back out to the
+orchestrator and then into a new model call. Speed-of-light simulation runs many turns inside one
+response. For the Fluxx game above, that was one call instead of 33.
 
-**Q: Can I use this with Claude Code / other systems?**
+**Does it work outside Cursor?**
 
-MOOLLM is designed to be portable. The current implementation targets Cursor, but the architecture (skills as YAML + markdown, filesystem as world) works anywhere.
+Yes. Skills are plain Markdown and YAML, and the world is the filesystem, so any tool that lets a
+model read and write files can run it. The [drivers](../kernel/drivers/README.md) describe the
+differences between tools.
 
----
-
-## Keep Exploring
+## More
 
 | Where | What |
 |-------|------|
-| [skills/INDEX.md](../skills/INDEX.md) | All 121 skills |
-| [examples/adventure-4/](../examples/adventure-4/) | A pub with characters, games, and cats |
-| [skills/cursor-mirror/](../skills/cursor-mirror/) | Introspection tool |
-| [designs/](.) | Architecture documents |
-| [SPEED-OF-LIGHT-VS-CARRIER-PIGEON.md](SPEED-OF-LIGHT-VS-CARRIER-PIGEON.md) | Core argument |
-| [SKILL-ECOSYSTEM.md](SKILL-ECOSYSTEM.md) | npm for skills |
-
----
-
-*Skills are programs. The LLM is eval(). The filesystem is the world.*
-
-*Welcome to the microworld.*
+| [skills/INDEX.md](../skills/INDEX.md) | All skills |
+| [examples/adventure-4/](../examples/adventure-4/) | The main example world: a pub, a street, a maze, many characters |
+| [skills/cursor-mirror/](../skills/cursor-mirror/) | The inspection tool |
+| [designs/](.) | Design documents |
+| [SPEED-OF-LIGHT-VS-CARRIER-PIGEON.md](SPEED-OF-LIGHT-VS-CARRIER-PIGEON.md) | Many characters in one call |
+| [SKILL-ECOSYSTEM.md](SKILL-ECOSYSTEM.md) | A package registry for skills, like npm |

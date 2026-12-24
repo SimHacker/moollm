@@ -1,66 +1,82 @@
 # MOOLLM Object System
 
-How MOOLLM does objects: Self-style prototypes over the filesystem, with the LLM as universal
-resolver. Promoted here from where the ideas were first proven in the field
-([cauldron META-PLAN](../../skills/cauldron/META-PLAN.md),
-[SKILL-SECURITY-ARCHITECTURE](../SKILL-SECURITY-ARCHITECTURE.md),
-[DIRECTORY-AS-OBJECT](../../kernel/DIRECTORY-AS-OBJECT.md)) — per the
-[Opus review](../../skills/cauldron/REVIEW.2026-04-21.claude-opus-4.7.md): latent-space
-inheritance "generalizes MOOLLM's inheritance model to use the LLM as a universal resolver…
-the most novel thing… and the thing least specific to cauldron."
+MOOLLM objects work like objects in the [Self](https://en.wikipedia.org/wiki/Self_(programming_language))
+language: there are no classes. You make a new object by copying an existing one (its
+prototype), change what's different, and let everything else be looked up in its parents. In
+MOOLLM an object is a directory or a YAML file, and its parents are listed in the file. A parent
+can be another file, or the name of something the model already knows, such as a well-known
+character or protocol; the model fills in what the name implies. The pages below describe how
+this works, where it came from, and where it falls short.
 
 ## The docs
 
-| Doc | What |
+| Doc | What it covers |
 |-----|------|
-| [SELF-AND-MOOLLM.md](SELF-AND-MOOLLM.md) | The mechanism and the heritage — Self as an object-oriented RISC instruction set (via Ungar's SOAR); the Lisp lineage (Flavors, CLOS, the MOP); the Drescher schema lineage (Piaget → Minsky → Drescher → Leela AI, with the LLM as the grounding that finally arrived); the NeWS/TNT/HyperLook/Densmore–Rosenthal-patent parents; what MOOLLM adds to Anthropic's skill model (instantiation, multiple inheritance, QueryInterface marker files, character rooms); naming and structure as reflection — filenames as K-lines, directory listings as Sims-style advertisements guiding the LLM's program counter; `goto` for attention (`lookto`, `thinkto`, and advertisements as weighted `COMEFROM`); the meta-programming ladder whose upper rungs emit attention guidance instead of code |
-| [SCHEMA.md](SCHEMA.md) | The canonical object form: flat files, interfaces, `inherits:`, implied and scoped skill parents, views, embedded objects, cascade. Enforced by `skills/prototype/scripts/resolve.py lint --strict` |
-| [VOCABULARY-CLUSTERS.md](VOCABULARY-CLUSTERS.md) | The competing spellings for each object-system concept (delegation, cascade, placement, activation, behavior, envelopes...), counted, with reconciliation options. Ongoing work: [tasks/objsys-001](tasks/objsys-001-reconcile-vocabularies.yml) |
-| [LATENT-SPACE-INHERITANCE.md](LATENT-SPACE-INHERITANCE.md) | Multiple inheritance from concrete files AND named concepts in training data; inherit whole languages, protocols, and object systems by saying their names (or patent numbers); the naming discipline; failure modes |
-| [YOUTRACKDB-VS-MOOLLM.md](YOUTRACKDB-VS-MOOLLM.md) | Case study — JetBrains' class-based OO graph DB, compared *in order to inherit from it*: what each is better at; adaptors, bridges, emulators, drivers on the Self core |
-| [LIVE-OBJECTS-EXAMPLES.md](LIVE-OBJECTS-EXAMPLES.md) | The system running in public — Soul City / [MicropolisCore](https://github.com/SimHacker/MicropolisCore) (souls, content, human+LLM collaboration) and adventure-4 (built-in world) |
-| [DUBLIN-CORE-AND-THE-ADVENTURE-COMPILER.md](DUBLIN-CORE-AND-THE-ADVENTURE-COMPILER.md) | The strict machine-executable core under the rich semantic overlay — natural-language guards compiled to `guard_js` by an LLM resolving linter warnings; instance-first, not yet lifted; the Scott Adams lineage |
-| [HOMOICONICITY.md](HOMOICONICITY.md) | Does MOOLLM have it? Three of the four benefits, and the fourth is where PostScript was strongest. The forgotten half — PostScript's *environment* was also data (the dictionary stack), which is why the definition editor could exist, and which even Lisp closures fail. The hole located precisely: weights and assembled context are not in the repo. Why no single official language is needed (the naming-and-interface grammar plays that role, as a structural type system over the filesystem), why *multi-interpreter isomorphism* is the right target instead, and the constructive path — make the environment an artifact |
-| [ENDOSYMBIOSIS.md](ENDOSYMBIOSIS.md) | Composition the Margulis way — engulf working systems whole, let them keep their own genome (source, in its original language); gene transfer to the nucleus as crystallization; the specimens: Cross-Platform Troll, Wumpus's game cartridge, the coatroom grue, cross-game pieces, ebike safari, real↔imaginary map doors |
-| [HUMANSPLAINING.md](HUMANSPLAINING.md) | The named anti-pattern — wasting tokens telling an LLM what it already knows; AI slop's mirror image; the Skillscript case study; capability confinement belongs in the runtime, not the grammar |
-| [ANNOTATED-BIBLIOGRAPHY.md](ANNOTATED-BIBLIOGRAPHY.md) | Every YAML source cited by this series, annotated as human-readable prose with links back to the live files |
+| [SELF-AND-MOOLLM.md](SELF-AND-MOOLLM.md) | The mechanism and where it came from: Self, Lisp object systems, NeWS and HyperLook, Gary Drescher's schema mechanism, and COM. What MOOLLM adds to [Anthropic's skill format](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills/overview): skills that can be copied into instances, multiple parents, and marker files that say which interfaces an object supports. How file and directory names steer what the model reads next. |
+| [SCHEMA.md](SCHEMA.md) | The standard form of an object: files, interfaces, the `inherits:` list, views, objects inside objects, and how defaults cascade. Checked by `skills/prototype/scripts/resolve.py lint --strict`. |
+| [VOCABULARY-CLUSTERS.md](VOCABULARY-CLUSTERS.md) | The different YAML keys used for the same idea across the repo (delegation, cascade, placement and others), counted, with options for merging them. Work in progress: [tasks/objsys-001](tasks/objsys-001-reconcile-vocabularies.yml). |
+| [LATENT-SPACE-INHERITANCE.md](LATENT-SPACE-INHERITANCE.md) | Parents that are names instead of files: what a named parent gives you, how to choose names, and how it goes wrong. |
+| [YOUTRACKDB-VS-MOOLLM.md](YOUTRACKDB-VS-MOOLLM.md) | A comparison with JetBrains' [YouTrackDB](https://github.com/JetBrains/youtrackdb), an object-oriented graph database with classes: what each does better, and what MOOLLM could borrow. |
+| [LIVE-OBJECTS-EXAMPLES.md](LIVE-OBJECTS-EXAMPLES.md) | The object system in use in two public projects: Soul City in [MicropolisCore](https://github.com/SimHacker/MicropolisCore), and the adventure-4 example world. |
+| [DUBLIN-CORE-AND-THE-ADVENTURE-COMPILER.md](DUBLIN-CORE-AND-THE-ADVENTURE-COMPILER.md) | A small strict core that ordinary programs can run, under the free-form description that only a model reads, after the [Dublin Core](https://en.wikipedia.org/wiki/Dublin_Core) metadata standard. Conditions written in English are compiled by the model into JavaScript (`guard_js`). Compared with [Scott Adams](https://en.wikipedia.org/wiki/Scott_Adams_(game_designer))' adventure games. |
+| [HOMOICONICITY.md](HOMOICONICITY.md) | Whether MOOLLM keeps code and data in the same form, as Lisp and [PostScript](https://en.wikipedia.org/wiki/PostScript) do ([homoiconicity](https://en.wikipedia.org/wiki/Homoiconicity)). Mostly yes. The exceptions are the model's weights and the context it was given, which aren't in the repo. Also covers PostScript's dictionary stack, which made the running environment itself data. |
+| [ENDOSYMBIOSIS.md](ENDOSYMBIOSIS.md) | Building by including whole working programs in their original language, the way early cells took in bacteria that kept their own DNA ([symbiogenesis](https://en.wikipedia.org/wiki/Symbiogenesis)). Examples from the adventure world. |
+| [HUMANSPLAINING.md](HUMANSPLAINING.md) | Wasting the model's context explaining things it already knows, or inventing a private language where a known one would do. Argues that limits on what code can do belong in the runtime, not in the language. |
+| [ANNOTATED-BIBLIOGRAPHY.md](ANNOTATED-BIBLIOGRAPHY.md) | Every YAML file these pages cite, described in prose, with links to the files. |
 
-Reading order: SELF-AND-MOOLLM → LATENT-SPACE-INHERITANCE → the case studies. The annotated
-bibliography is the side-table: consult it when a citation points into YAML you don't want to
-context-switch into.
+Suggested order: SELF-AND-MOOLLM, then LATENT-SPACE-INHERITANCE, then the comparisons. Use the
+bibliography when a citation points into a YAML file you don't want to open.
 
 Primary sources in [`sources/`](sources/):
 
 | Source | What it is |
 |---|---|
-| [2016-com-synopsis.md](sources/2016-com-synopsis.md) | Don's COM synopsis, HN 2016, archived verbatim — the ancestor of the whole Selfish COM line. VBX's success disaster; `QueryInterface` as `dynamic_cast` plus aggregation and tear-offs; **dual interfaces** as the compiler thesis published in a vendor's IDL in 1993; "DCOM is where COM went off the deep end"; tooling dependency as the actual cause of death; and the closing call to skip the component middleman and target the JavaScript engine directly, which [the kernel](../../kernel/SELFISH-COM-IMPLEMENTATION.md#why-javascript-not-wasm) now does |
+| [2016-com-synopsis.md](sources/2016-com-synopsis.md) | Don Hopkins' summary of Microsoft [COM](https://en.wikipedia.org/wiki/Component_Object_Model), posted to [Hacker News in 2016](https://news.ycombinator.com/item?id=12975257) and archived verbatim. It covers `QueryInterface` (asking an object at run time whether it supports an interface), dual interfaces, why COM's dependence on tooling hurt it, and the suggestion to target the JavaScript engine directly instead of a component layer, which [the kernel](../../kernel/SELFISH-COM-IMPLEMENTATION.md#why-javascript-not-wasm) now does. |
 
-Prefer to listen? Don Hopkins reads (and digresses) this README on video:
-[MOOLLM Designs: Object System README](https://www.youtube.com/watch?v=0uBO6ZAcVTE) —
-corrected transcript in
+There is also a video of Don Hopkins reading this page with commentary:
+[MOOLLM Designs: Object System README](https://www.youtube.com/watch?v=0uBO6ZAcVTE). The
+corrected transcript is in
 [readings/2026-07-14-object-system-readme-reading.md](readings/2026-07-14-object-system-readme-reading.md),
-with a timestamped overlay track
-([.yml](readings/2026-07-14-object-system-readme-reading.yml)) modeling media-event
-injections: links, definitions, and preconfigured simulations synced to the video.
+and a [timestamped YAML file](readings/2026-07-14-object-system-readme-reading.yml) lists the
+links and definitions to show at each point in the video.
 
-## The heritage, one line each
+## Where the ideas come from
 
-- **Self** (Ungar & Smith 1987) — clone / override / delegate; the RISC core everything lowers to
-- **SOAR** (Ungar, Patterson, Séquin — Berkeley 1983–85) — Smalltalk On A RISC; the minimal-primitives discipline Self grew from
-- **Flavors → CLOS → MOP** (Cannon, Moon, Bobrow, Kiczales et al.) — mixins, method combination, multiple dispatch, open implementation
-- **NeWS / TNT / HyperLook** (Densmore, Gosling, Rosenthal, Hopkins, van Hoff) — multiple-inheritance OO PostScript shipped as system software; HyperCard-like editable scriptable UI; SimCity as live objects
-- **Densmore–Rosenthal patent** ([US5187786A](https://patents.google.com/patent/US5187786A/en)) — the Unix filesystem IS a class hierarchy, 1991
-- **Drescher** (*Made-Up Minds*, 1991, under Minsky) → **Leela AI** (Henry Minsky) — schema mechanism; the LLM supplies the grounding both generations lacked
-- **Minsky** — K-lines and Society of Mind: the activation mechanism and the agency model the whole thing runs on
-- **COM/OLE/ActiveX** — multiple interfaces per object; `QueryInterface` = `test -e <dir>/FOO.yml`
+- [Self](https://en.wikipedia.org/wiki/Self_(programming_language)) (David Ungar and Randall
+  Smith, 1987): copy an object, override some slots, delegate the rest to parents. Everything
+  else in MOOLLM's object system can be expressed in these terms.
+- [SOAR](https://dl.acm.org/doi/10.1145/800015.808182) (Smalltalk on a RISC, Berkeley, 1984):
+  the habit of keeping the set of primitives small, which Self grew out of.
+- [Flavors](https://en.wikipedia.org/wiki/Flavors_(programming_language)),
+  [CLOS](https://en.wikipedia.org/wiki/Common_Lisp_Object_System) and the
+  [Metaobject Protocol](https://en.wikipedia.org/wiki/The_Art_of_the_Metaobject_Protocol): Lisp
+  object systems with mixins, multiple dispatch, and an object system you can change from inside.
+- [NeWS](https://en.wikipedia.org/wiki/NeWS), [The NeWS Toolkit](https://en.wikipedia.org/wiki/The_NeWS_Toolkit)
+  and [HyperLook](https://hyperties.org/machine/applications/hyperlook/): an object-oriented
+  PostScript window system with multiple inheritance, and a HyperCard-like environment built on
+  it, in which SimCity ran with its interface as editable objects.
+- Owen Densmore and David Rosenthal's patent
+  [US5187786A](https://patents.google.com/patent/US5187786A/en) (filed 1991), "implementing a
+  class hierarchy of objects in a hierarchical file system".
+- [Gary Drescher](https://en.wikipedia.org/wiki/Gary_Drescher)'s schema mechanism, from his book
+  *Made-Up Minds* (1991), later continued by [Leela AI](https://leela.ai). In MOOLLM the language
+  model supplies the everyday knowledge those systems had to learn from scratch.
+- [Marvin Minsky](https://en.wikipedia.org/wiki/Marvin_Minsky)'s
+  [*Society of Mind*](https://en.wikipedia.org/wiki/Society_of_Mind) and
+  [K-lines](https://en.wikipedia.org/wiki/K-line_(artificial_intelligence)) (a cue that brings
+  back a whole set of related ideas). In MOOLLM, a name works as that cue for the model.
+- [COM](https://en.wikipedia.org/wiki/Component_Object_Model): one object, many interfaces. In
+  MOOLLM, asking whether an object supports interface `FOO` amounts to checking whether
+  `<dir>/FOO.yml` exists.
 
 ## Skills implementing this
 
 [prototype](../../skills/prototype/) · [object](../../skills/object/) ·
-[artifactory](../../skills/artifactory/) · [skill](../../skills/skill/) (the meta-skill) ·
-[file-system-object](../../skills/file-system-object/) · [k-lines](../../skills/k-lines/) ·
-[society-of-mind](../../skills/society-of-mind/) · [incarnation](../../skills/incarnation/) ·
-[character](../../skills/character/) · [empathic-templates](../../skills/empathic-templates/) ·
+[artifactory](../../skills/artifactory/) · [skill](../../skills/skill/) (the skill that
+describes skills) · [file-system-object](../../skills/file-system-object/) ·
+[k-lines](../../skills/k-lines/) · [society-of-mind](../../skills/society-of-mind/) ·
+[incarnation](../../skills/incarnation/) · [character](../../skills/character/) ·
+[empathic-templates](../../skills/empathic-templates/) ·
 [schema-mechanism](../../skills/schema-mechanism/) · [schema-factory](../../skills/schema-factory/) ·
 [schema](../../skills/schema/) · [leela-ai](../../skills/leela-ai/)
 
@@ -68,9 +84,12 @@ Kernel: [DIRECTORY-AS-OBJECT](../../kernel/DIRECTORY-AS-OBJECT.md) ·
 [SELFISH-COM-IMPLEMENTATION](../../kernel/SELFISH-COM-IMPLEMENTATION.md) ·
 [constitution-core](../../kernel/constitution-core.md)
 
-Prior designs: [SELF-ISH-INFLUENCES](../SELF-ISH-INFLUENCES.md) ·
+Earlier design notes: [SELF-ISH-INFLUENCES](../SELF-ISH-INFLUENCES.md) ·
 [GARNET-AMULET-PROTOTYPE-SYSTEM](../GARNET-AMULET-PROTOTYPE-SYSTEM.md) ·
 [PROTOTYPE-FRAGMENT-CONFIG](../PROTOTYPE-FRAGMENT-CONFIG.md) ·
 [DIRECTORY-AS-IUNKNOWN](../DIRECTORY-AS-IUNKNOWN.md) · [MOO-HERITAGE](../MOO-HERITAGE.md) ·
 [LINGUISTIC-MOTHERBOARD](../postscript/LINGUISTIC-MOTHERBOARD.md) ·
-[VISUAL-PROGRAMMING-LINEAGE](../VISUAL-PROGRAMMING-LINEAGE.md)
+[VISUAL-PROGRAMMING-LINEAGE](../VISUAL-PROGRAMMING-LINEAGE.md) ·
+[SKILL-SECURITY-ARCHITECTURE](../SKILL-SECURITY-ARCHITECTURE.md) ·
+[cauldron META-PLAN](../../skills/cauldron/META-PLAN.md), where several of these ideas were
+first tried

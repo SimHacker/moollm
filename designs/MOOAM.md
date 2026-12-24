@@ -1,14 +1,40 @@
-# MOOAM — MOO Access Management
+# MOOAM: MOO Access Management
 
-**MOOAM** is a virtual, standardized, best-of-breed **IAM (Identity and Access Management)** adapted and extended for LLMs. We use the same terms and concepts as cloud IAM so that if you know IAM, you know where to reach.
+MOOAM is how MOOLLM describes which tools, files and other resources a skill or character may
+use. It borrows its vocabulary from cloud
+[identity and access management (IAM)](https://en.wikipedia.org/wiki/Identity_and_access_management),
+so that anyone who has set up permissions on a cloud account will recognize the terms.
 
-**IAM alignment.** In IAM, a **principal** is who acts (user, service account, role). A **resource** is what they act on (bucket, file, VM, API). A **permission** is the right to perform an action (e.g. read, write, execute). A **grant** (or **policy** binding) assigns permission(s) to a principal on a resource. **Least privilege** means granting only the permissions needed. MOOAM uses these words in the same way and maps them to the LLM world.
+The IAM terms, as MOOAM uses them:
 
-**Mapping to LLMs.** Principals become **characters** (or skills acting as characters). Resources become: **tools** (invocable capabilities, e.g. read_file, run_terminal_cmd), **files** (filesystem paths), **paths**, **URLs**, **MCP resources** (resources exposed by MCP servers), **terminal**, **context** (ambient slot in the LLM). So when we say "grant permissions on a resource," we mean: grant this character permission to use these tools, or to read/write these files or paths or URLs, or to use the terminal, or to occupy ambient context. **All MOOLLM objects can participate** as principals or resources.
+- A **principal** is whoever acts: a user, a service account or a role in IAM; a character, or a
+  skill acting as a character, in MOOAM.
+- A **resource** is what gets acted on: a bucket, file or API in IAM; a tool, file, path, URL,
+  MCP resource, the terminal, or a place in the model's context in MOOAM.
+- A **permission** is the right to do one kind of thing, such as read, write or run commands.
+- A **grant** gives a principal some permissions on some resources.
+- [Least privilege](https://en.wikipedia.org/wiki/Principle_of_least_privilege) means granting
+  only what is needed.
 
-**See also:** [SKILL-PUBLISHING-POLICY.md](./SKILL-PUBLISHING-POLICY.md) (metadata fields **allowed-tools**, **permissions**), [SKILLS-CONSTITUTION-AND-PLAN.md](./SKILLS-CONSTITUTION-AND-PLAN.md) (§3.4). This design may later become a **skill** (e.g. a MOOAM skill with a **mooam-manager**) that implements and audits the model.
+Any MOOLLM object can be a principal or a resource.
 
-**Terminology: advisory vs deterministic.** MOOAM declarations are used in two distinct ways. (1) **Advisory guidance** — for the LLM (what it should try to follow) and for **LLM-behavior snitching tools** (skill-snitch, mitm-snitch): compare declared vs observed tool use, flag mismatches; no claim to attribute "who" acted or to enforce policy. (2) **Deterministic tooling** — tools that support **standard metadata, formats, protocols, and resource types**: they **filter and assemble** context by machine-readable rules (K-line activation, diffusion net, skill related/dependency and conditional activation), wire **dependency import/output graphs** (parameterized importer and exporter arcs), and **assemble or disassemble** compound resources into big-endian named subdirs and YAML and other resource file trees (see §6). Only the latter is deterministic; the former is aspirational.
+The fields skills use are defined in [SKILL-PUBLISHING-POLICY.md](./SKILL-PUBLISHING-POLICY.md)
+(`allowed-tools` and `permissions`) and summarized in
+[SKILLS-CONSTITUTION-AND-PLAN.md §3.4](./SKILLS-CONSTITUTION-AND-PLAN.md#34-permissions-mooam).
+
+## Two uses, only one of them enforced
+
+MOOAM declarations are used in two ways.
+
+1. **As guidance.** The model is told what a skill may do and tries to follow it. Auditing tools
+   such as [skill-snitch](../skills/skill-snitch/) compare what a skill declared with what a
+   session shows it did, and report differences. Neither enforces anything, and neither can say
+   for certain which character or skill made a given call (see
+   [Who acted?](#5-who-acted-we-dont-know-declarations-are-advisory)).
+2. **As input to ordinary programs.** Tools that read the declarations decide by fixed rules
+   which skills, tools and files are offered to the model at all, what is loaded into its
+   context, and how compound files are split up and put back together (§6). These results don't
+   depend on the model following instructions.
 
 ---
 
@@ -16,116 +42,171 @@
 
 ### 1.1 Principals
 
-Who is acting. In MOOAM we use **characters** as principals (when a skill runs, it acts as a character or group of characters, or as the moollm kernel itself). IAM would call this the principal identity. In practice the principal is **declared**, not observed: in one LLM call we cannot attribute tool use to a single principal (§5).
+The principal is a character, a group of characters, a skill acting as a character, or the
+MOOLLM kernel itself. It is declared, not observed: within one model call there is no way to
+tell which principal made a tool call (§5).
 
 ### 1.2 Resources
 
-What is being acted upon. In IAM, resources are objects, buckets, instances, etc. In MOOAM we map resources to what LLMs and orchestrators actually touch:
-
 | Resource type | Meaning | Examples |
 |---------------|---------|----------|
-| **tools** | Invocable capabilities | read_file, write_file, run_terminal_cmd, grep; MCP tools |
-| **files** | Filesystem paths | Paths on disk the skill may read or write |
-| **paths** | Path-like identifiers | File paths, directory paths |
+| **tools** | Things the model can call | read_file, write_file, run_terminal_cmd, grep; MCP tools |
+| **files** | Files on disk | Files the skill may read or write |
+| **paths** | File or directory paths | |
 | **URLs** | Network locations | HTTP(S) endpoints, GitHub URLs |
-| **MCP resources** | Resources exposed by MCP servers | Tools and resources from an MCP server |
-| **terminal** | Shell/command execution | Single resource: may use terminal or not |
-| **context** | Ambient slot in the LLM | Always-on context (high trust) |
+| **MCP resources** | Resources offered by an [MCP](https://modelcontextprotocol.io/) server | |
+| **terminal** | Running shell commands | One resource: either allowed or not |
+| **context** | A permanent place in the model's context | Always loaded; high trust |
 
-**Tools are resources.** Declaring **allowed-tools** is declaring which tool resources the skill may use. Permissions then say *what* the skill can do with them (read, write, execute, etc.).
+Tools count as resources. Listing a skill's `allowed-tools` says which tool resources it may
+call. Its `permissions` say what it may do with them.
 
 ### 1.3 Permissions
 
-A **permission** is the right to perform an action on a resource — same as in IAM. A **grant** is: principal (character) has permission(s) on resource(s). Example: character has **read** and **write** on file resources; has **terminal** on the terminal resource; has **ambient** on context. **Least privilege:** grant only the permissions needed.
+A permission is the right to do one kind of action on a resource. For example, a character may
+have **read** and **write** on files, **terminal** on the terminal, and **ambient** on context.
 
-### 1.4 Reach inferred from permissions
+### 1.4 Reach
 
-We do not use a separate "reach" field. **Reach** is inferred from permissions: no file/terminal permissions → prompt-only; **read** and/or **write** → files; **terminal** → terminal. **Ambient** is a permission on the context resource, not a place.
+There is no separate field for how far a skill can reach. It follows from the permissions: with
+no file or terminal permissions a skill works only through the prompt; **read** or **write**
+lets it touch files; **terminal** lets it run commands. **ambient** is a permission on the
+context resource.
 
 ---
 
-## 2. Permission catalogue (canonical)
+## 2. Permissions
 
-Skill metadata field: **permissions** (list of permission names). IAM uses the same word.
+Skills list these in the `permissions` field.
 
 | Permission | Resource(s) | Meaning | Notes |
 |------------|-------------|---------|-------|
-| **read** | file, paths, URLs | May read (e.g. read_file, grep). | |
-| **write** | file, paths | May write (e.g. write_file). | |
-| **files** | file, paths | May read and write files. | Shorthand for read + write. Postel: accept; emit **read**, **write** if canonical. |
-| **terminal** | terminal | May use the terminal (e.g. run_terminal_cmd). | Postel: accept **execute** as alias; emit **terminal**. |
-| **youtube** | youtube | May watch/use YouTube. | |
-| **ambient** | context | Lives in the LLM's head rent-free; always loaded. | **High trust.** Grant sparingly. |
-| **code** | code | May read or edit code (codebase, snippets). | |
-| **history** | history, session | May read session/chat history (e.g. cursor-mirror, transcripts). | |
-| **wizard** | * | Superuser; full override when needed. | Postel: accept **admin** or **cow** as aliases; emit **wizard**. |
+| **read** | files, paths, URLs | May read (read_file, grep). | |
+| **write** | files, paths | May write (write_file). | |
+| **files** | files, paths | May read and write. | Short for read + write. Readers accept it; writers may expand it to **read**, **write**. |
+| **terminal** | terminal | May run commands (run_terminal_cmd). | **execute** is accepted as another name. |
+| **youtube** | youtube | May watch or use YouTube. | |
+| **ambient** | context | Always loaded into the model's context. | High trust. Grant sparingly. |
+| **code** | code | May read or edit code. | |
+| **history** | history, session | May read session or chat history (cursor-mirror, transcripts). | |
+| **wizard** | * | Full access. | **admin** and **cow** are accepted as other names. |
+
+"Accepted as another name" follows [Postel's law](https://en.wikipedia.org/wiki/Robustness_principle):
+programs that read skill metadata accept the variants, and programs that write it use the name
+in the first column.
 
 ---
 
-## 3. Virtual tool names (cross-orchestrator)
+## 3. Tool names that work across orchestrators
 
-Tool names are not standardized across runtimes (Cursor, Claude, etc.). For **cross-LLM-orchestrator skills**, use a **standardized set of virtual tool names**: portable, declarative of intent. Each orchestrator maps virtual → real tool names. MOOLLM suggests a small **MOO canonical set** so skill-snitch and other tooling can understand declared intent regardless of runtime.
+Each orchestrator (Cursor, Claude Code and so on; see [kernel/drivers/](../kernel/drivers/README.md))
+names its tools differently. A skill meant for several of them can list generic tool names
+instead, and each orchestrator's driver maps those to its real tools. That also lets auditing
+tools understand a skill's declared tools whatever it runs in.
 
-In practice those names are **virtual, aspirational, declarative** — the skill declares what it intends to use; the orchestrator binds to real tools. MOOLLM **recommends** that every tool call include a required **why** parameter (WHY-REQUIRED; see PROTOCOLS.yml and kernel/tool-calling-protocol.md).
+The names say what the skill intends to use; the orchestrator decides which real tool that is.
+MOOLLM also recommends that every tool call carry a `why` argument explaining the call
+(WHY-REQUIRED in [PROTOCOLS.yml](../PROTOCOLS.yml); see
+[kernel/tool-calling-protocol.md](../kernel/tool-calling-protocol.md)).
 
-### 3.1 MOO suggested virtual tool names (canonical set)
+### 3.1 Generic tool names
 
-| Virtual name | Intent | Example real mappings |
+| Generic name | Intent | Real tool, for example |
 |--------------|--------|------------------------|
-| **file_read** | Read file(s) or path(s). | Cursor: `read_file`; Claude: (runtime-specific). |
-| **file_write** | Write or overwrite file(s). | Cursor: `write_file`; Claude: (runtime-specific). |
-| **file_search** | Search within files (e.g. grep, search). | Cursor: `grep`; Claude: (runtime-specific). |
-| **terminal_run** | Run a command in terminal/shell. | Cursor: `run_terminal_cmd`; Claude: (runtime-specific). |
+| **file_read** | Read files or paths. | Cursor: `read_file` |
+| **file_write** | Write or overwrite files. | Cursor: `write_file` |
+| **file_search** | Search inside files. | Cursor: `grep` |
+| **terminal_run** | Run a shell command. | Cursor: `run_terminal_cmd` |
 
-Orchestrators maintain a mapping (virtual → real) per runtime. Skills that target multiple orchestrators declare virtual names in **allowed-tools**; single-runtime skills may use real names. Postel: accept either; emit virtual when publishing cross-orchestrator, real when runtime-specific.
+Skills for several orchestrators should use the generic names in `allowed-tools`. A skill for one
+orchestrator may use its real names. Readers accept either.
 
 ---
 
-## 4. Skill metadata (grants)
+## 4. Skill metadata
 
-Skill metadata declares the **grants** for that skill when it acts: which **resources** (tools) it may use and which **permissions** it has on them.
+A skill's metadata holds its grants:
 
-- **allowed-tools** — Which tool resources the skill may invoke (list of tool names).
-- **permissions** — Which permissions the skill has (read, write, files, terminal, youtube, ambient, code, history, wizard).
+- **allowed-tools**: the tools the skill may call.
+- **permissions**: what it may do (read, write, files, terminal, youtube, ambient, code, history,
+  wizard).
 
-Example: allowed-tools include read_file; permissions include read but not write → read-only file access. Terminal in allowed-tools and **terminal** in permissions → may use terminal.
+For example, `read_file` in allowed-tools with **read** but not **write** in permissions means
+read-only file access. A terminal tool in allowed-tools plus **terminal** in permissions means
+the skill may run commands.
 
-Containment, snitch, and **mitm-snitch** (MOOCO-in-the-middle with local LLM) can use declarations to filter what is available and to monitor declared vs actual tool use (see §5).
+Containment tools, skill-snitch, and the planned mitm-snitch can use these declarations to limit
+what is offered and to compare declared tool use with actual use (§5). mitm-snitch would sit
+between the orchestrator and the model and use a local model to check tool calls as they happen.
 
-**Postel (consumers):** Accept liberal input. **permissions:** accept list of strings (read, write, files, terminal, youtube, ambient, code, history, wizard; alias execute → terminal, admin or cow → wizard; files = read + write); or accept legacy **reach** / **tier** and map to permissions (e.g. tier 0 → []; tier 1 → [read, write] or [files]; tier 2 → [read, write, terminal]); omit = infer from allowed-tools. **Emit:** canonical form (list of tool names, list **permissions**; may expand files → read, write).
+Programs that read metadata should accept:
+
+- `permissions` as a list of the names above, with the alternative names mapped (execute to
+  terminal; admin or cow to wizard; files to read + write).
+- The older `reach` or `tier` fields, mapped to permissions: tier 0 to `[]`; tier 1 to
+  `[read, write]` (or `[files]`); tier 2 to `[read, write, terminal]`.
+- No `permissions` at all, in which case permissions are inferred from `allowed-tools`.
+
+When writing metadata, emit a list of tool names and a `permissions` list using the main names.
 
 ---
 
 ## 5. Who acted? We don't know. Declarations are advisory.
 
-### 5.1 Principal attribution in one LLM call
+### 5.1 No attribution inside one call
 
-In a single LLM call — especially in a multi-turn, multi-character speed-of-light simulation — there is **no way to know who acted** or **who called the tool**. The model emits tool calls; we cannot attribute them to a single principal. We can know **who was in context** at the time (which skills, which characters were activated or mentioned), but context is a soup: ghosts of past instructions and earlier turns are still present. So the "principal" in MOOAM is not something we observe or verify; it is a **declaration** that accompanies the skill or character. These declarations are **advisory** and **aspirational** — they guide tooling, they do not determine ground truth about who did what.
+In one model call, especially one simulating many characters over many turns (see
+[speed-of-light](../skills/speed-of-light/)), there is no way to know which character or skill
+made a given tool call. The model emits the call; that is all anyone sees. We can know which
+skills and characters were loaded into the context at the time, but earlier instructions and
+turns are mixed in there too. So the principal in MOOAM is a declaration attached to a skill or
+character, not something observed or checked. It guides tools; it does not establish who did
+what.
 
-### 5.2 What declarations do: guide orchestrator and context assembly
+### 5.2 What declarations are used for
 
-MOOAM declarations (permissions, allowed-tools, grants) **guide** tools that operate on machine-readable context:
+Declarations (permissions, allowed-tools, grants) feed programs that make fixed decisions:
 
-- **Orchestrator** — Which skills, tools, and commands are available to the LLM in this session? The orchestrator **deterministically filters** using declarations: load and expose only what the activated skills and their permissions allow.
-- **Content assembly** — What gets included in the prompt or context window? **K-line activation**, **diffusion net**, and skill **related/dependency and conditional activation** networks use MOOAM metadata to decide what is pulled in. Declarations shape what the LLM "sees" as available.
-- **Snitch and mitm-snitch** — Compare declared vs observed tool use; flag mismatches. Still advisory: we report "this skill declared X but the transcript shows Y," not "principal A violated policy."
+- **The orchestrator** decides which skills, tools and commands the model gets in a session, and
+  offers only those the active skills and their permissions allow.
+- **Context assembly** decides what goes into the prompt. Skills' `related`, dependency and
+  conditional-loading fields, and the [K-lines](../skills/k-lines/) they mention, use MOOAM
+  metadata to decide what to load.
+- **skill-snitch and mitm-snitch** compare declared and observed tool use and report "this skill
+  declared X but the transcript shows Y". They don't claim that a particular principal broke a
+  rule.
 
-So we don't pretend to enforce IAM in the cloud sense. We use declarations to **filter and assemble** context deterministically, and to **tell the LLM** which skills and tools and commands are available — by machine-readable rules, not by the LLM's ability to "obey."
+This is not access control in the cloud sense. Declarations decide by fixed rules what the model
+is offered and what goes into its context; nothing depends on the model choosing to obey.
 
-### 5.3 Pretend Intelligence
+### 5.3 The model can't guarantee it follows the rules
 
-The LLM cannot enforce these rules 100% of the time. It can *pretend to* — follow them as best it can, declare intent (e.g. why), let advisory containment and snitch checks run — without claiming perfect enforcement. Richard Stallman calls such systems **Pretend Intelligence (PI)** to counter hype that asks people to trust them with their lives and control; we acknowledge the same limit and still find the model useful when we don't overclaim. MOOAM is in that spirit: useful guidance, not a guarantee.
-
-**Jazz standard** lists: **tools** (virtual tool names), **permissions**. Skills declare them; **mitm-snitch** can monitor and advise with a local LLM.
+A model can't follow these rules every time. It can try: follow them as well as it can, state
+why it calls each tool, and leave the checks to skill-snitch and the other tools, without
+claiming it enforces anything. Richard Stallman calls systems like this
+[Pretend Intelligence](./PRETEND-INTELLIGENCE.md), as a response to marketing that asks people to
+trust them with their lives. MOOAM accepts the same limit: it is guidance, not a guarantee.
 
 ---
 
-## 6. Resource deconstruction and reconstruction
+## 6. Taking compound resources apart and putting them back
 
-**Resource deconstruction** is the convention and tooling for turning **compound resources** (e.g. Cursor state, orchestrator session state) into **big-endian named** subdirs, YAML, and other resource file trees — and back. **Deconstruct** = compound → tree; **reconstruct** = tree → compound. Deterministic tools **assemble** and **disassemble** these resources using **standard metadata, formats, protocols, and resource types**. Wiring is expressed as **dependency import/output graphs** with **parameterized importer and exporter arcs**: which inputs a resource needs, which outputs it produces, and how they connect. So compound state can be broken into a navigable, K-line-friendly file tree and reassembled from it; the same conventions support deterministic context assembly and filtering (§5.2). This design may be expanded in a separate doc (e.g. resource-deconstruction or MOOCO); the name **resource deconstruction** / **reconstruction** (and **unpacked resource format** for the tree form) anchors the idea here.
+Some resources are single large files or databases, such as Cursor's saved state or an
+orchestrator's session state. Resource deconstruction is the convention, and the tooling, for
+turning one of these into a tree of directories and YAML files, and reconstruction turns the
+tree back into the original. Names in the tree put the most significant part first (for
+example `alan-kay-soul.yml` next to `alan-kay.yml`, or `2026-01-24-session.yml`), so related
+items sort together; see [kernel/naming/NAMING.yml](../kernel/naming/NAMING.yml).
+
+Each resource declares which inputs it needs and which outputs it produces, so tools can work
+out how the pieces connect and put them back in the right order. The tree form makes the state
+browsable and searchable, and the same conventions are used by the context assembly in §5.2. The
+tree is called the unpacked resource format. A fuller design may get its own document.
 
 ---
 
-## 7. Future: MOOAM as skill and mooam-manager
+## 7. Future: a MOOAM skill
 
-This design lives in `designs/MOOAM.md` for now. It may later be turned into a **MOOAM skill** (a "skell") with a **mooam-manager** — a dedicated component that interprets grants, audits declared vs actual tool use, and **advises** on MOOAM policy (and, where tooling does deterministic filtering, restricts what is available).
+This design may become a skill with a `mooam-manager` component that reads grants, audits
+declared against actual tool use, gives advice on policy, and, where tools already filter what
+the model is offered, restricts it.

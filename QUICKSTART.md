@@ -1,48 +1,46 @@
 # MOOLLM Quickstart
 
-**Get playing in 2 minutes** ⏱️
+How to look around, start playing, and add to the world.
 
----
+## Browse first
 
-## 👀 Browse First
+You can read everything on GitHub without installing anything:
 
-Explore on GitHub — no install needed:
-
-| Start Here | What You'll Find |
+| Start here | What's there |
 |------------|------------------|
-| 🔥 [examples/adventure-4/](./examples/adventure-4/) | The richest microworld — pub, NPCs, Palm the monkey |
-| 🧠 [skills/](./skills/) | ~80 skills — all the building blocks |
-| 📜 [designs/eval/EVAL-INCARNATE-FRAMEWORK.md](./designs/eval/EVAL-INCARNATE-FRAMEWORK.md) | The deep dive |
+| [examples/adventure-4/](./examples/adventure-4/) | The main example world: a pub, a street, a maze, and many characters, including Palm the monkey |
+| [skills/](./skills/) | About 150 skills, the instructions the model follows ([index](./skills/INDEX.md)) |
+| [designs/eval/EVAL-INCARNATE-FRAMEWORK.md](./designs/eval/EVAL-INCARNATE-FRAMEWORK.md) | How skills work as programs, in depth |
 
-Every directory has a README. Every YAML is literate and commented.
+Most directories have a README, and the YAML files are commented.
 
----
-
-## 🚀 Install & Run
+## Install and run
 
 ```bash
-git clone git@github.com:SimHacker/moollm.git
+git clone https://github.com/SimHacker/moollm.git
 cd moollm
-cursor .
+cursor .        # or: claude
 ```
 
 Or ask Cursor: *"Clone https://github.com/SimHacker/moollm.git and open it"*
 
-### ⏳ Wait for Indexing
+MOOLLM works in [Cursor](https://cursor.com/), Claude Code and other AI coding tools. The
+differences between them are handled by [drivers](./kernel/drivers/README.md).
 
-After opening moollm in Cursor for the first time, **give it time to index the repo**.
+### Wait for indexing
+
+The first time you open the repo in Cursor, let it finish indexing before you start. Search
+and context work much better once it has.
 
 1. Go to **Cursor → Settings → Cursor Settings**
-2. Navigate to **Indexing and Docs → Codebase Indexing**
+2. Open **Indexing and Docs → Codebase Indexing**
 3. Wait until it shows **100% indexed**
 
-The semantic search and context assembly work much better once indexing is complete.
+Then open a chat.
 
-**Then you're ready.** Open a chat. The repo IS the game.
+## Play
 
----
-
-## 🎮 Play
+Type commands as you would in a text adventure:
 
 ```
 > LOOK
@@ -51,104 +49,95 @@ The semantic search and context assembly work much better once indexing is compl
 > GET LAMP
 ```
 
-The LLM is your Dungeon Master. Directories are rooms. Files are objects.
+The model acts as the game master. Each directory is a room and each file in it is an object
+or character. You start in the garden, where the lamp is.
 
----
+## Build
 
-## 🏗️ Build
-
-Tell Cursor what you want:
+Tell the model what you want:
 
 > "Clone adventure-4 to my-adventure-1, start me in the pub."
 
-> "Add a garden west of the kitchen with a talking flower."
+> "Add a herb garden west of the kitchen with a talking flower."
 
-Or copy manually and edit the YAML directly.
+Or copy the files and edit the YAML yourself.
 
----
+## Example sessions
 
-## 📚 Learn from Sessions
-
-| Session | Highlights |
+| Session | What happens |
 |---------|------------|
-| [marathon-session.md](./examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md) | Palm's incarnation, 33-turn Fluxx |
-| [k-line-connections.md](./examples/adventure-4/characters/real-people/don-hopkins/sessions/k-line-connections.md) | K-line safari with conceptual pioneers |
+| [marathon-session.md](./examples/adventure-4/characters/real-people/don-hopkins/sessions/marathon-session.md) | Palm the monkey becomes a character, then a 33-turn game of Fluxx |
+| [k-line-connections.md](./examples/adventure-4/characters/real-people/don-hopkins/sessions/k-line-connections.md) | Simulated conversations with Ted Nelson, Marvin Minsky, Alan Kay and others about how their ideas connect, labelled as simulations |
 
-These are collaborative literature — see mechanics in action.
+These are logs of real play, and the easiest way to see how things work in practice.
 
----
-
-## 🗂️ What's In adventure-4?
+## What's in adventure-4
 
 ```
 examples/adventure-4/
 ├── characters/         # Players, NPCs, animals
-├── sessions/           # Play logs (shareable literature)
-├── start/              # Beginning room with lamp
-├── kitchen/            # Mother's note → your goals!
-├── pub/                # Social hub — games, NPCs, stage
-├── maze/               # 10 dark rooms, grues
-└── end/                # Treasury — the goal!
+├── garden/             # Where you start, with the lamp
+├── kitchen/            # Mother's note, which sets your goals
+├── coatroom/           # Change your character's identity
+├── pub/                # Games, characters, a stage
+├── street/             # Lane Neverending and its shops
+├── maze/               # 10 dark rooms and a grue
+├── end/                # The treasury
+└── home/               # Bring the treasure back here
 ```
 
-> 📚 Full structure: [examples/adventure-4/README.md](./examples/adventure-4/)
+The full layout is in [examples/adventure-4/README.md](./examples/adventure-4/README.md).
 
----
+## Core ideas
 
-## 🧠 Core Concepts
-
-| Concept | Meaning |
+| Idea | What it means |
 |---------|---------|
-| **FILES-AS-STATE** | No hidden memory — everything in files |
-| **YAML-JAZZ** | Comments carry semantic meaning |
-| **ROOMS** | Directories are places |
-| **K-LINES** | Names that activate conceptual clusters |
-| **SPEED-OF-LIGHT** | Many agents in one LLM call |
-| **POSTEL** | Interpret charitably, never crash |
+| FILES-AS-STATE | Nothing is kept in hidden memory. All state is in files you can read. |
+| [YAML-JAZZ](./skills/yaml-jazz/) | Comments in YAML carry meaning, and the model reads them. |
+| [ROOMS](./skills/room/) | Directories are places. |
+| [K-LINES](./skills/k-lines/) | A name that brings a whole set of related ideas to mind, after Marvin Minsky's [K-lines](https://en.wikipedia.org/wiki/K-line_(artificial_intelligence)). |
+| [SPEED-OF-LIGHT](./skills/speed-of-light/) | Simulating many characters and turns in one model call. |
+| [POSTEL](./skills/postel/) | Read input generously and don't fail on small mistakes, after [Postel's law](https://en.wikipedia.org/wiki/Robustness_principle). |
 
-> 📚 Full protocol list: [PROTOCOLS.yml](./PROTOCOLS.yml)
+All the named protocols are listed in [PROTOCOLS.yml](./PROTOCOLS.yml).
 
----
+## Recipes
 
-## 🔧 Quick Recipes
-
-### Add a Room
+### Add a room
 
 ```yaml
-# examples/adventure-4/garden/ROOM.yml
-room:
-  name: The Hidden Garden
-  exits:
-    south:
-      destination: ../kitchen/
+# examples/adventure-4/herb-garden/ROOM.yml
+name: The Herb Garden
+type: room
+description: |
+  Rows of herbs grow under a glass roof.
+exits:
+  east:
+    to: ../kitchen/
 ```
 
-### Add an Object
+To make it reachable, add a matching `west:` exit to `kitchen/ROOM.yml`.
+
+### Add an object
 
 ```yaml
-# examples/adventure-4/garden/flower.yml
-object:
-  name: Mysterious Flower
-  portable: true
-  actions:
-    SMELL: "You remember something you forgot..."
+# examples/adventure-4/herb-garden/flower.yml
+name: Mysterious Flower
+portable: true
+actions:
+  SMELL:
+    description: "Smell the flower"
+    effect: "You remember something you forgot..."
 ```
 
-> 📚 Full guide: [skills/room/](./skills/room/)
+More in the [room skill](./skills/room/).
 
----
+## Next steps
 
-## 📚 Next Steps
-
-| Goal | Read This |
+| Goal | Read |
 |------|-----------|
-| Understand the vision | [README.md](./README.md) |
-| Deep architecture dive | [EVAL-INCARNATE-FRAMEWORK.md](./designs/eval/EVAL-INCARNATE-FRAMEWORK.md) |
-| All skills | [skills/](./skills/) |
+| What MOOLLM is | [README.md](./README.md) |
+| How skills work as programs | [EVAL-INCARNATE-FRAMEWORK.md](./designs/eval/EVAL-INCARNATE-FRAMEWORK.md) |
+| A technical tour | [designs/MOOLLM-FOR-HACKERS.md](./designs/MOOLLM-FOR-HACKERS.md) |
+| All skills | [skills/INDEX.md](./skills/INDEX.md) |
 | All protocols | [PROTOCOLS.yml](./PROTOCOLS.yml) |
-
----
-
-> *The LLM is the Coherence Engine. The filesystem is the world. The chat is the adventure.*
-
-**Now go GET LAMP!** 🪔

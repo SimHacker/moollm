@@ -83,7 +83,7 @@ This file is here so that comparison can keep going. His words stay available, a
 
 These cite the term or tell stories around him. They are part of the discussion. They are not this essay granting his ethic to MOOLLM.
 
-- [MOOAM.md §5.3 Pretend Intelligence](./MOOAM.md) — cites the term while discussing advisory limits
+- [MOOAM.md](./MOOAM.md), "The model can't guarantee it follows the rules": cites the term where it explains why permission rules are advisory
 - [skills/no-ai-gloss/](../skills/no-ai-gloss/) — a skill note with its own terminology preference, pointing here
 - [skills/no-ai-slop/](../skills/no-ai-slop/) — a skill note that lists the term among loaded words, pointing here
 - [skills/no-ai-joking/examples/rms-stories-don-hopkins.yml](../skills/no-ai-joking/examples/rms-stories-don-hopkins.yml) — Don's RMS stories (house fire, gerbil, plants, Doctor)
