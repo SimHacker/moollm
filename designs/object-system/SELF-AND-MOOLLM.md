@@ -1,15 +1,82 @@
-# Self and MOOLLM — prototypes over the filesystem
+# Self and MOOLLM: directories as prototype objects
 
-MOOLLM's object model is David Ungar and Randall Smith's **Self** (OOPSLA '87, *Self: The Power
-of Simplicity*): no classes, no constructors — **objects, slots, and delegation**. Clone a
-prototype, override what's different, delegate everything else up an **ordered list of multiple
-parents**, first-match-wins.
+If you already organize AI work as folders of plain text, MOOLLM adds one rule: treat each
+directory as an object. A directory is an object, each file in it is a slot (a named value), an
+`inherits:` list names the prototypes it inherits from, copying a directory makes a new instance,
+and the instance stores only what differs from its prototype. When a reader, human, model or
+script, wants a slot the object doesn't have, it looks in the parents, in the order listed, and
+takes the first one it finds.
 
-Siblings: [LATENT-SPACE-INHERITANCE.md](LATENT-SPACE-INHERITANCE.md) — where the parent list
-goes beyond the filesystem · [YOUTRACKDB-VS-MOOLLM.md](YOUTRACKDB-VS-MOOLLM.md) —
-comparison-for-inheritance case study · [LIVE-OBJECTS-EXAMPLES.md](LIVE-OBJECTS-EXAMPLES.md) —
-the system running in public · [ANNOTATED-BIBLIOGRAPHY.md](ANNOTATED-BIBLIOGRAPHY.md) — every
-YAML file cited below, annotated as prose · Index: [README.md](README.md).
+The rule comes from [Self](https://en.wikipedia.org/wiki/Self_(programming_language)), the
+language David Ungar and Randall Smith designed at Xerox PARC and Stanford
+([*Self: The Power of Simplicity*](https://bibliography.selflanguage.org/_static/self-power.pdf),
+OOPSLA '87). Self has no classes. There are only objects, each object has slots, and some slots
+point to parent objects that lookups fall through to.
+
+## An example from this repo
+
+The Hunt the Wumpus maze in [adventure-4](../../examples/adventure-4/maze/) has two bottomless
+pits. One prototype file describes what a bottomless pit is and does, and each pit is a short
+file that inherits it:
+
+```
+examples/adventure-4/characters/fictional/wumpus-snorax/hazards/BOTTOMLESS-PIT.yml   229 lines, the prototype
+examples/adventure-4/maze/room-c/pit.yml                                              24 lines
+examples/adventure-4/maze/room-g/pit.yml                                              23 lines
+```
+
+The whole of the first pit's identity is its differences:
+
+```yaml
+# examples/adventure-4/maze/room-c/pit.yml (abridged)
+inherits: [../../characters/fictional/wumpus-snorax/hazards/BOTTOMLESS-PIT.yml]
+
+instance:
+  name: The Whispering Maw
+  shape: jagged
+  edges: crumbling
+  location: near east wall
+
+memory:
+  fallen: 7
+```
+
+Everything else, the draft warning in neighboring rooms, what happens when you walk in, how
+many pits a maze gets, comes from the prototype. Game moves are file operations, as the
+prototype's own comments list them: adding a pit is creating `room-x/pit.yml` pointing at the
+prototype; covering one is `mv room-c/pit.yml room-c/pit-covered.yml`; resetting is deleting
+the instance files.
+
+The lookup is deterministic, so it's a script, not a prompt.
+[resolve.py](../../skills/prototype/scripts/resolve.py) answers it:
+
+```
+$ python3 skills/prototype/scripts/resolve.py lookup examples/adventure-4/maze/room-c/pit.yml hazard
+found: .../wumpus-snorax/hazards/BOTTOMLESS-PIT.yml  via ../../characters/fictional/wumpus-snorax/hazards/BOTTOMLESS-PIT.yml
+  hazard = {canon: wumpus-1, id: bottomless-pit, mobile: false, on_enter: death, ...}
+```
+
+An object can have several parents. Bella Goth in
+[soul-city](../../examples/soul-city/characters/bella-goth/CHARACTER.yml) inherits from two
+skills, in order:
+
+```yaml
+inherits:
+  - skills/character
+  - skills/mind-mirror
+```
+
+A slot found in `skills/character` wins over one in `skills/mind-mirror`. The full rules (what
+counts as a slot, how directories, files and objects inside YAML files are addressed, which
+older spellings such as `parents:` are still read) are in [SCHEMA.md](SCHEMA.md). A small test
+object graph with a table of lookups and why each one resolves the way it does is in
+[skills/prototype/examples/lookup](../../skills/prototype/examples/lookup/README.md).
+
+Related pages: [LATENT-SPACE-INHERITANCE.md](LATENT-SPACE-INHERITANCE.md) covers parents that
+aren't files; [YOUTRACKDB-VS-MOOLLM.md](YOUTRACKDB-VS-MOOLLM.md) compares this with a database
+that has inheritance; [LIVE-OBJECTS-EXAMPLES.md](LIVE-OBJECTS-EXAMPLES.md) lists objects in use;
+[ANNOTATED-BIBLIOGRAPHY.md](ANNOTATED-BIBLIOGRAPHY.md) describes each YAML file cited below.
+Index: [README.md](README.md).
 
 ## The mapping
 
@@ -17,574 +84,311 @@ YAML file cited below, annotated as prose · Index: [README.md](README.md).
 |------|--------|
 | Object | Directory (or a single YAML file) |
 | Slot | File in the directory (or key in the YAML) |
-| Parent slot | `parents:` / `inherits:` entry |
+| Parent slot | An entry in `inherits:` |
 | Clone | `cp -r` |
-| Reflection | `ls` — slot access, not metaprogramming |
-| Message send | Read the slot; if absent, follow parents in order |
-| The world | The repo; git history is time travel |
+| Listing an object's slots | `ls` |
+| Message send | Read the slot; if it's absent, follow the parents in order |
+| The world | The repo, with git history as the record of every change |
 
-A character clones the character prototype. A room clones the room prototype. A cauldron brew
-clones the cauldron discipline. Each instance contains **only its overrides** — small, DRY,
-diffable against its prototype ([empathic-templates](../../skills/empathic-templates/) makes the
-schema side of this concrete: instances inherit from prototype schemas and carry only deltas,
-which is also the audit trail — see
-[SKILL-SECURITY-ARCHITECTURE](../SKILL-SECURITY-ARCHITECTURE.md)).
+Each instance contains only its overrides, so it's small and you can diff it against its
+prototype to see what is special about it. [empathic-templates](../../skills/empathic-templates/)
+applies the same idea to schemas: instances carry only their differences, and that list of
+differences doubles as the audit trail
+([SKILL-SECURITY-ARCHITECTURE](../SKILL-SECURITY-ARCHITECTURE.md)).
 
-Identity is location: `docs/configuration/` IS that brew. Moving the directory renames the
-instance; copying it instantiates a sibling
-([cauldron CARD, "identity_through_location"](../../skills/cauldron/CARD.yml)).
+An object's identity is its location. Moving a directory renames the instance, and copying it
+makes a sibling ([cauldron CARD, `identity_through_location`](../../skills/cauldron/CARD.yml)).
 
-## Why Self and not any of its descendants
+## Why Self
 
-Self is an **object-oriented RISC instruction set** — a small, orthogonal core (clone, override,
-delegate) that every CISC-y descendant compiles down to. Simpler than all of them, powerful
-enough to express all of them, fast *because* it's minimal — the same bet RISC made against
-microcoded instruction sets.
+Self is the smallest object model that works: copy an object, change some slots, and let
+everything else fall through to the parents. Class-based systems can be built out of those
+operations (Ungar, Chambers, Chang and Hölzle, *Organizing Programs Without Classes*, 1991), and
+the reverse is much harder. A model that has read Java, JavaScript, Python and Lua has seen all
+of them, and they all reduce to the same few moves:
 
-And that's not our metaphor — it's Self's actual parentage, and we inherit the heritage. Before
-Self, Ungar was an architect of **SOAR — Smalltalk On A RISC** (Berkeley, 1983–85): David
-Patterson and Carlo Séquin's RISC I/II project turned toward running Smalltalk-80 on a reduced
-instruction set, with Ungar's thesis (*The Design and Evaluation of a High Performance Smalltalk
-System*, 1986 ACM Doctoral Dissertation Award) contributing generation scavenging and the
-measurement discipline — find the small set of primitives that carries the whole dynamic object
-system, and make those fast. Self is SOAR's lesson applied to language design: strip the object
-model itself down to its RISC core. MOOLLM's `parents:` list pulls in that whole tradition —
-Patterson, Séquin, Ungar, the SOAR team — by name.
-
-The LLM has seen all the descendants extensively in training data,
-and Self's three instructions are the target they all lower to
-(from [SKILL-SECURITY-ARCHITECTURE](../SKILL-SECURITY-ARCHITECTURE.md)):
-
-- **Java / modern JS class syntax** — prototype becomes the class, clones become instances
-- **Original JS prototype chain** — `Object.create()` is literally Self delegation (Eich took
-  Self's core idea and crippled it: single parent, `new`, `this` confusion)
-- **NeWS object-oriented PostScript / TNT** — dict-stack delegation, ordered `/Parents` lists,
-  multiple inheritance in production window-system code (see the lineage section below)
-- **HyperCard** — button → card → stack delegation; MOOLLM object → room → parent directory
-- **CLOS / ScriptX generics** — multiple dispatch falls out of multiple parent slots
-- **Lisp Machine Flavors** — mixins are just multiple parents
-- **COM/IUnknown** — `QueryInterface` is checking whether a slot exists
-  ([DIRECTORY-AS-IUNKNOWN](../DIRECTORY-AS-IUNKNOWN.md))
-- **Lua metatables** — `__index` delegation, same idea
-- **Wyvern archetypes** — Steve Yegge's multiplayer RPG with player-wizards (begun 1996): every game object a property
-  list with one parent "archetype", designed before he'd heard of Self. Written up as
+- **JavaScript**: `Object.create()` is Self's delegation with a single parent.
+- **Lua**: a metatable's `__index` is delegation.
+- **NeWS object-oriented PostScript and TNT**: ordered `/Parents` lists with multiple
+  inheritance, in shipped window-system code (see the NeWS section below).
+- **HyperCard**: a message goes from button to card to stack, as a MOOLLM lookup goes from object
+  to room to parent directory.
+- **Lisp Machine Flavors and CLOS**: mixins are multiple parents.
+- **COM**: `QueryInterface` asks whether an object supports an interface, as `test -e
+  dir/CHARACTER.yml` does here ([DIRECTORY-AS-IUNKNOWN](../DIRECTORY-AS-IUNKNOWN.md)).
+- **Wyvern**: Steve Yegge's multiplayer game, where every object is a property list with one
+  parent "archetype", designed before he had heard of Self. He wrote it up as
   ["The Universal Design Pattern"](http://steve-yegge.blogspot.com/2008/10/universal-design-pattern.html)
-  (2008), on why prototypes suit open-ended, long-lived systems
+  (2008).
 
-The LLM doesn't need any one language's ceremony because the underlying move is always the same.
-When context calls for a class hierarchy it produces one; when it calls for HyperCard-style
-containment delegation it produces that — all compiled down to clone, override, delegate.
+Self also has a history of being fast because it is small. Before Self, Ungar worked at Berkeley
+on [SOAR, Smalltalk On A RISC](https://dl.acm.org/doi/10.1145/800015.808182) (ISCA '84), with
+David Patterson, his thesis advisor, as a co-author. His dissertation, *The Design and Evaluation
+of a High-Performance Smalltalk System*, won the 1986 ACM Doctoral Dissertation Award. The
+approach was the RISC one: find the few operations everything else depends on and make those
+fast. Self applies it to the object model, and the compiler work done on Self later went into
+Java's HotSpot and JavaScript's V8.
 
-## Multiple parents, ordered
+## Multiple parents, in order
 
-Unlike JavaScript's single chain, MOOLLM parents are a **list** —
-[`skills/prototype/`](../../skills/prototype/SKILL.md) (*"Self is one of this skill's
-prototypes"*) and `PROTOTYPES.yml` define ordered multiple parents with first-match-wins.
-A skill can inherit from a character prototype and a room prototype simultaneously. Flavors-style
-mixins with none of the MRO metaphysics: sweep the list left to right, first slot found wins.
+Unlike JavaScript's single chain, an `inherits:` entry is a list
+([skills/prototype](../../skills/prototype/SKILL.md)). Lookup checks the object's own slots,
+then each parent depth-first in the order listed, and the first match wins. A skill can inherit
+from a character prototype and a room prototype at once. There's no linearization algorithm to
+learn; you read the list left to right.
 
-### Named parent slots vs the parent array
+### Named parents
 
-One divergence from Self. In Self, a parent is an
-ordinary **named** slot marked with an asterisk (`parent*`, `traits*`):
-the name documents the parent's *role*, and dynamic inheritance means
-assigning to that specific named slot — reparent the `traits*` without
-touching anything else. NeWS's `class.ps` took the other road: parents
-in an ordered, **unnamed** array (`/Parents`), positions instead of
-roles, multiple inheritance by sweep order. MOOLLM's `parents:` /
-`invokes:` lists follow NeWS: ordered, positional, anonymous — though
-YAML jazz comments can annotate any entry with its role, which recovers
-Self's documentation-by-name without adding mechanism.
-
-The deeper divergence is what a parent reference *is*. In Self the
-parent slot holds the parent object itself. In MOOLLM a parent entry is
-**symbolic**: a relative path, a URL, a K-line, a skill name, or a plain
-natural-language string — resolved in context by the LLM, sometimes all
-the way into latent space
-([LATENT-SPACE-INHERITANCE](LATENT-SPACE-INHERITANCE.md)). Objects are
-never embedded in other objects by reference; **embedding is what the
-physical filesystem does**. The directory tree — and above it the git
-repo and the GitHub URL space — is the containment layer, used for
-addressing: identity is location, pointing is a path.
-
-Two conventions ride on that containment layer:
-
-- **Walking up for registries.** The LLM resolves a bare name by
-  climbing the physical containment tree looking for registries — a
-  `skills/` directory of locally named skills, a `characters/` index —
-  nearest match wins. Lexical scoping over directories: HyperCard's
-  button → card → stack delegation, done with `ls ..`.
-- **Typed containers with plural names.** A directory named with a
-  plural (`skills/`, `characters/`, `rooms/`, `sources/`) is a typed
-  container whose children are subdirectories keyed by dir-scoped
-  unique ids. The container carries its own metadata and
-  `INTERFACE.yml`, giving it behavior and defaults its children
-  inherit — their type, how to present them, what contract they answer
-  to ([DIRECTORY-AS-IUNKNOWN](../DIRECTORY-AS-IUNKNOWN.md)). The
-  container is the class-shaped thing; the children only carry deltas.
-
-So the two inheritance systems run on different substrates and meet in
-the object: **delegation follows symbolic references** (parents, K-lines,
-latent names) while **defaults flow down physical containment**
-(container interfaces, walking up for registries). A file inherits from
-what its YAML points at *and* from where it sits.
-
-### What naming the parents buys you
-
-Is the named parent slot worth it? Four things say yes:
-
-1. **Disambiguation by drilling down.** Self's directed resends route a
-   send through a specific named parent when several answer. An
-   anonymous array offers only position (fragile) or copying the slot
-   down (defeats delegation). MOOLLM gets this semantically — "use the
-   zork-mind's answer" — and note that characters already name their
-   parents in practice: the Cross-Platform Troll's minds are named
-   directories, de facto named parent slots.
-2. **Mode switching with a name.** Assigning a parent slot is Self's
-   classic dynamic-inheritance idiom, and the name makes the mode
-   dimension explicit and *orthogonal*: reassign the allegiance without
-   touching the traits. Revolutionary Chess reparents by role, not by
-   list position.
-3. **Mutation ergonomics.** A named-slot set is a map; an ordered
-   parent list is a sequence. Maps mutate better — add or remove a
-   parent without renumbering positions or worrying where it lands in
-   resolution order.
-4. **Diff and merge.** Keyed diffs beat positional diffs. Two branches
-   each adding a parent to a map merge cleanly; the same edits to a
-   sequence conflict on line order. In a git-native object system this
-   is not a detail.
-
-What names lose is explicit resolution order — why early Self had
-parent priorities, and why MOOLLM's list is ordered. The synthesis is
-already sitting in the notation: **a YAML map preserves key order as
-written**, so `parents:` as a map yields named roles *and*
-declaration-order resolution at once.
-
-And Self's asterisk convention drops straight into YAML unquoted:
-`traits*:` and `parent*:` parse as plain keys, because YAML only
-reserves `*` at the *start* of a scalar (the alias sigil). The
-collision is impossible and the sigils are even complementary — leading
-`*` is YAML's dereference-a-reference, trailing `*` is Self's
-this-slot-is-a-parent, per Self's own convention a notation rather than
-part of the name. YAML also ships a native single-document parents
-basket: the `<<: *anchor` merge key, which merges a referenced
-mapping's slots in — inheritance the YAML spec already paid for.
+Self writes a parent as an ordinary named slot with an asterisk, such as `parent*` or
+`traits*`. The name says what the parent is for, and you change one parent by assigning that one
+slot. YAML allows a trailing `*` in an unquoted key (it only treats a leading `*` as special), so
+the Self notation works as is:
 
 ```yaml
-traits*: ../traits/clonable      # named parent, Self notation, no quotes
-allegiance*: red-army            # reassign this one slot to defect
-parents*: baskets/revolutionary  # the whole ancestry, swappable at once
+# skills/prototype/examples/lookup/biscuit/OBJECT.yml
+traits*: ../cat        # Self-style named parent slot
+mood*: ../sleepy       # reassign this one to change mood, traits untouched
+name: Biscuit
 ```
 
-And there's a second-order move: **the parents basket** — one slot
-named `parents*` holding an intermediate object whose slots are the
-actual parents (the opposite of eggs-in-one-basket: all your parents in
-one basket). Swapping the basket swaps an entire *ancestry* atomically —
-mode switching at the lineage level, one assignment replacing a
-coherent set of parents designed to work together. MOOLLM's file-shaped
-version already exists: `PROTOTYPES.yml` *is* the basket; swap the
-file, swap the ancestry. Follow the thought one step further and it
-lands in Korz: a basket of named parents chosen per situation is a
-**context**. Self's named parent slot was the proto-dimension, and
-drilling down through a named parent is manually binding the coordinate
-that Korz binds implicitly.
+Named parents have practical advantages over a positional list. You can say which parent should
+answer when two of them have the slot. You can change one parent without touching the others.
+And in git, two branches that each add a named parent merge cleanly, where the same edits to a
+list conflict on line order. A YAML map keeps its keys in the order written, so named parents
+still have a lookup order.
 
-## The Lisp lineage — Flavors, CLOS, and the MOP
+A further step is a single parent slot that points to a file listing several parents.
+`PROTOTYPES.yml` works this way: replace the file and you replace the whole set of parents at
+once. A set of parents chosen to fit a situation is close to what [Korz](../korz/README.md)
+calls a context.
 
-The other heritage we inherit by name is the Lisp Machine line — the gloriously CISC end of the
-spectrum whose lessons Self's RISC core was partly a reaction to, and which MOOLLM gets back as
-*libraries* over that core:
+### Two ways an object gets its defaults
 
-- **Lisp Machine Flavors** (Howard Cannon, MIT, ~1979, named for the mix-in flavors at Steve's
-  Ice Cream near MIT) — invented **mixins** and method combination: `:before`/`:after`/`:around`
-  daemons composing behavior from multiple parents. MOOLLM's ordered `parents:` list is Flavors'
-  mixin list; MOOLLM's ambient skills (no-ai-slop et al., always-on constraints wrapping every
-  response) are `:around` methods in everything's combination.
-- **New Flavors** (David A. Moon, Symbolics, 1986) and **CommonLoops** (Bobrow, Kiczales et al.,
-  Xerox PARC) merged into **CLOS** (Bobrow, DeMichiel, Gabriel, Keene, Kiczales, Moon) — generic
-  functions and **multiple dispatch**: methods live outside classes and specialize on *all* their
-  arguments. MOOLLM's dispatch is the limit case: the LLM specializes on the entire context —
-  every argument, the room, the reading order, the ambient constraints — a generic function over
-  the whole world-state.
-- **Class precedence lists** — CLOS linearizes the diamond (later refined as Dylan's C3, now in
-  Python). MOOLLM keeps the *ordered-parents* idea but drops the linearization metaphysics:
-  first-match-wins left to right, and where slots genuinely blend, the reader reconciles in
-  context instead of an algorithm picking one ancestor.
-- **The MOP** (Kiczales, des Rivières, Bobrow — *The Art of the Metaobject Protocol*, 1991) —
-  the object system implemented *in itself*, its classes and dispatch reified as objects you can
-  subclass to change how the system works. MOOLLM has an implicit MOP, documented in
-  [DIRECTORY-AS-IUNKNOWN §Meta-Object Protocol](../DIRECTORY-AS-IUNKNOWN.md): how interfaces are
-  found (file patterns), how inheritance resolves (`inherits:`/`parents:` in YAML), how dispatch
-  works (skill loading and composition), how to extend (drop files in extension directories).
-  The kernel is the metaobject layer — and it's made of the same stuff as everything else:
-  editable files in the same repo, no privileged meta-level substrate. AMOP's dream of an "open
-  implementation" arrives trivially when the implementation is prose the interpreter reads.
+In Self a parent slot holds the parent object. In MOOLLM a parent entry is a reference: a
+relative path, a URL, a skill name, or a plain description such as "Garfield, the comic-strip
+cat". The first kinds resolve to files. The last kind has no file, and resolve.py lists it as
+unresolved for the model to answer from what it already knows
+([LATENT-SPACE-INHERITANCE](LATENT-SPACE-INHERITANCE.md)).
 
-The same move as everywhere else in this series: we don't reimplement method combination,
-multiple dispatch, or metaobject protocols — we **inherit that heritage by saying the names**
-(Cannon, Moon, Bobrow, Kiczales; "Flavors mixins", "CLOS generic functions", "AMOP"), and the
-latent prototypes come in carrying their whole tradition
-([LATENT-SPACE-INHERITANCE.md](LATENT-SPACE-INHERITANCE.md)). ScriptX (Kaleida's CLOS-descended
-multimedia language) rides the same K-line.
+The directory tree supplies a second set of defaults, by where a file sits:
+
+- **Walking up for registries.** A bare name is resolved by climbing the directory tree to the
+  nearest `skills/` or `characters/` directory that defines it, the way variables in nested
+  scopes shadow outer ones.
+- **Plural container directories.** A directory with a plural name (`skills/`, `characters/`,
+  `rooms/`) holds objects of one kind. It can carry an `INTERFACE.yml` or `CONTAINER.yml` with
+  defaults its children get, so the children only carry their differences
+  ([DIRECTORY-AS-IUNKNOWN](../DIRECTORY-AS-IUNKNOWN.md)).
+
+So a file inherits from what its `inherits:` list points at, and from where it sits.
 
 ## Anti-taxonomy
 
-Anti-taxonomy ([prototype GLANCE](../../skills/prototype/GLANCE.yml)): not trees
-(`Thing → Animal → Dog → Labrador`) but graphs
-(`biscuit ←→ labrador-traits ←→ friendly-traits ←→ palm`). Everything is concrete. Nothing is
-abstract — until you need an abstract parent, and then you name one from latent space
+The [prototype skill](../../skills/prototype/GLANCE.yml) calls this anti-taxonomy: don't start
+with a tree of abstract categories (`Thing → Animal → Dog → Labrador`). Start with concrete
+objects and link them to whatever they share (`biscuit ←→ labrador-traits ←→ friendly-traits`).
+Add an abstract parent only when you need one, and then you can often name one the model
+already knows instead of writing it ([LATENT-SPACE-INHERITANCE.md](LATENT-SPACE-INHERITANCE.md)).
+
+## The Lisp lineage
+
+The Lisp Machine object systems are the other ancestors:
+
+- **Flavors** (Howard Cannon, MIT, around 1979) introduced mixins and method combination:
+  `:before`, `:after` and `:around` methods composed from several parents. MOOLLM's ordered
+  `inherits:` list is a mixin list. Its always-on skills, such as
+  [no-ai-slop](../../skills/no-ai-slop/), which apply to every response, behave like `:around`
+  methods.
+- **CLOS** (Bobrow, DeMichiel, Gabriel, Keene, Kiczales, Moon), from New Flavors and Xerox's
+  CommonLoops, added generic functions with multiple dispatch: a method chosen by the types of all
+  its arguments, not just the first. CLOS orders a class's ancestors with a class precedence
+  list; MOOLLM uses the simpler first-match rule.
+- **The metaobject protocol** (Kiczales, des Rivières and Bobrow, *The Art of the Metaobject
+  Protocol*, 1991) implements the object system in itself, so you can change how lookup works by
+  subclassing it. MOOLLM's equivalent is that its lookup rules are ordinary files in the same
+  repo ([DIRECTORY-AS-IUNKNOWN §Meta-Object Protocol](../DIRECTORY-AS-IUNKNOWN.md)).
+
+MOOLLM doesn't reimplement these. When a design calls for one, naming it ("Flavors mixins",
+"CLOS generic functions") is usually enough for the model to apply what it knows about it
 ([LATENT-SPACE-INHERITANCE.md](LATENT-SPACE-INHERITANCE.md)).
 
-## The Drescher lineage — schemas, and the grounding that finally arrived
+## Drescher's schema mechanism
 
-The learning-engine side of the heritage runs Piaget → Minsky → Drescher → Leela AI → MOOLLM,
-and it's inherited the same way as everything else here: by invoking it in latent space, then
-refining and adapting it to the LLM mooniverse as skills.
-
-**Gary Drescher** wrote his PhD under Marvin Minsky at MIT — *Made-Up Minds: A Constructivist
-Approach to Artificial Intelligence* (MIT Press, 1991; preceded by *Genetic AI: Translating
-Piaget into Lisp*, 1986). The **schema mechanism**: Context → Action → Result units discovered
-from experience; **marginal attribution** (does the result follow the action more than chance?);
-**spinoff schemas** (add context when a schema is unreliable); **synthetic items** (invent a
-hidden-state hypothesis when no observable context explains the pattern — the mechanism
-*postulating objects* it cannot see); schema chaining as planning. A robot hand and eye in a
-Lisp microworld, learning Piagetian object permanence from scratch.
-
-**Henry Minsky** — Marvin's son — reimplemented the mechanism in Python at **Leela AI**
-(co-founded with Cyrus Shaoul and Milan Minsky; *Leela* is Sanskrit for divine play), driving it
-into neurosymbolic manufacturing intelligence: ConvNet perception feeding a symbolic schema
-core. The full chain is documented in this repo at
+Gary Drescher's MIT thesis under Marvin Minsky, *Made-Up Minds: A Constructivist Approach to
+Artificial Intelligence* (MIT Press, 1991), describes a program that learns from experience
+through units of the form context, action, result. It keeps statistics on whether a result
+follows an action more often than chance, adds context to schemas that are unreliable, and
+invents hidden-state items when nothing it can observe explains a pattern. Henry Minsky
+reimplemented the mechanism in Python at Leela AI, which he co-founded with Cyrus Shaoul and
+Milan Minsky. The chain of sources is in
 [skills/leela-ai/reference/drescher-lineage.yml](../../skills/leela-ai/reference/drescher-lineage.yml)
-(annotated in
+(described in
 [ANNOTATED-BIBLIOGRAPHY.md](ANNOTATED-BIBLIOGRAPHY.md#drescher-lineage--the-piaget-to-leela-chain-with-sources)).
 
-**What neither generation had: grounding.** Drescher's items were bit-vectors; the symbol
-grounding problem was the wall his Lisp — and any pre-LLM reimplementation — ran into. The
-LLM removes the wall: contexts, actions, and results can be natural-language propositions whose
-*meaning* the coherence engine evaluates. Marginal attribution over meaning instead of bits.
-That's exactly the extension list on
-[schema-mechanism](../../skills/schema-mechanism/GLANCE.yml): `symbol_grounding: "Items mean
-something"`, `causal_reasoning: "Why patterns hold"`, `natural_explanation: "Communicate
-discoveries"` — with lineage line `Piaget → Minsky → Drescher → MOOLLM` and Henry Minsky's
-`pyleela.brain` in the credits. This was not possible when Drescher was writing his thesis code,
-and not possible when Henry was reimplementing it — the resolver that grounds the symbols didn't
-exist yet.
-
-The skills inherit **directly from the thesis in latent space**: "Drescher's schema mechanism"
-and "Made-Up Minds" are parent names the LLM resolves richly, refined in-repo rather than
-respelled. [schema-factory](../../skills/schema-factory/) is the disciplined half of the hybrid —
-deterministic Python (lint, ingest, compose, context bundles) before LLM synthesis, with
-[Henry Minsky's blocksworld](../../skills/schema-factory/examples/henry-minsky-blocksworld.yml)
-as a worked example and a SCHEMA-SCHEMA that evolves via the same loop it governs. The
-[schema](../../skills/schema/) skill's schemapedia files the mechanism alongside JSON-Schema and
-Zod as one more schema tradition
-([mechanisms/drescher/](../../skills/schema/schemas/mechanisms/drescher/)).
-
-And the Minsky inheritance is doubled, the "Bester" pattern from
-[LATENT-SPACE-INHERITANCE.md](LATENT-SPACE-INHERITANCE.md): through Drescher's thesis advisor we
-inherit **K-lines** ([skills/k-lines/](../../skills/k-lines/)) — the activation mechanism this
-whole object system runs on — and **Society of Mind**
-([skills/society-of-mind/](../../skills/society-of-mind/)) — agencies of simple agents, which is
-what a MOOLLM session full of skills, characters, and ambient constraints *is*. Marvin's
-concepts organize the inheritance system that inherits from him.
+Drescher's items were bits with no meaning attached. With a language model reading them, the
+contexts, actions and results can be sentences, which is the extension
+[schema-mechanism](../../skills/schema-mechanism/GLANCE.yml) makes.
+[schema-factory](../../skills/schema-factory/) splits the work the same way as resolve.py:
+deterministic Python does the linting, ingesting and bundling of context, and the model does the
+synthesis. Its worked example is
+[Henry Minsky's blocksworld](../../skills/schema-factory/examples/henry-minsky-blocksworld.yml).
+Minsky's [K-lines](../../skills/k-lines/) and [Society of Mind](../../skills/society-of-mind/)
+are skills here too.
 
 ## What MOOLLM adds to Anthropic's skill model
 
-Anthropic Skills are documentation-first tool definitions — a solid foundation MOOLLM
-gratefully builds on ([skills/skill/](../../skills/skill/SKILL.md) §"Foundation: What We Share
-with Anthropic" lists all eight extensions). The ones that matter for the object system:
+Anthropic's Skills are tool definitions written as documentation, and MOOLLM builds on them
+([skills/skill](../../skills/skill/SKILL.md) §"Foundation: What We Share with Anthropic" lists
+the eight extensions). The ones that matter for the object system:
 
-**Instantiation.** An Anthropic skill is instructions; a MOOLLM skill is a **prototype that
-creates instances**. `INSTANTIATE` = clone: `skills/experiment/` carries templates and an
-`experiments/` directory of living instances; each run is an object with its own state files,
-history, and overrides. The skill is class AND instance the Self way — a full working object
-that is also the template ([artifactory](../../skills/artifactory/)).
+- **Instantiation.** A MOOLLM skill is a prototype that makes instances.
+  `skills/experiment/` holds templates and an `experiments/` directory of instances, each with
+  its own state files and history ([artifactory](../../skills/artifactory/)).
+- **Multiple inheritance.** Skills declare `inherits:` lists instead of standing alone.
+- **Interfaces as files.** UPPERCASE files in a directory are the interfaces it supports. One
+  directory can have SKILL, CARD, GLANCE, README, CHARACTER and PROTOTYPES files at once, and
+  `ls` shows which ([file-system-object](../../skills/file-system-object/SKILL.md)). Adding one
+  file adds an interface: a directory with `ROOM.yml` is a place, and adding `CHARACTER.yml`
+  makes it a room you can also talk to. COM needed 128-bit GUIDs because its interface names
+  shared one global registry. Here names are scoped by path, so they can be readable words, and a
+  readable name like `CHARACTER.yml` also tells the model what the file is.
+- **State files.** Skills are stateless instructions; MOOLLM objects keep state in `ROOM.yml`,
+  `CHARACTER.yml`, `RUN.yml`, session logs and so on, all in git.
 
-**Multiple inheritance.** Skills declare ordered `parents:`/`inherits:` (concrete paths and
-latent-space names alike) instead of standing alone — the whole subject of
-[LATENT-SPACE-INHERITANCE.md](LATENT-SPACE-INHERITANCE.md).
+## CARD.yml and The Sims' advertisements
 
-**Multiple interfaces per directory — the COM/OLE/ActiveX reading.** The UPPERCASE marker files
-in a directory are its exported interfaces, and checking for one is `QueryInterface`:
-`test -e <dir>/CHARACTER.yml` is `QueryInterface(IID_ICharacter, &ptr)`
-([file-system-object](../../skills/file-system-object/SKILL.md),
-[DIRECTORY-AS-IUNKNOWN](../DIRECTORY-AS-IUNKNOWN.md)). One directory exports SKILL + CARD +
-GLANCE + README + CHARACTER + PROTOTYPES simultaneously — classic COM multiple-interface
-composition with readable names instead of UUIDs, `ls` as the free type-checker, no registry.
-OLE's insight rides along: objects embed in other objects' containers and stay live, the way a
-skill instance lives inside another skill's directory.
+A CARD file is an interface definition, readable YAML where COM had a binary type library
+([card skill](../../skills/card/SKILL.md)). It also lists advertisements, a mechanism from
+The Sims ([sims-object-model](../sims/sims-object-model.md),
+[sims-find-best-action](../sims/sims-find-best-action.md)). Every Sims object advertises what
+it offers, such as "satisfies hunger", with a score computed from the Sim's current needs and
+personality. When the Sim acts on its own, the game picks the best-scoring advertisement. When
+the player clicks the object, the same list appears in a pie menu. Because each object carries
+its own advertisements, a new object works in any lot without changes to the game, which is why
+thousands of community-made objects could be added.
 
-Why COM needed GUIDs and MOOLLM doesn't: COM's interface names lived in one **flat global
-namespace** (the registry), so uniqueness had to be manufactured — 128 random bits, opaque to
-every reader, resolvable only through regsvr32 ceremony. MOOLLM's names are **scoped by path**:
-`skills/cauldron/CARD.yml` collides with nothing, and git remotes supply the global identity
-GUIDs were invented to fake. So the names get to be readable — and readable pays twice. For
-humans, `CHARACTER.yml` in a listing needs no lookup. For the LLM, it's the difference between
-a K-line and a cache miss: `{F37C775C-...}` activates nothing, while `CHARACTER.yml` pulls in
-the entire tradition of what character sheets are. COM's identifiers were hostile to both of its
-audiences; the filesystem's namespace discipline lets MOOLLM serve both with one name.
+A MOOLLM advertisement has a `score:` and a `condition:` ("PET-THE-CAT: score 80, condition:
+cat is present"), and cards list advertisements before methods, so a reader sees what an object
+offers before how it works. The model weighs the advertisements against the situation, with the
+number as a starting point; a person browsing the card picks one directly.
 
-**Interface composition makes new kinds of objects.** Because interfaces are files, dropping one
-file into a directory *adds a facet to a live object*. The canonical example: a directory with
-`ROOM.yml` is a place; add `CHARACTER.yml` **to the same directory** and it becomes a **character
-room** — a room that is somebody. A living room in the Pee-wee's Playhouse sense: like Chairry,
-Magic Screen, and Conky, the room itself is a character you can talk to, and it **watches and
-remembers what goes on inside it** — its state files (guestbook, photos, session logs, LOG.md)
-are its memory slots, appended as the world plays out inside it. Adventure-4's pub is exactly
-this: a room-object with a personality interface, whose subdirectories (guestbook, photos,
-rooms) are the things it remembers. Aggregation COM never made easy is one `cp` here.
+## Cheap reflection
 
-**State files as first-class slots.** Anthropic skills are stateless instructions; MOOLLM
-objects persist — `ROOM.yml`, `CHARACTER.yml`, `RUN.yml`, `RELATIONSHIPS.yml`, session logs.
-The three-tier split (platform skill → narrative instance → state persistence) means the
-prototype, the story, and the memory are separate files with separate lifecycles, all in git.
+Ungar's point about Self is that inspecting an object is just reading its slots, not a
+separate metaprogramming facility. In MOOLLM it's opening a file. "What was the author
+thinking?" is one file read: a META-PLAN file if someone wrote one, and its absence tells you
+no one did ([cauldron META-PLAN §1](../../skills/cauldron/META-PLAN.md)). Because it's cheap,
+people and models actually do it.
 
-## CARD.yml — interface definition AND dispatch table, inherited from The Sims
+## Names and layout tell the reader where to look
 
-The CARD deserves its own entry, because it's two classical artifacts fused. Read one way, it's
-an **interface definition** — the IDL/TypeLib role, dispatch metadata describing methods,
-properties, state, and inheritance, binary in COM but human-readable YAML here (the
-[card skill's pun stack](../../skills/card/SKILL.md) makes the lineage explicit: HyperCard's
-navigable unit, Microsoft's Type Library, Hewitt's actor signature, a dispatchable thread, a
-trading card). Read the other way, it's a **dispatch table for behavior selection** — and that
-half is inherited from the most successful plug-together object ecosystem ever shipped:
-**The Sims' advertisements**.
+When the reader is a model, file names and directory layout decide what it reads next. These
+conventions are written for that:
 
-The Sims mechanic ([sims-object-model](../sims/sims-object-model.md),
-[sims-find-best-action](../sims/sims-find-best-action.md)): every object broadcasts
-advertisements — "I satisfy hunger," "I provide fun" — with **procedural scoring** against the
-Sim's current motives and personality. Autonomous behavior is Find Best Action over the scored
-advertisements; **user-driven behavior is the same interaction set surfaced through pie menus**
-when you click the object. One declaration, two dispatch paths: the engine scores it for
-autonomy, the player picks it from the pie. That's why the ecosystem was plug-together —
-a new object drops into any lot and *just works*, because it carries its own advertisement
-table; no central registry of behaviors, no engine patch. Thousands of community objects later,
-the architecture had proven that advertisement-based dispatch scales socially, not just
-technically.
+- **The tree is the object graph.** Directories nest the way objects contain each other: repo,
+  area, skill or room or character, instances, sessions. A skill's `examples/` sit under it and
+  follow its rules. The path is the identity
+  ([cauldron's `identity_through_location`](ANNOTATED-BIBLIOGRAPHY.md#cauldron-card--identity-through-location-and-the-patron)).
+- **File names are search keys.** A well-named file tells a reader what it holds before it is
+  opened, so a directory listing works as a menu
+  ([yaml-jazz](../../skills/yaml-jazz/GLANCE.yml)). Pirolli and Card call this kind of cue
+  [information scent](https://en.wikipedia.org/wiki/Information_foraging).
+- **Most significant part first** ([skills/skill CARD, `directories_as_advertisements`](../../skills/skill/CARD.yml)):
+  `2026-01-24-description.yml` sorts by date, `RUN-001-name.yml` by sequence, so a sorted `ls`
+  reads as an outline. `example1.yml` tells you nothing.
+- **UPPERCASE is interface, lowercase is content.** `SKILL.md`, `CARD.yml`, `GLANCE.yml`,
+  `ROOM.yml` and `CHARACTER.yml` say what the directory supports; lowercase files are the
+  material itself.
+- **Read in order of detail.** GLANCE (is this relevant?), then CARD (what can it do?), then
+  SKILL (how does it work?), then README (why was it built?). Don't load a level without reading
+  the one above. Most questions are settled at GLANCE, a file of about 70 lines, and the
+  1000-line SKILL file is read only when the task is centered on that skill. It's the same idea
+  as storing a texture at several resolutions and drawing distant objects with the small one.
 
-MOOLLM's CARD advertisements are that mechanism, uplifted. Each advertisement carries a
-`score:` and a `condition:` ("PET-THE-CAT: score 80, condition: cat is present"), and the card
-skill's layout rule — **advertisements first, before methods** — is Sims engine wisdom
-translated to attention budgets: the LLM, like a Sim walking a lot, evaluates what's on offer
-before it reads how anything works. The two dispatch paths survive intact: the LLM scoring
-advertisements in context is Find Best Action (autonomy); a human browsing a CARD and picking an
-action is the pie menu (direct manipulation). And the scoring got the same upgrade Drescher's
-schemas got: The Sims scored advertisements with arithmetic over motive curves, MOOLLM scores
-them with a reader that understands the *situation* — procedural scoring generalized to semantic
-scoring, with the numeric `score:` kept as the prior.
+With these conventions the repo needs no registry or index server: names, listings and the
+reading order do that job.
 
-The through-line is personal and literal: pie menus in The Sims and advertisements-as-interfaces
-both trace to the same hands that built TNT's pie menus and HyperLook (see the NeWS lineage
-below) — and Will Wright's advertisement architecture was right in 1996 for the same reason it's
-right for LLMs now: **put the dispatch information on the object, in the vocabulary of the
-chooser.**
+## The Densmore–Rosenthal patent and NeWS
 
-## Reflection is cheap, and that changes behavior
-
-Ungar's point: in a classy language reflection is metaprogramming; in Self it's slot access. In
-MOOLLM it's opening a file. "What was the author thinking?" is one file open —
-a META-PLAN slot if reified, an absent file (itself information) if not. Because reflection is
-cheap, it actually happens. See the constellation model in
-[cauldron META-PLAN §1](../../skills/cauldron/META-PLAN.md): reify what's there; absence is
-honesty, not a gap.
-
-## Naming and structure as reflection — guiding the LLM's program counter
-
-The conventions aren't housekeeping; they're the **self-describing interface, property, and
-capability mechanism**. In a system whose interpreter is a reader, *what things are named and
-where they sit* is the dispatch table. Every convention below answers the same question: **what
-should the LLM look at next?**
-
-**The hierarchy is the object graph.** Directories nest the way objects contain: repo → area →
-skill/room/character → instances → sessions. Containment doubles as inheritance scope — a room's
-contents perform in its context, a skill's `examples/` inherit its discipline. The path IS the
-identity ([cauldron's `identity_through_location`](ANNOTATED-BIBLIOGRAPHY.md#cauldron-card--identity-through-location-and-the-patron)),
-so the hierarchy is also the namespace, the ownership model, and the cd-able world.
-
-**Filenames are K-lines.** From [yaml-jazz](../../skills/yaml-jazz/GLANCE.yml): well-written
-filenames are LLM-recognizable activation keys, and **the directory listing IS the advertisement
-index — Sims-style "what's available here?"**. `ls` is reflection (the slot dump), but it's also
-*attention guidance*: like a Sims object advertising "I satisfy hunger" to passing Sims, a
-well-named file advertises what reading it will satisfy. Will Wright was right in 1996 —
-advertisement-based dispatch scales, and here the advertisements are free because the names had
-to exist anyway.
-
-**Big-endian naming** ([skills/skill CARD, `directories_as_advertisements`](../../skills/skill/CARD.yml)):
-most significant component first — `2026-01-24-description.yml` groups by time, `RUN-001-name.yml`
-by sequence, `CARD.yml` by type. Sorted `ls` output becomes a semantic outline for free. The
-counter-examples are instructive: `example1.yml` advertises nothing; `fluxx-amsterdam-001.yml`
-buries the identifier.
-
-**UPPERCASE is interface, lowercase is content.** The casing convention is the type system:
-`SKILL.md`, `CARD.yml`, `GLANCE.yml`, `ROOM.yml`, `CHARACTER.yml` declare *what this directory
-responds to* (the QueryInterface reading above); lowercase files are the stuff itself. Duck
-typing by filename — [file-system-object](../../skills/file-system-object/SKILL.md) calls it
-quack-quack typing: a directory is an object to the degree its marker files quack, and a bare
-`CARD.yml` alone is already dispatchable (methods, advertisements, k-lines, navigation all work).
-
-**The pyramid is the reading order — and reading order is method dispatch.** GLANCE (is this
-relevant?) → CARD (what can it do?) → SKILL (how does it work?) → README (why was it built?),
-never loading a lower level without the one above. This is a **semantic mipmap**: the same
-object pre-rendered at every level of detail, exactly as graphics hardware stores a texture at
-1×1, 2×2, 4×4… so a distant surface never pays for texels it can't resolve. A skill glimpsed
-from across the corpus samples the 70-line GLANCE; walk right up to it and you page in the
-1000-line SKILL — and like GPU mip selection, the level is chosen by *distance to the object*
-(how central it is to the current task), not by what happens to be loaded. The pyramid is
-designed to guide LLMs exactly as much as people, because both readers share the same
-constraint: a limited token-and-attention budget that must never be spent rendering detail the
-query can't see. It's also the attention-budget analog of first-match-wins delegation: most
-queries resolve at GLANCE depth and never page in the rest. The LLM's "program counter" moves
-through the corpus guided entirely by names, listings, and mip levels — which is why MOOLLM
-needs no registry, no index server, and no schema catalog. The structure is the schema; the
-names are the query planner; the pyramid is the LOD system.
-
-**`goto` for attention: `lookto` and `thinkto`.** In a von Neumann machine, `goto` transfers
-control. In a machine whose interpreter is a reader, the transferable resource is attention —
-so the jump instructions are different. A **`lookto`** is an attention jump with I/O: a name,
-listing, or advertisement moves the program counter to a file or directory and pages content
-in. A **`thinkto`** is the latent-space jump, no I/O at all: a K-line — "Self's object
-system," "US5187786A," "a taco, overflowing" — lands the program counter somewhere in the
-training data instead of somewhere on disk. Every convention in this section compiles down to
-one or the other: big-endian names and marker files emit `lookto`s; K-lines emit `thinkto`s;
-the pyramid decides how *far* a `lookto` pages in. Dijkstra taught that `goto` is harmful
-because unstructured control flow can't be audited — the conventions here are exactly the
-structured-programming discipline for attention jumps: named, sorted, levelled, greppable.
-And The Sims' advertisements are the missing third instruction, the one INTERCAL proposed as
-a joke: **`COMEFROM`**. An advertisement is control transfer declared at the *destination* —
-the stove announces "come to me when hungry" and the scheduler decides who actually comes.
-`COMEFROM` is madness in deterministic code, which is why INTERCAL had it; with procedural
-scoring arbitrating the candidates it becomes the right primitive for an attention economy —
-a *weighted* `COMEFROM`, which is what a directory listing full of well-named files is. The
-gradient all three instructions follow has an established name: **information scent**, from
-Pirolli and Card's information-foraging theory — developed at Xerox PARC, the same building
-as LambdaMOO. Foragers follow scent cues toward information patches; well-named K-lines are
-concentrated scent.
-
-**The meta-programming ladder — and what its upper rungs emit.** Classic metaprogramming
-(Lisp macros, the MOP, C++ templates) emits *code*, executed by a deterministic machine.
-MOOLLM's generator stack — [cauldron](../../skills/cauldron/) plans,
-[artifactory](../../skills/artifactory/) protocols, [prototype](../../skills/prototype/)
-instantiation, the naming conventions above — climbs one rung higher: tools that generate
-code, then **tools that generate the instructions and structures that guide code-generating
-tools**. What the upper rungs emit is not an instruction stream but *attention guidance* —
-plans, names, listings, pyramids, advertisements: `lookto`s, `thinkto`s, and weighted
-`COMEFROM`s laid down in advance. The artifact is a bias on the object-tool's search through
-latent space, which is why a well-named directory listing is metaprogramming in this system,
-and why the MOP move (an object system for designing object systems) reappears here as a
-plan system for designing plan-following systems. The hedge against the meta-tower failure
-mode is the same as everywhere else in MOOLLM: instance-first, play-learn-lift — every rung
-up must be lifted from something running below it.
-
-## The NeWS lineage — parents MOOLLM inherits from literally
-
-MOOLLM doesn't just cite this prior art; it delegates to it, in the Self-reflective sense. The
-people are named parents in the `parents:` sense — and two of them (Don Hopkins, David
-Rosenthal) are incarnated characters in the very repos that run on this object model.
-
-**The Densmore–Rosenthal patent
-([US5187786A, 1991](https://patents.google.com/patent/US5187786A/en))** — *"Method and apparatus
-for implementing a class hierarchy of objects in a hierarchical file system"* (Sun). Owen
-Densmore and David Rosenthal proved in 1991 that the Unix filesystem IS a class hierarchy:
-directories as classes and instances, PATH files encoding inheritance chains, message sends via
-shell (`SEND aF001 methodA args`). This is the direct ancestor of
+**The patent.**
+[US5187786A](https://patents.google.com/patent/US5187786A/en), *"Method and apparatus for
+implementing a class hierarchy of objects in a hierarchical file system"*, by Owen Densmore and
+David Rosenthal at Sun Microsystems, was filed in 1991, granted in 1993 and expired in 2011. It
+implements Smalltalk-style classes with nothing but Unix directories and files: a class is a
+directory, a method is a file in it, an instance is a directory of instance-variable files, a
+`path` file in each class lists what it inherits from, and messages are sent from the shell
+(`SEND aF001 methodA args`). It needs no extra file attributes, which is why it also works in
+git, which doesn't store them. [repo-as-everything.md](../korz/repo-as-everything.md) goes
+through the patent in detail. It is a direct ancestor of
 [DIRECTORY-AS-OBJECT](../../kernel/DIRECTORY-AS-OBJECT.md) and the
-[file-system-object](../../skills/file-system-object/SKILL.md) grammar — not an analogy MOOLLM
-discovered, but a shape it inherited.
+[file-system-object](../../skills/file-system-object/SKILL.md) skill.
 
-**NeWS object-oriented PostScript (Densmore, Sun, 1986→).** Owen Densmore built the class system
-for NeWS (Gosling & Rosenthal's PostScript window system): class dictionaries on the dict stack,
-method lookup walking the chain, instance dicts holding per-object state. NeWS 1.0 delegated
-through a single `ParentDict`; TNT later added ordered `/Parents` lists and **multiple
-inheritance** with flatten caches — ordered multiple parents, first-match-wins, the exact shape
-of MOOLLM's `PROTOTYPES.yml`
+**NeWS object-oriented PostScript** (Densmore, Sun, from 1986). Densmore wrote the class system
+for NeWS, James Gosling and David Rosenthal's PostScript window system: classes as dictionaries
+on PostScript's dictionary stack, method lookup by walking the stack. NeWS 1.0 had one parent
+per class; TNT added ordered `/Parents` lists, multiple inheritance and lookup caches, the same
+shape as MOOLLM's ordered `inherits:`
 ([LINGUISTIC-MOTHERBOARD](../postscript/LINGUISTIC-MOTHERBOARD.md) §"Owen Densmore";
 [Densmore's 1986 Monterey paper](https://donhopkins.com/home/monterey86.pdf);
 [The NeWS Book](https://donhopkins.com/home/The_NeWS_Book_1989.pdf), ch. 6).
 
-**TNT — The NeWS Toolkit (Densmore, Gosling, Hopkins et al., Sun, 1988→).** A full UI toolkit
-built in that object system: windows, buttons, menus, canvases, pie menus, an X11 window manager.
-Proof that prototype/multiple-inheritance PostScript wasn't a curiosity — it shipped system
-software.
+**TNT, The NeWS Toolkit** (Densmore, Gosling, Hopkins and others, Sun, from 1988), was a full UI
+toolkit in that object system: windows, buttons, menus, pie menus and an X11 window manager.
 
-**HyperLook (Arthur van Hoff & Don Hopkins, Turing Institute, Glasgow, 1989–92).** Van Hoff's PdB
-compiled C to object-oriented PostScript (subclass PostScript classes from C and vice versa);
-with TNT it became HyperLook, née HyperNeWS née GoodNeWS — a HyperCard-like editable, scriptable,
-**networked** UI environment
-([Hopkins' HyperLook history](https://donhopkins.medium.com/hyperlook-nee-hypernews-nee-goodnews-99f411e58ce4)).
-HyperCard's button→card→stack delegation, but with real multiple-inheritance objects and
-PostScript graphics underneath.
-
-**SimCity for HyperLook (Hopkins, 1990–92).** Don dogfooded HyperLook by porting Will Wright's
-SimCity to it — the game as a stack of live, editable, scriptable objects. The thread runs
-straight through: NeWS objects → HyperLook cards → The Sims' object advertisements → MOOLLM
-directories advertising slots ([don-hopkins-projects](../don-hopkins-projects.md);
+**HyperLook** (Arthur van Hoff and Don Hopkins, Turing Institute, Glasgow, 1989–92) was a
+HyperCard-like environment built on NeWS, with real multiple-inheritance objects and
+PostScript graphics, and networked
+([HyperLook history](https://donhopkins.medium.com/hyperlook-nee-hypernews-nee-goodnews-99f411e58ce4)).
+Don Hopkins ported Will Wright's SimCity to it, with the game made of live, editable objects
+([don-hopkins-projects](../don-hopkins-projects.md);
 [VISUAL-PROGRAMMING-LINEAGE](../VISUAL-PROGRAMMING-LINEAGE.md)).
 
-Adjacent threads: [GARNET-AMULET-PROTOTYPE-SYSTEM](../GARNET-AMULET-PROTOTYPE-SYSTEM.md)
-(Myers/Hopkins at CMU — constraints + prototypes in Lisp) and [MOO-HERITAGE](../MOO-HERITAGE.md)
-(LambdaMOO: live objects, in-world building, delegation).
+Related: [GARNET-AMULET-PROTOTYPE-SYSTEM](../GARNET-AMULET-PROTOTYPE-SYSTEM.md) (Brad Myers's
+prototype and constraint systems in Lisp at CMU) and [MOO-HERITAGE](../MOO-HERITAGE.md)
+(LambdaMOO: live objects, building from inside the world, delegation).
 
-**OpenLaszlo and instance-first programming (Laszlo Systems, 2001→).** The thread continues past
-NeWS: at Laszlo Systems, Don worked with **Oliver Steele** and **Henry Minsky** (the same Henry
-of the Drescher lineage above — the parents keep reappearing) on OpenLaszlo, prototype-based
-LZX with push constraints. Steele's
-[*Classes and Prototypes*](https://blog.osteele.com/2004/03/classes-and-prototypes/) (2004)
-named the methodology this whole object system practices: **instance-first development** —
-"implement functionality for a single instance, then refactor the instance into a class… This
-avoids premature abstraction… It's easier to generalize from two examples than from one." The
-**Instance Substitution Principle** made the refactor free: an instance can be replaced by its
-own class definition without changing semantics, because instance-member and class-member
-definitions are syntactically parallel — prototype-based, à la Self. **Defer abstraction until
-the problem's shape is known and you have working instance prototypes in hand.** MOOLLM
-institutionalized this as [play-learn-lift](../../skills/play-learn-lift/SKILL.md) (PLAY with a
-concrete instance, LEARN its seams, LIFT it into a skill only when a second real caller exists),
-and the Garnet doc draws the full line:
-[Sketchpad → Garnet → OpenLaszlo → Svelte → MOOLLM](../GARNET-AMULET-PROTOTYPE-SYSTEM.md).
-Anti-taxonomy above is the same law stated statically; instance-first is its process form.
-
-The reflexive kicker: the patent's co-author has a character directory in WillWrightShowForFood
-(`characters/david-rosenthal/`), and Don Hopkins has one in
-[adventure-4](../../examples/adventure-4/characters/real-people/don-hopkins/). The system whose
-object model descends from their work now instantiates them as objects in it. Inheritance in the
-Self-reflective sense: the parents are in the world.
+**OpenLaszlo and instance-first development** (Laszlo Systems, from 2001). At Laszlo, Don
+Hopkins worked with Oliver Steele and Henry Minsky on OpenLaszlo's prototype-based LZX
+language. Steele's [*Classes and Prototypes*](https://blog.osteele.com/2004/03/classes-and-prototypes/)
+(2004) describes instance-first development: "implement functionality for a single instance,
+then refactor the instance into a class… This avoids premature abstraction… It's easier to
+generalize from two examples than from one." MOOLLM's version is
+[play-learn-lift](../../skills/play-learn-lift/SKILL.md): work with a concrete instance, learn
+where it varies, and turn it into a skill only when a second real use exists.
 
 ## Primary sources
 
-The Self bibliography index holds nearly every paper as PDF:
+The Self bibliography holds nearly every paper as a PDF:
 [bibliography.selflanguage.org](https://bibliography.selflanguage.org/)
 
-The RISC claim, in the authors' own hand:
-
-- [Self: The Power of Simplicity (Ungar & Smith, OOPSLA '87 / LaSC '91, PDF)](https://bibliography.selflanguage.org/_static/self-power.pdf)
-  — the kernel: objects, slots, message send, delegation; even state access is a send
+- [Self: The Power of Simplicity (Ungar & Smith, OOPSLA '87 / LaSC '91, PDF)](https://bibliography.selflanguage.org/_static/self-power.pdf):
+  objects, slots, message sends and delegation; even reading a variable is a message send.
 - [Architecture of SOAR: Smalltalk on a RISC (Ungar, Blau, Foley, Samples, Patterson, ISCA '84)](https://dl.acm.org/doi/10.1145/800015.808182)
-  — the literal RISC; Patterson on the author list makes the lineage one hop, not an analogy
-- *Organizing Programs Without Classes* (Ungar, Chambers, Chang, Hölzle, LaSC '91) — building
-  class-like systems from the primitives; the proof of "program all other object systems out of it"
-- [Self (Ungar & Smith, HOPL III, 2007, PDF)](https://worrydream.com/refs/Ungar_2007_-_Self_(HOPL).pdf)
-  — the retrospective
+- *Organizing Programs Without Classes* (Ungar, Chambers, Chang, Hölzle, LaSC '91): how to build
+  class-like structure from prototypes.
+- [Self (Ungar & Smith, HOPL III, 2007, PDF)](https://worrydream.com/refs/Ungar_2007_-_Self_(HOPL).pdf):
+  the authors' retrospective.
 
-The compiler line: *An Efficient Implementation of SELF* (Chambers, Ungar, Lee, OOPSLA '89, maps);
+The compiler papers: *An Efficient Implementation of SELF* (Chambers, Ungar, Lee, OOPSLA '89);
 *Polymorphic Inline Caches* (Hölzle, Chambers, Ungar, ECOOP '91); *Debugging Optimized Code with
-Dynamic Deoptimization* (Hölzle, Ungar, PLDI '92) — all on the bibliography index.
+Dynamic Deoptimization* (Hölzle, Ungar, PLDI '92). All are on the bibliography site.
 
-The Randy Smith line — experience first, subjectivity second:
+Randall Smith's papers:
 
-- [Experiences with the Alternate Reality Kit (Smith, CHI+GI '87, PDF)](https://worrydream.com/refs/Smith_R_1987_-_Experiences_With_The_Alternate_Reality_Kit,_An_Example_of_the_Tension_Between_Literalism_and_Magic.pdf)
-  — the literalism/magic axis, at PARC, before Self
+- [Experiences with the Alternate Reality Kit (Smith, CHI+GI '87, PDF)](https://worrydream.com/refs/Smith_R_1987_-_Experiences_With_The_Alternate_Reality_Kit,_An_Example_of_the_Tension_Between_Literalism_and_Magic.pdf),
+  from PARC, before Self
 - *Programming as an Experience: The Inspiration for Self* (Smith & Ungar, ECOOP '95)
 - *Directness and Liveness in the Morphic UI Construction Environment* (Maloney & Smith, UIST '95)
-- *Us: A Simple and Unifying Approach to Subjective Objects* (Smith & Ungar, TAPOS '96) —
-  subjectivity as a dispatch dimension, direct ancestor of
-  [Korz (Ungar, Ossher, Kimelman, Onward! 2014, PDF)](https://worrydream.com/refs/Ungar_2014_-_Korz_Simple,_Symmetric,_Subjective,_Context-Oriented_Programming.pdf)
+- *Us: A Simple and Unifying Approach to Subjective Objects* (Smith & Ungar, TAPOS '96), which
+  lets an object answer differently depending on who is asking. It leads to
+  [Korz (Ungar, Ossher, Kimelman, Onward! 2014, PDF)](https://worrydream.com/refs/Ungar_2014_-_Korz_Simple,_Symmetric,_Subjective,_Context-Oriented_Programming.pdf);
+  see [designs/korz](../korz/README.md).
 
-Video: [Self: The Movie (1995)](https://www.youtube.com/watch?v=Ox5P7QyL774) — Randy on
-directness and liveness, Dave on the implementation;
+Video: [Self: The Movie (1995)](https://www.youtube.com/watch?v=Ox5P7QyL774);
 [Self and Self: Whys and Wherefores (Ungar, Stanford EE380, 2009)](https://www.youtube.com/watch?v=3ka4KY7TMTU).
 
-## The one-line summary
+## Next
 
-Self gave us the smallest possible object model. MOOLLM runs it on the largest possible
-substrates: the filesystem for state, git for time, and — the part Self couldn't have —
-**the LLM's latent space for every prototype nobody has bothered to write down**. That last move
-is the subject of [LATENT-SPACE-INHERITANCE.md](LATENT-SPACE-INHERITANCE.md).
+Self's prototypes were objects in memory. MOOLLM keeps them as files in git, and lets a parent
+be a name with no file behind it, which the model fills in from what it already knows. That is
+the subject of [LATENT-SPACE-INHERITANCE.md](LATENT-SPACE-INHERITANCE.md).

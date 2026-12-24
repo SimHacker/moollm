@@ -49,7 +49,7 @@ SPEED-OF-LIGHT 10    simulate ten turns in one model call
 ## How it works
 
 - **Directories are objects.** A directory is an object and each file in it is a slot, a named
-  value. A `parents:` list names other directories to inherit from, in order: anything a
+  value. An `inherits:` list names other directories to inherit from, in order: anything a
   directory doesn't have is looked up in its parents, as in David Ungar and Randall Smith's
   [Self](https://en.wikipedia.org/wiki/Self_(programming_language)). Copying a directory makes a
   new instance, which only needs to store what is different. Owen Densmore and David Rosenthal at

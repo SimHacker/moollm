@@ -169,7 +169,7 @@ chances you'll do it again.
 ## The LLM program counter; K-lines are greppable
 
 Think of the LLM as having a
-[program counter of what to look at next](../SELF-AND-MOOLLM.md#naming-and-structure-as-reflection--guiding-the-llms-program-counter),
+[program counter of what to look at next](../SELF-AND-MOOLLM.md#names-and-layout-tell-the-reader-where-to-look),
 and all these advertisements — whether they're a file name, a directory name, or something out
 there in associative memory, the fuzzy search, the vector store — and here's the important
 thing: **K-lines are greppable.** You can do a very cheap, very fast "find me all references

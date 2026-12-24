@@ -34,8 +34,8 @@ More on the name (Don Hopkins, 2026-11-23):
   programming, from Smith and Ungar's Us, carried into many dimensions.
 - **The lineage runs through Korzybski.** Bourland built E-Prime on
   Alfred Korzybski's general semantics ("the map is not the territory"),
-  and "Korz" is the first four letters of Korzybski. Whether that was
-  intended is a question for David.
+  and Korz is named after Korzybski: the Onward! 2014 paper's Appendix A
+  says so ([../README.md](../README.md)).
 - **Spell out "Prime".** Bourland's own spelling is E-Prime; E′ is the
   abbreviation. The ′ character is hard to type and to see; GitHub drops
   it from heading anchors, so "Korz′" and "Korz" get the same anchor; and

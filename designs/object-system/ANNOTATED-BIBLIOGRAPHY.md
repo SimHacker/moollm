@@ -95,7 +95,7 @@ Source:
 (context: [skills/leela-ai/](../../skills/leela-ai/))
 
 The reference document behind the
-[Drescher section](SELF-AND-MOOLLM.md#the-drescher-lineage--schemas-and-the-grounding-that-finally-arrived).
+[Drescher section](SELF-AND-MOOLLM.md#dreschers-schema-mechanism).
 Piaget: when an action applies, what result it has. Drescher at MIT under Minsky and Papert:
 *Made-Up Minds* (1991) and *Genetic AI: Translating Piaget into Lisp* (1986); robot hand and
 eye; schemas as Context → Action → Result with tracked reliability
@@ -145,7 +145,7 @@ Source: [skills/yaml-jazz/GLANCE.yml](../../skills/yaml-jazz/GLANCE.yml) (deeper
 Semantic YAML for three audiences: humans read the comments, LLMs read everything, machines
 parse the structure. Comments are first-class data — entropy YAML preserves that JSON collapses.
 The slot cited by the
-[naming section](SELF-AND-MOOLLM.md#naming-and-structure-as-reflection--guiding-the-llms-program-counter):
+[naming section](SELF-AND-MOOLLM.md#names-and-layout-tell-the-reader-where-to-look):
 `directories_as_advertisements` — "Filenames are K-lines. Directory listing IS the advertisement
 index — Sims-style 'what's available here?'"
 

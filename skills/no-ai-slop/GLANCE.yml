@@ -71,6 +71,8 @@ words_to_avoid:
   puffery: [pivotal, crucial, groundbreaking, legendary, iconic, nestled]
   ai_vocabulary: [delve, tapestry, multifaceted, nuanced, landscape, interplay]
   weasel_words: [experts argue, widely regarded, research suggests]
+  borrowed_jargon: [load-bearing, receipts, "the honest answer", quietly, "earns its place"]
+  patterns: ['"X isn''t A, it''s B" reversals', '"the X is the Y" equations', unexplained coinages, unexplained name-dropping]
   # Terminology: "AI" as default for LLM-type systems endorses false intelligence (RMS: Pretend Intelligence, PI)
   loaded_term_ai: "Prefer 'Pretend Intelligence (PI)' or 'LLM' when disputing hype. See designs/PRETEND-INTELLIGENCE.md."
 

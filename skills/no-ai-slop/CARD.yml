@@ -619,6 +619,18 @@ words_to_avoid:
     - widely regarded
     - research suggests
     - it has been suggested
+  borrowed_jargon:                     # SKILL.md#borrowed-jargon-and-in-group-phrases
+    - load-bearing (figurative)
+    - receipts
+    - the honest answer
+    - quietly
+    - earns its place
+    - does the heavy lifting
+  patterns:                            # SKILL.md#patterns-to-avoid
+    - "\"X isn't A, it's B\" reversals"
+    - "\"The X is the Y\" equations"
+    - "Private coinages used as if well known: explain on first use"
+    - "Unexplained name-dropping: say who and what, and link a source"
 
 # THE CORE INSIGHT
 
