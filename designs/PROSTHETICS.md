@@ -116,7 +116,7 @@ the seller's goal instead of yours. Those products usually have more money behin
 | Keeping track of reading | your own notes and reading history, which you can save and compare | a comment thread that collapses and loses your place when you come back | engagement |
 | Finding what to read | marks you placed yourself | a recommendation feed | time on site |
 | Remembering contributions | dated claims kept side by side | a timeline sorted by what you last clicked | engagement |
-| Doubting a model | published source code | a model that can't be inspected | sales |
+| Doubting a model | published source code | "explainable AI", which Jens Mönig [calls a lie](https://www.youtube.com/watch?v=U9W04TEMBUk&t=2272s) once a network has a hidden layer ([transcript](snap/snapcon-2025/closing-keynote-jens-neural-networks.md)) | sales |
 | Arguing with yourself | objections that appear without being asked | one assistant that agrees with you | retention |
 | Keeping peers | a fork anyone can make | a follower count | the platform |
 | Doing a task yourself | an agent that uses the same commands you can use | a chat box that replaced the controls | whoever owns the model |
