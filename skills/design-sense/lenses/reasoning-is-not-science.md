@@ -1,217 +1,207 @@
 # Reasoning Is Not Science
 
-**Class:** lens · **Attribution:** Don Hopkins; Alan Kay on "reasoning as opposed to science," via Jerry Bruner's *Goedelisation*; Feynman on cargo cult science
+**Class:** lens · **Attribution:** Don Hopkins; Alan Kay on "reasoning as opposed to science",
+drawing on the psychologist [Jerome Bruner](https://en.wikipedia.org/wiki/Jerome_Bruner); Richard
+Feynman on cargo cult science
 
-> **Reasoning is checked by whether each step follows. Science is checked by whether
-> the world objects. Fluency improves the first and does nothing for the second.**
+Reasoning is checked by asking whether each step follows from the one before. Science is checked
+by asking whether the world agrees. Being good at the first does nothing for the second.
 
-Science had to be *invented*. It is a prosthetic, built because the unaided reasoning
-apparatus is unreliable — heuristic methods bolted on to aid poor commonsense
-thinking, in Kay's phrasing of Bruner's argument. Which flips the usual intuition
-about who needs it. If the prosthetic exists because your reasoning is bad, then
-confidence in your reasoning is not a license to set the prosthetic down. It is the
-symptom it was built for.
+In a [September 2026 answer on Quora](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alan-kay/media/quora-recaps/agi-paradigm-shifts-and-no-moores-law-for-software.md),
+Alan Kay said the current push in AI shows "more concern about 'reasoning' as opposed to
+'science'". His point, following Bruner, is that science had to be invented. People built it as
+a set of methods to make up for unreliable common sense. If the methods exist because unaided
+reasoning goes wrong, then feeling confident in your own reasoning is no reason to skip them.
+Confidence is what unaided reasoning produces whether it is right or wrong.
 
-> **More concern about "reasoning" as opposed to "science"** — Alan Kay, on what is
-> missing from the current push, [Quora, Sept 2026](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alan-kay/media/quora-recaps/agi-paradigm-shifts-and-no-moores-law-for-software.md)
+## Being a good reasoner makes it worse
 
-## Skill is the aggravating factor
+A chain of reasoning is checked by the same mind that produced it: each step is compared with
+the last. A fluent, quick thinker does that check faster and finds it more convincing, but
+learns nothing from outside. So a skilled reasoner can go further down a wrong path before
+anything stops them, and is harder to turn back, because each objection becomes one more
+argument to win instead of evidence to weigh.
 
-A chain of inference is audited from the inside: every step is checked against the
-last, by the same apparatus that produced it. Verbal and inferential fluency makes
-that audit faster and more satisfying, and buys exactly nothing on the outside. So
-the better a reasoner you are, the further into a corner you travel before anything
-stops you, and the harder you are to extract — because each objection arrives as one
-more argument to be defeated rather than as data that gets a vote.
+Intelligence doesn't protect against this. It speeds it up. That is why the fix has to be a
+change in how the work is arranged, not advice to be humble.
 
-Intelligence is not protective here. It is the accelerant. Which is why the
-correction has to be structural and cannot be an exhortation to be humble.
+## The look of science without the check
 
-## The form without the check
+Feynman's ["Cargo Cult Science"](https://calteches.library.caltech.edu/51/2/CargoCult.htm)
+describes work that has the outward form of science without its substance. The modern version
+has citations, probabilities and the vocabulary of calibration. Putting a number on a belief
+feels like measuring it, but it isn't. Arguing about a design feels like testing it, but it
+isn't.
 
-Cargo cult science, in Feynman's sense: citations, probabilities, calibration
-vocabulary, the posture of measurement. Attaching a number to a belief feels like
-measuring it and is not. Reviewing a design by arguing about it feels like testing
-it and is not.
+You can tell which one you did by what you have at the end. If it is a conclusion, you
+reasoned. If it is something that could prove you wrong, you did science: a prototype other
+people can use, a prediction written down with a date, or an experiment whose result you didn't
+choose.
 
-The tell is what happens when the argument finishes. If the output is a conclusion,
-it was reasoning. If the output is a thing that can now embarrass you — a prototype
-someone else can drive, a recorded prediction with a date on it, an experiment with a
-result you did not pick — the prosthetic is attached.
+## Example: a community built on debiasing
 
-## Specimen: a canon that outlived its evidence
+The rationalist community around [LessWrong](https://en.wikipedia.org/wiki/LessWrong) is built
+on an assumption: that once you know the list of cognitive biases, you can correct for them in
+yourself. The research doesn't support that well. Debiasing training has small effects that
+mostly stay within the area trained, and Emily Pronin's work on the
+[bias blind spot](https://en.wikipedia.org/wiki/Bias_blind_spot) found that people are worst at
+spotting bias in themselves.
 
-The clearest documented case is a community organised around debiasing. The
-load-bearing assumption is that knowing the catalogue of cognitive biases lets you
-apply the corrections to yourself. That assumption is weak on its own literature:
-debiasing training shows modest, domain-specific effects, and Pronin's **bias blind
-spot** says self-assessment is precisely where the machinery fails.
+Then the [replication crisis](https://en.wikipedia.org/wiki/Replication_crisis) hit the
+psychology research the community relied on, including priming and
+[ego depletion](https://en.wikipedia.org/wiki/Ego_depletion). The community was slow to update,
+because knowing the material had become a mark of membership.
 
-Then the replication crisis went through the heuristics-and-biases shelf that the
-foundation was built on — priming, ego depletion, a good deal of the late-2000s
-social psychology corpus — and the update was slow, because by then the canon was the
-credential. Fluency in the syllabus counted as qualification.
-
-Which is Kay's other complaint wearing a different costume: a curriculum that teaches
-only the arrangements that already exist. A trade school for legacy epistemology
-cannot produce the people who replace it
+Kay makes a related complaint about education: a curriculum that only teaches how things are
+done now can't produce the people who will replace those ways
 ([../masters/alan-kay.md](../masters/alan-kay.md)).
 
-## Specimen: a law from one anecdote
+## Example: a law from one project
 
-"Given enough eyeballs, all bugs are shallow," asserted as a law in *The Cathedral
-and the Bazaar* on the strength of one project's experience, received by a whole
-industry as a finding. Heartbleed and Shellshock were the external check arriving
-a decade late in the most-eyeballed code on earth. The reasoning was fine. Nobody
-ran the study.
+[Linus's law](https://en.wikipedia.org/wiki/Linus%27s_law), "given enough eyeballs, all bugs are
+shallow", was stated by Eric Raymond in
+[*The Cathedral and the Bazaar*](https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar)
+from the experience of one project, and the software industry treated it as a finding.
+[Heartbleed](https://en.wikipedia.org/wiki/Heartbleed) and
+[Shellshock](https://en.wikipedia.org/wiki/Shellshock_(software_bug)) were serious bugs that sat
+for years in some of the most widely read code in the world. The reasoning was fine. Nobody ran
+the study.
 
-## The counter-specimen
+## Counter-example: gwern
 
-The practice looks like this: gwern's dual-n-back meta-analysis concluded the
-apparent IQ gains were mostly publication bias — against his own community's
-enthusiasm, with data — alongside randomized blinded self-experiments, published
-negative results, and pages annotated as wrong years after publication. Same
-subculture, opposite epistemic posture. The difference is not intelligence. It is
-that being wrong was arranged to cost something and the grade was left where it
-could be found.
+[Gwern Branwen](https://en.wikipedia.org/wiki/Gwern) belongs to the same online subculture and
+works the opposite way. Their
+[meta-analysis of dual n-back training](https://gwern.net/dnb-meta-analysis) concluded that the
+reported IQ gains were mostly publication bias, against the enthusiasm of their own community.
+They also run blinded experiments on themselves, publish negative results, and mark their own
+pages as wrong years after writing them. The difference isn't intelligence. Being wrong was set
+up to cost something, and the record of it was left where anyone could find it.
 
 ## The test
 
-Grade a *practice* — a person's working method, a field's, a community's, or your own
-on one particular question. Not a person, and not a tribe.
+Apply it to a practice: a person's way of working, a field's, a community's, or your own on one
+question. Don't apply it to a person as a whole, or to a group.
 
-**Does the practice generate a claim that could embarrass whoever holds it, and is the
-grade recorded somewhere they cannot quietly lose it?**
+**Does the practice produce claims that could prove its holder wrong, and is the result recorded
+where they can't quietly lose it?**
 
-It is a test with answers, which is what makes it better than sorting people into camps:
-
-| Practice | Verdict | Why |
+| Practice | Answer | Why |
 |---|---|---|
-| gwern's self-experiments and meta-analyses | **yes** | Blinded trials, published negative results, pages annotated as wrong years later |
-| Tetlock's forecasting tournaments; prediction markets | **yes** | A date, a number, a scoreboard someone else keeps |
-| MIRI's decision-theory output | **mostly no** | Enormous argumentative volume, very little that a year could falsify |
-| Scott Adams' persuasion frame | **structurally no** | Built so that being contradicted confirms it — no year can return a verdict |
+| gwern's self-experiments and meta-analyses | yes | Blinded trials, published negative results, pages marked wrong years later |
+| [Tetlock's forecasting tournaments](https://en.wikipedia.org/wiki/Superforecasting); prediction markets | yes | A date, a number, and a score kept by someone else |
+| [MIRI](https://en.wikipedia.org/wiki/Machine_Intelligence_Research_Institute)'s work on decision theory | mostly no | A great deal of argument, very little that could be shown false within a year |
+| [Scott Adams](https://en.wikipedia.org/wiki/Scott_Adams)'s writing on persuasion | no | Framed so that being contradicted counts as confirmation, so no outcome can count against it |
 
-The same person can score differently on different practices, which is the point. The
-unit is the method, not the human.
+The same person can get different answers for different practices. The test grades the method,
+not the person.
 
-Second test, for a person or a field: **what did the last update cost?** If no
-position has been given up in years, no check is attached — and volume of argument
-is evidence of the disease rather than the cure.
+Two more questions:
 
-Third test, for a design review: **what leaves the room?** A decision is reasoning.
-A thing someone outside the room can operate is science.
+- For a person or a field: **what did the last change of mind cost?** If no position has been
+  given up in years, nothing is checking it, and a large volume of argument is a sign of the
+  problem, not a cure.
+- For a design review: **what leaves the room?** A decision is reasoning. Something people
+  outside the room can try for themselves is a test.
 
-## Cost is not evidence — the martyr's exemption
+## Paying a price is not evidence
 
-The strongest-looking defence against this whole lens is a price paid. *I am no armchair
-theorist; my position has cost me, continuously, for years.* It is a real distinction and
-it measures the wrong quantity.
+A strong-sounding defence is the price paid: "I'm no armchair theorist, this position has cost
+me for years." That is real, but it measures the wrong thing.
 
-A cost you chose, and can keep choosing, is still internally authored. The world only
-gets a vote if it can make you change your mind, so a price you are willing to pay
-forever has been **removed from the circuit** rather than wired into it. Martyrdom feels
-like empiricism from the inside and does none of the same work: suffering for a belief
-demonstrates sincerity, which was never the thing in doubt.
+A cost you chose, and can keep choosing, is still your own decision. The world only gets a say
+if it can change your mind. A price you are willing to pay forever means the world never gets
+that say. Suffering for a belief shows you are sincere, which nobody doubted.
 
-So the question is never *what has this position cost you*. It is **what did the last
-update cost** — and a practice with a large bill and no updates is the failure mode
-wearing its most convincing disguise.
+So the question isn't what a position has cost you. It is what your last change of mind cost.
+A practice with a large bill and no changes of mind is the same failure in a more convincing
+form.
 
-### And the ability to absorb the cost is what disables the check
+### What lets you keep paying
 
-Which gives the mechanism its economics. External validation arrives as consequences, so
-anything that lets you absorb consequences indefinitely severs the feedback loop:
+Correction from outside arrives as consequences. Anything that lets you absorb consequences
+indefinitely cuts you off from it:
 
-- **Money**, which buys the ability to be unbudgeable — your own infrastructure, your own
-  platform, no editor, and the option of outlasting everyone's patience.
-- **Status**, which removes the people who would have said no, and replaces peers with an
-  audience.
-- **Fluency**, which converts every incoming objection into one more argument to win.
+- **Money** lets you run your own platform, answer to no editor, and outlast everyone's
+  patience.
+- **Status** drives off the people who would have told you no, and leaves an audience instead
+  of peers.
+- **Fluency** turns every objection into one more argument to win.
 
-Note what these have in common: each is normally read as a *qualification*. This is the
-same inversion as the top of the file — the prosthetic exists because the apparatus is
-unreliable, so the attributes that make you feel entitled to set it down are the ones
-that make setting it down most dangerous. Conspicuous capacity is Veblen's insight in
-Minsky's territory: the expense buys visibility and endurance, and endurance is exactly
-what a mind needs to never be corrected.
+Each of these is usually seen as a qualification. That is the same reversal as at the top of
+this page: the things that make you feel entitled to skip the check are the things that make
+skipping it most dangerous. Thorstein Veblen's idea of
+[conspicuous consumption](https://en.wikipedia.org/wiki/Conspicuous_consumption), spending to
+show that you can, applies here: the ability to absorb a cost is put on display, and that
+ability is what keeps a mind from ever being corrected.
 
-The live specimen is any sufficiently rich founder whose beliefs no longer meet
-resistance from anyone whose livelihood does not depend on him.
+## Example: a premise that won and still failed
 
-## Specimen: a premise that shipped and still lost
+The [cypherpunks](https://en.wikipedia.org/wiki/Cypherpunk) of the 1990s argued that strong
+encryption, used widely enough, would make government surveillance and censorship unworkable.
+The argument was careful and internally consistent.
 
-The cypherpunk thesis of the 1990s: strong cryptography, deployed widely enough, routes
-around politics. Reasoned from first principles, internally airtight, and stated as a law
-of nature —
+Twenty-five years later, the adoption side was won. TLS encrypts most web traffic, Signal
+exists, and disk encryption is on by default. Edward Snowden's documents showed that the math
+held up. Mass surveillance arrived anyway.
 
-> The Net interprets censorship as damage and routes around it.
-> — John Gilmore, the movement's canonical aphorism
+What turned out to be false was that encryption would be enough. Content was never where the
+power lay:
 
-Twenty-five years later the deployment argument was **won**. TLS is everywhere, Signal
-exists, disk encryption is on by default, and Snowden's own conclusion was that the math
-held. Mass surveillance arrived anyway.
+- Metadata, who talks to whom and when, isn't encrypted.
+- The devices at each end get hacked.
+- Most data ended up with a handful of companies, who answer subpoenas and sell what they
+  collect.
+- Laws can force disclosure that encryption can't prevent.
+- The surveillance that actually arrived was a business model people signed up for.
 
-The falsified claim was *sufficiency*, and the reason is that content was never where the
-leverage was. Metadata sits outside the envelope. Endpoints get owned. Centralisation
-parked the plaintext with a dozen companies who answer subpoenas and sell the remainder.
-Law compels what ciphers refuse. And the surveillance that actually showed up was a
-business model people opted into, not a man on a wire.
-
-Which is the lens in one sentence: the threat model was audited internally for twenty
-years and was wrong about the *world*, not about the math. No amount of further reasoning
-about ciphers could have returned that verdict, and the movement's own success is what
-makes it unarguable — you cannot blame the outcome on insufficient adoption.
+The cypherpunks checked their reasoning for twenty years and were wrong about the world, not
+about the math. More reasoning about ciphers could never have shown that. And because they won
+on adoption, the failure can't be blamed on too few people using encryption.
 
 ## What to do instead
 
-Put the check outside the reasoner.
+Put the check outside the person reasoning.
 
-- **Build the artifact that makes the argument** rather than the argument
-  ([everything-is-concrete](../methods/everything-is-concrete.md)) — Kay's invent-the-future
-  vote is this lens stated as a method.
-- **Keep state and history where it can be audited** — inspectable files, recorded
-  predictions, diffs. A conclusion held only in a head has no external surface.
-- **Give the system parts that disagree.** A single confident reasoner is the failure
-  mode, so the fix is architectural: Minsky's society, and
-  [adversarial-committee](https://github.com/SimHacker/moollm/tree/main/skills/adversarial-committee)
-  as the working version. You do not get calibration by asking a mind to be humble;
-  you get it by making disagreement structural.
-- **Watch for the correlation ceiling.** Kay credits Judea Pearl here, and Pearl's
-  point is the formal statement of this lens: no quantity of correlation answers a
-  counterfactual without a causal model. A machine that only reasons over what
-  co-occurred has the same disease, and it is now being baked into weights.
-- **Precommit while the values are intact, in observable terms.** A Ulysses contract for
-  epistemics: write down the tripwires *other people can see* — who may invoke them, and
-  what you owe when they do, which is never a rebuttal. Aimed at a future self who will
-  have arguments and be fluent, so it cannot route through that self's judgment. The rule
-  that makes it work rather than decorate: log the outcome when you were right too, or you
-  will stop logging.
+- **Build the thing instead of making the argument**
+  ([everything-is-concrete](../methods/everything-is-concrete.md)). Kay's "the best way to
+  predict the future is to invent it" is this advice.
+- **Keep state and history where others can inspect them:** files, recorded predictions, diffs.
+  A conclusion held only in someone's head can't be checked by anyone else.
+- **Give the system parts that disagree.** A single confident reasoner is the failure, so the fix
+  is in the structure: Marvin Minsky's
+  [*The Society of Mind*](https://en.wikipedia.org/wiki/Society_of_Mind) describes a mind made of
+  many agents, and [adversarial-committee](https://github.com/SimHacker/moollm/tree/main/skills/adversarial-committee)
+  is a working version. Asking a mind to be humble doesn't make it accurate. Building in
+  disagreement can.
+- **Remember the limits of correlation.** Kay credits Judea Pearl
+  ([*The Book of Why*](https://en.wikipedia.org/wiki/The_Book_of_Why)), who showed that no amount
+  of correlation answers a "what if" question without a model of causes. A system that only
+  learns what tends to occur together has the same problem, and current AI models are built that
+  way.
+- **Commit in advance, in terms other people can see.** Like a
+  [Ulysses pact](https://en.wikipedia.org/wiki/Ulysses_pact), write down what would show you are
+  wrong, who may point it out, and what you owe them when they do. What you owe is never a
+  rebuttal. Your future self will have good arguments, so the commitment can't depend on that
+  self's judgment. Record the times you turned out right too, or you will stop recording.
 
-And the reason to keep the prosthetic on: the Palaeolithic brain does not get
-upgraded. Announcing that you have debiased yourself is the most Palaeolithic move
-available.
+Human brains don't get upgraded. Announcing that you have removed your own biases is the
+clearest sign that you haven't.
 
-**Go deeper:**
-Richard Feynman, ["Cargo Cult Science"](https://calteches.library.caltech.edu/51/2/CargoCult.htm)
-— "the first principle is that you must not fool yourself, and you are the easiest
-person to fool" ·
-[Wikipedia: Bias blind spot](https://en.wikipedia.org/wiki/Bias_blind_spot) ·
-[Wikipedia: Replication crisis](https://en.wikipedia.org/wiki/Replication_crisis) ·
-[Philip Tetlock, *Superforecasting*](https://en.wikipedia.org/wiki/Superforecasting) —
-the scoreboard as method ·
-[Thorstein Veblen, conspicuous consumption](https://en.wikipedia.org/wiki/Conspicuous_consumption)
-— why the capacity to absorb a cost is displayed rather than hidden ·
-[Ulysses pact](https://en.wikipedia.org/wiki/Ulysses_pact) — binding the future self who
-will have better arguments ·
+**Further reading:**
+Richard Feynman, ["Cargo Cult Science"](https://calteches.library.caltech.edu/51/2/CargoCult.htm):
+"The first principle is that you must not fool yourself, and you are the easiest person to
+fool." ·
+[Bias blind spot](https://en.wikipedia.org/wiki/Bias_blind_spot) ·
+[Replication crisis](https://en.wikipedia.org/wiki/Replication_crisis) ·
+[Philip Tetlock, *Superforecasting*](https://en.wikipedia.org/wiki/Superforecasting) ·
+[Ulysses pact](https://en.wikipedia.org/wiki/Ulysses_pact) ·
 [Judea Pearl, *The Book of Why*](https://en.wikipedia.org/wiki/The_Book_of_Why) ·
-[the Kay answer this came out of](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alan-kay/media/quora-recaps/agi-paradigm-shifts-and-no-moores-law-for-software.md)
+[Kay's Quora answer](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alan-kay/media/quora-recaps/agi-paradigm-shifts-and-no-moores-law-for-software.md)
 
-**See:** [../methods/everything-is-concrete.md](../methods/everything-is-concrete.md)
-— the constructive half · [simulator-effect](simulator-effect.md) — the audience
-does this to your system, and you do it to your own arguments ·
-[stage-magic](stage-magic.md) — a demo that hides the mechanism is the same
-temptation aimed outward · [../masters/alan-kay.md](../masters/alan-kay.md) ·
+**See also:** [../methods/everything-is-concrete.md](../methods/everything-is-concrete.md), on
+building instead of arguing · [simulator-effect](simulator-effect.md), on audiences filling in
+what a system doesn't show, which is what you do with your own arguments ·
+[stage-magic](stage-magic.md), on demos that hide how they work ·
+[../masters/alan-kay.md](../masters/alan-kay.md) ·
 [../masters/marvin-minsky.md](../masters/marvin-minsky.md) ·
-[../../no-ai-slop/](../../no-ai-slop/) — CERTAINTY-THEATER and the claim ledger are
-this lens applied to a model's own output
+[no-ai-slop](../../no-ai-slop/), which applies this lens to a language model's own output
