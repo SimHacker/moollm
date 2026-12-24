@@ -57,7 +57,7 @@ operand. Analysis:
 4. **Minsky (1981).** A joke is a bug that fires the detector and gets
    appreciated instead of repaired. This riddle is the purest specimen in the
    collection: the bug is not in the answer, it is in the *question*, and the
-   answer's whole job is to contain the same bug in a load-bearing position.
+   answer's whole job is to contain the same bug in a position it depends on.
    A unary comparison answering a unary difference. Bug-for-bug compatible.
    That is not a punchline; that is an ABI.
 
@@ -293,7 +293,7 @@ same," "are the same") every variant carries at least one number clash, just
 relocated. The retelling is the symmetry; the arity deficit is the conserved
 quantity. Minsky's Note 11 applies: variants that add a sloppy extra bug (the
 "are" attraction error) arguably damage the joke the way Freud damaged the
-spinach — one clean, elegant, load-bearing bug beats two accidental ones.
+spinach — one clean, elegant bug the joke depends on beats two accidental ones.
 
 ## Don (2026-07-30 17:06)
 
@@ -511,7 +511,7 @@ now due. Payment accepted in bakelite rejects and torn silver-plated
 hundred-trillions, valued per the division-by-zero gift-from-Will calculus.
 
 <!-- Recorder's note: beak = bill, the pun the whole skill was waiting for.
-     The tagline inversion is now load-bearing: at negative bias the
+     The tagline inversion now matters: at negative bias the
      non-billable becomes the only billable, and the duck presents the
      invoice with its face. -->
 

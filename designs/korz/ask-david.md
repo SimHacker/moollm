@@ -139,7 +139,7 @@ documents that raise them — the agenda for the conversation.*
    a rule of change may apply to itself and authorize its own
    amendment. Korz′'s crystallization loop is an amendment process with
    a ratification step. Does he think the self-amendment literature is
-   load-bearing for a two-tier dispatcher, or a category error?
+   relevant to a two-tier dispatcher, or a category error?
 8. **Can the lattice itself be generated?** Dwarf Fortress's Myth and
   Magic work generates each world's magic from a procedural creation
    myth: which effects exist, what they cost, and what they are

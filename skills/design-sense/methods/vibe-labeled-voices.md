@@ -16,7 +16,7 @@ character, so dialogue generation can cast appropriately — and knows when a
 voice's welcome will wear out.
 
 The [media-equation](../lenses/media-equation.md) is what makes this
-load-bearing rather than cosmetic: Nass showed listeners respond socially to
+matter rather than cosmetic: Nass showed listeners respond socially to
 voice qualities — gender, dominance, energy, similarity to themselves —
 involuntarily and immediately. Every synthetic voice is already making a
 social claim; the only choice is whether it was cast or defaulted. The

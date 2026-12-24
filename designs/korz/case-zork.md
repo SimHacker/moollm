@@ -11,7 +11,7 @@ Knuth literate-ized Adventure: his CWEB edition of Crowther & Woods's
 ADVENT (*Selected Papers on Fun and Games*) is the canonical literate
 program — the cave as a book. Korz Jazz ([design.md](korz-prime/README.md))
 suggests the sequel: **zorkize it** — rewrite the cave as a sea of
-slots with load-bearing comments, one artifact that both tiers can run
+slots with comments that carry meaning, one artifact that both tiers can run
 and both kinds of reader can enjoy.
 
 ## Zork decomposes into Korz with almost no force

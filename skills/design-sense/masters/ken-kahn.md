@@ -28,7 +28,7 @@ abstraction by erosion, deep semantics in a costume.
   gesture; [allen-cypher](allen-cypher.md)'s inference, made manual and visible)
 - **Program inside the world, not about it** — you build the robot's plan by
   doing the job once yourself, in the house, with your hands
-- **Let the metaphor be load-bearing** — the city isn't decoration; every
+- **Let the metaphor do the work** — the city isn't decoration; every
   ToonTalk metaphor maps one-to-one onto the computation it dresses
   ([../lenses/mental-model-compiler.md](../lenses/mental-model-compiler.md) —
   the metaphor is the compile target)

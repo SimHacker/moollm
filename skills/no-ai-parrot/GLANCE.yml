@@ -105,4 +105,4 @@ lineage: [Lifton, Shannon, Minsky, Turing, Weizenbaum]
 related: [no-ai-slop, no-ai-humansplaining, no-ai-ideology, copy-that, cursor-mirror]
 tier: 1
 ambient: false   # explicitly invoked
-generates_prose: false   # load-bearing; see the_hard_rule
+generates_prose: false   # required; see the_hard_rule

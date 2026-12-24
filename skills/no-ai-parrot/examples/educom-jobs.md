@@ -173,8 +173,8 @@ answered with the next thing, and the next thing, is a demo — and it worked.
 
 **Coherence is the argument.** Not one killer feature, but many pieces that fit
 together as a whole. The whole is the thing a dismissal cannot get purchase on,
-because each piece answers a different objection and none of them is the
-load-bearing one. Ten quotes in a comment is a wall; ten working parts in a
+because each piece answers a different objection and none of them carries
+the argument alone. Ten quotes in a comment is a wall; ten working parts in a
 system is a case. The corpus is for building the second kind.
 
 **The win condition is "that's great", not "I was wrong".** Jobs never conceded

@@ -50,7 +50,7 @@ A CARD is **all of these at once** — that's the design, not accident. When you
 - a **collectible token** with rarity, identity, and portability, and
 - a **business card** you can hand to a reader (human or LLM) to say "this is what I am and what I do."
 
-The richness is load-bearing. Every time you write `methods:`, `advertisements:`, `k_lines:`, or `inherits:`, you're simultaneously:
+Each of these meanings is used. Every time you write `methods:`, `advertisements:`, `k_lines:`, or `inherits:`, you're simultaneously:
 
 - declaring an interface (IDL-style),
 - describing an actor's message-handling surface (Hewitt-style),

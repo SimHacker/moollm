@@ -124,7 +124,7 @@ weak_points:
   - claim: "Skill-count inflation by playful-and-core mixing."
     evidence: "skills/INDEX.yml:626-754 mixes worm, cat, dog, bartender, budtender alongside representation-ethics, cursor-mirror, bootstrap."
     severity: low
-    diagnosis: "Tier distinction exists (e.g. skills/object has `tier: primitive`) but INDEX narrative doesn't prominently separate load-bearing from playful. Makes ecosystem look busier than it is, raises onboarding cost."
+    diagnosis: "Tier distinction exists (e.g. skills/object has `tier: primitive`) but INDEX narrative doesn't prominently separate the core skills from the playful ones. Makes ecosystem look busier than it is, raises onboarding cost."
     fix_sketch: "A 'core' vs 'ornamental' axis in INDEX narrative (not just tier numbers). Core = no MOOLLM without it. Ornamental = adventure-game color."
   - claim: "Kernel is long for 'boring'."
     evidence: ["kernel/ARCHITECTURE.md (696 lines)", "kernel/README.md:142 ('Make the kernel boring')"]

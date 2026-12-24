@@ -54,7 +54,7 @@ What it does is keep a filing cabinet for one recurring argument and hand you
 human answers to them, verbatim and attributed. You read the sheet, take what
 serves your point, and write your own sentences around it.
 
-Two reasons the constraint is load-bearing, and the second is the better one.
+Two reasons the constraint matters, and the second is the better one.
 
 **One.** You can then post without any of it being generated. Every quotable
 line in this skill resolves to a permalink with a person's name on it, or to a

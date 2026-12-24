@@ -28,7 +28,7 @@ containment tree of *rooms holding things* is a sparse tree over the
 physical directory tree, skipping the intermediate chrome —
 `sources/`, `media/`, organizational directories that exist for
 filing, not for meaning. Placement materializes only at the
-semantically load-bearing nodes; everything between them is
+nodes that carry meaning; everything between them is
 fall-through.
 
 ## N dimensions, one tree

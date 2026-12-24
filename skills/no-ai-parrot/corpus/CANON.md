@@ -258,7 +258,7 @@ Don's framing on camera, at
 
 ### The inversion, which is the actual counter-metaphor
 
-The slogan's load-bearing word is **stochastic**, not *parrot*, and this is what
+The word the slogan rests on is **stochastic**, not *parrot*, and this is what
 answers it. Palm's articulation, read aloud at
 [19:27](https://www.youtube.com/watch?v=lL2sw2oYU98&t=1167s):
 
@@ -448,7 +448,7 @@ ways that all cost more than the card is worth:
    comparison you were objecting to.
 3. **The word doing the work is "stochastic," not "parrot."** The dismissal
    claims *random regurgitation*. Even a maximally clever Alex does not touch
-   that claim. [`ARGUMENTS.md`](ARGUMENTS.md) is where the load-bearing answer
+   that claim. [`ARGUMENTS.md`](ARGUMENTS.md) is where the real answer
    lives, and MacKay's Dasher above is the counter-metaphor.
 
 So the entry is a one-line disarm and a citation, deliberately. **Say that the
@@ -511,7 +511,7 @@ strongest available statement of the concession the corpus is required to make,
 and it comes from someone who built one of these programs and then decided his
 own elaboration had missed the point.
 
-**The load-bearing sentence: "the point was not to BE elaborate."** Weizenbaum's
+**The sentence that matters: "the point was not to BE elaborate."** Weizenbaum's
 alarm was about *how easily people are fooled*, not about how convincingly a
 machine could be built to fool them. So **trying to optimize ELIZA misses the
 point entirely** — a better ELIZA measures nothing the original did not already

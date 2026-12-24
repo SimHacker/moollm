@@ -44,7 +44,7 @@ subject before detail — except the very end, where one little-endian
 holdout declares the *type*: `.yml`, `.png`, `.pdf`, `.js`. In the
 Korz reading the extension is a guard on the **reader dimension** — it
 dispatches perception itself. `.yml` says parse me as structured text
-with load-bearing comments; `.png` says run me through the vision
+with comments that carry meaning; `.png` says run me through the vision
 tool; `.pdf` says extract me; `.js` says I am executable by the strict
 tier. The LLM reads the suffix the way a compiler reads a type
 annotation: it selects which faculty to bring, before a single byte of

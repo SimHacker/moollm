@@ -8,7 +8,7 @@ subject, and one honest difference in kind.
 
 ## Why this is not schemapedia
 
-A schema is *load-bearing infrastructure for moving data*. You translate between
+A schema is *infrastructure that moving data depends on*. You translate between
 JSON Schema and Zod on a Tuesday because a wire needs both ends to agree. That
 happens constantly, and interop is the whole point.
 

@@ -68,7 +68,7 @@ the Dutch phrase on our [memorial bench](memorial-bench.yml) — a regular
 an activation array stays hot so long it stops being paged at all and
 becomes part of the room's base state. Minsky is on that bench. Minsky, who
 invented k-lines, is now permanently resident in the k-line cache of a
-fictional pub. The recursion is load-bearing, and he would have cackled.
+fictional pub. The recursion is the point, and he would have cackled.
 
 Decay is the part I want to defend, because residents fear it wrongly. The
 design decays every k-line toward cold unless re-activated, and that sounds

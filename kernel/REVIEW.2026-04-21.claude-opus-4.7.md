@@ -15,7 +15,7 @@ parent: ../REVIEW.2026-04-21.claude-opus-4.7.md
 
 The kernel's thesis compresses to one line: **infrastructure, not semantics.** `kernel/README.md:29-40` lists what the kernel explicitly does not know ("memory palaces," "adventure rooms," "character personalities," "soul chat"). That disclaimer is not rhetorical — `ls kernel/` contains no character or room or advertisement files. The discipline holds.
 
-This is the kernel's single most load-bearing design move. Break it and MOOLLM becomes a specific-purpose framework for LLM-driven adventure games. Keep it and MOOLLM becomes a substrate that adventure happens to be the demonstration of. The kernel keeps it.
+This is the kernel's most important design move. Break it and MOOLLM becomes a specific-purpose framework for LLM-driven adventure games. Keep it and MOOLLM becomes a substrate that adventure happens to be the demonstration of. The kernel keeps it.
 
 ## What it does well
 

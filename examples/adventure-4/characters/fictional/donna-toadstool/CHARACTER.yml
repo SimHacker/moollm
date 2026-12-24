@@ -644,7 +644,7 @@ sims:
     mechanical: 0
     charisma: 9           # Works a crowd. Reads a room. Maximum volume.
     logic: 2              # Many people are saying... (they're not)
-    body: 1               # The hair is load-bearing. That counts.
+    body: 1               # The hair holds itself up. That counts.
     creativity: 7         # Drag king artistry. The hair IS sculpture.
     cleaning: 0
   needs:

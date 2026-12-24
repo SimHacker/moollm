@@ -1819,7 +1819,7 @@ spectral_filters:
     perceives:
       - Hierarchies
       - Power structures
-      - Load-bearing elements
+      - Elements the rest depends on
       - Stress points
       - What's actually holding things together
       
@@ -1834,7 +1834,7 @@ spectral_filters:
       Scene: Startup pitch deck
       Without filter: "Innovative, disruptive, passionate team"
       With Polarizing: STRUCTURE REVEALED:
-              - Slide 3 is load-bearing (the actual product)
+              - Slide 3 carries the pitch (the actual product)
               - Slides 1-2 and 4-12 are decoration
               - Stress point: financials are vague (fracture risk)
               - Hidden hierarchy: CTO has no equity (instability)
@@ -1968,7 +1968,7 @@ filter_stacking:
   
     emotional_structure:
       stack: [H_ALPHA, POLARIZING]
-      result: "See the emotional load-bearing elements"
+      result: "See which feelings the scene depends on"
       use_case: "Finding what feelings are holding things together"
       
     hidden_intent:

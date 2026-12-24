@@ -42,7 +42,7 @@ The strongest objection deserves stating plainly: behavior-by-interpretation is 
 
 ## Tilt your head: it was dispatch all along
 
-Here is where the threads braid. The adventure game, decomposed, is **dispatch over dimensions**: Zork froze five of them into the Z-machine in 1979 — verb, direct object, indirect object, character, location. The Sims froze two. And character and location are the load-bearing pair: they are exactly the two dimensions MOOLLM reifies as directories — `characters/` and rooms. **The filesystem tree is the adventure game's coordinate system.**
+Here is where the threads braid. The adventure game, decomposed, is **dispatch over dimensions**: Zork froze five of them into the Z-machine in 1979 — verb, direct object, indirect object, character, location. The Sims froze two. And character and location are the pair everything rests on: they are exactly the two dimensions MOOLLM reifies as directories — `characters/` and rooms. **The filesystem tree is the adventure game's coordinate system.**
 
 Freeze *all* the dimensions and you get a cellular automaton: neighbors as dimensions, the rule table as guarded slots, total and decidable — simple rules, unreasonably rich behavior, an enumerable rule space. Melt them all and you get an LLM improvising on prose guards. One thermometer, every system on it — the full argument is [korz-prime](../designs/korz/korz-prime/README.md), which reads CAs as context dispatch at absolute zero.
 

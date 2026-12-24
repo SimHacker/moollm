@@ -41,7 +41,7 @@ What this buys: **composability by reference.** A skill doesn't re-declare disci
 
 **Schemapedia as multi-family registry.** `skills/schema/GLANCE.yml:6-8` is explicit that `schema` does not mean one validation mechanism — it indexes interchange formats, notation (YAML-jazz), execution (shell orchestration), introspection (cursor-mirror DB/model), causal units (Drescher), frames, K-lines, prototype (Self), Society of Mind, SQL/SQLite, git, GitHub, com-xpcom. Each is a sense of "schema," none privileged. This resists the monoculture of "schema = JSON Schema validator" that most ecosystems collapse into. Evidence of a system thinking carefully about naming.
 
-**Self-reference is load-bearing, not cute.** `skills/prototype/SKILL.md:22-24` declares that Self is one of the prototype skill's prototypes. Operationally, via `PROTOTYPES.yml`. That's eating your own dogfood at the mechanism level — the skill about prototypes uses the prototype system to declare its own ancestry.
+**Self-reference does real work, not cute.** `skills/prototype/SKILL.md:22-24` declares that Self is one of the prototype skill's prototypes. Operationally, via `PROTOTYPES.yml`. That's eating your own dogfood at the mechanism level — the skill about prototypes uses the prototype system to declare its own ancestry.
 
 ## What's weak
 
@@ -97,4 +97,4 @@ The fix is metadata-cheap: add a `foundational | applied | ornamental` axis to I
 
 ---
 
-*The ecosystem is doing something genuinely new — ambient-skill-enforced LLM behavior, skills-as-prototypes with latent-space parents, filesystem-as-agent-graph. The load-bearing parts are strong; the registry hygiene is the weakest link. Fix the coherence gate and the ecosystem can scale to 200 without losing navigability.*
+*The ecosystem is doing something genuinely new — ambient-skill-enforced LLM behavior, skills-as-prototypes with latent-space parents, filesystem-as-agent-graph. The core parts are strong; the registry hygiene is the weakest link. Fix the coherence gate and the ecosystem can scale to 200 without losing navigability.*

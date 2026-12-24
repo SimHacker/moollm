@@ -9,7 +9,7 @@ which of them are owed to whom.
 
 ## This is Ben Shneiderman's idea, and the debt is specific
 
-Almost every load-bearing decision in this skill traces to one person and one lab: **Ben Shneiderman**
+Almost every important decision in this skill traces to one person and one lab: **Ben Shneiderman**
 and the **Human-Computer Interaction Laboratory** at the University of Maryland, which he founded in
 1983. Not as general influence — as four particular mechanisms, each of which this file type reuses.
 
@@ -94,7 +94,7 @@ IEEE Visualization, October 1991; ACM TOG 11(1):92–99, January 1992.)
 
 One sentence that designed a field, and [RUNGS.yml](RUNGS.yml) is that sentence applied to a
 filesystem. `glyphs` and `label` are the overview. `definition` plus the per-child costs are zoom and
-filter. `description` and `body` are details on demand — *on demand* being the load-bearing half, since
+filter. `description` and `body` are details on demand — *on demand* being the half that matters, since
 the whole point is that you did not pay for them while deciding.
 
 Nothing here improves on the mantra. The contribution is only that a directory can now answer it.
@@ -174,7 +174,7 @@ only when declared and recomputable; undeclared duplication is a fork.
 keeping their own genome, with the host validating the membrane and never the contents. Dublin Core gets
 no special status, which is the claim: standard and experimental guests differ in age and adoption, not
 in kind. Alan Kay's recollection of thinking of objects as "biological cells and/or individual computers
-on a network" is the framing, and the cell is the load-bearing half, not the network.
+on a network" is the framing, and the cell is the half that matters, not the network.
 
 **Prototypes, because redundancy scales with file count.** Siblings sharing a creator, a language and a
 type is the duplication that actually dominates a corpus. `inherited:` in the pile, `proto:` in the

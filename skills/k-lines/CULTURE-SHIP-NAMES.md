@@ -17,7 +17,7 @@ filed under paperwork. Nothing was described. A name was said, and a stance arri
 That is a K-line in Minsky's sense — a symbol whose activation reinduces a whole configuration
 rather than retrieving a fact ([AI Memo 516](sources/aim-516-k-lines-1979-ocr.txt), 1979).
 
-## Why "oddly specific" is the load-bearing phrase
+## Why "oddly specific" is the phrase that matters
 
 The memo's hardest practical result is the **level-band principle**, already quoted in
 [`GLANCE.yml`](GLANCE.yml): *attach the middle — too low imposes stale detail, too high hallucinates

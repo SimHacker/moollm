@@ -121,7 +121,7 @@ corpus:
         Evals are LLM-judged: claude-sonnet-5 answers (max_tokens 4096) and claude-sonnet-5 grades
         (max_tokens 2048), via @anthropic-ai/sdk, with every run reading the whole skill as input.
       why: |
-        Recorded as the load-bearing fact for anyone planning to adopt this pattern. The harness is
+        Recorded as the key fact for anyone planning to adopt this pattern. The harness is
         the best idea in the repo and it is not free — a full suite is 89 answer-plus-judge pairs
         over long prompts. Sampling matters, and so does knowing which skills changed.
 

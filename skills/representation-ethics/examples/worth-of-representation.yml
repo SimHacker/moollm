@@ -20,7 +20,7 @@ the_filter:
 verdicts:
 
   subject:
-    test: "Their work is load-bearing for whatever the collection is about."
+    test: "The collection's subject is built on their work."
     treatment: "Full character node. Invitation if living, under the usual consent rules."
     examples: ["Will Wright", "Alan Kay", "David Ungar", "Heinz Lemke", "Michael Tiemann"]
 

@@ -13,7 +13,7 @@ the beginner's drag-and-drop surface and the researcher's lambda are the same
 language, so growth never requires migration to a "real" tool.
 
 The design-sense use: when a tool's beginner mode is a separate, weaker language,
-the ceiling is load-bearing and users will crash into it. Build the simple surface
+the ceiling is real and users will crash into it. Build the simple surface
 *on* the powerful substrate ([sharp-substrate](sharp-substrate.md)),
 not instead of it — stage magic for capability: simple view until complex truth.
 

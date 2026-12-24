@@ -16,7 +16,7 @@ Two failure modes this method forbids:
 
 - **Banning the substrate** — locking users out of the layer below the polite
   API caps the ceiling exactly where your imagination stopped
-  ([low-floor-no-ceiling](low-floor-no-ceiling.md) — the ceiling is load-bearing
+  ([low-floor-no-ceiling](low-floor-no-ceiling.md) — the ceiling is real
   and users crash into it).
 - **Skipping the protocol** — shipping only the razor makes every user rederive
   the discipline; the sharp thing without the civilized layer is a support

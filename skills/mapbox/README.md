@@ -135,7 +135,7 @@ research activity.
 What we are not going to pretend: **retrofitting this onto 150 skills is real money, not a weekend.**
 Every run is a judge model grading hundreds of expectations, and that per-run cost is what sets the
 refresh cadence — which is probably the charitable and correct reading of finding 2 below, rather than
-neglect. So: adopted where it earns its keep, starting with the skills whose advice is load-bearing.
+neglect. So: adopted where it earns its keep, starting with the skills whose advice matters most.
 The larger interest is plainer than a promise — **skill validation is work we would like to do**, on
 this harness included.
 

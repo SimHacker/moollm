@@ -143,7 +143,7 @@ them things a worm obviously does.*
 
 **Premise.** A worm carries its own DNA — the script that IS the worm. So a worm can do what
 living things do: reproduce, combine, mutate, lay eggs, and split in two and squirm off in
-different directions. Each of these is a load-bearing CS concept, taught by watching a worm
+different directions. Each of these is a core CS concept, taught by watching a worm
 be a worm.
 
 
@@ -192,7 +192,7 @@ round-trip. What went in as a stream comes out as a stream, changed.
 
 | Sense          | Meaning                                                                                                                                                   |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Worm casting   | the literal worm shit — the CASTING left behind, the enriched output deposit (the whole RICH CAST of WORM CANON pun, still load-bearing)                  |
+| Worm casting   | the literal worm shit — the CASTING left behind, the enriched output deposit (the whole RICH CAST of WORM CANON pun, still doing its job)                  |
 | Type casting   | coercion — converting a syntactic representation into another representation and/or type. A parse IS a cast: bytes to tree; a serialize is the cast back. |
 | Casting a role | the worm reads a node and decides what it IS (this token is an identifier, this block is a function), casting each part in the play of the grammar        |
 

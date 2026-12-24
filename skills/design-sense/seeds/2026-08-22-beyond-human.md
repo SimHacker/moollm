@@ -55,5 +55,5 @@ credits list.
   synthetic voices with the vibe they land ("radio commercial", "would get old
   after a long time") so dialogue generation can cast voice to role — context
   and personality tied to the voice as casting metadata, separate from the
-  character. The media-equation makes this load-bearing: listeners respond
+  character. The media-equation makes this matter: listeners respond
   socially to voice qualities whether you design for them or not.

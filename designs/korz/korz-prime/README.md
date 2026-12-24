@@ -91,7 +91,7 @@ the same respect class.ps paid the PostScript interpreter. Itemized:
 | Filename suffix | Type declaration on the reader dimension |
 | URL fragments — `#row=`, JSON Pointer, `#t=`, `#xywh=` | The guard chain continuing inside the file — intra-file coordinates |
 | `ls` | The mirror — reflection, advertisement index |
-| YAML comments | Load-bearing semantics (Korz Jazz) |
+| YAML comments | Semantics that matter (Korz Jazz) |
 | `git log` / `diff` / `bisect` | Time dimension, change protocol, time-travel debugger |
 | `sources/` directories | Paged-in K-lines |
 | Pull-request review (git PR — proposed changes reviewed before merging) | Memory integrity check for the K-line cache; human-and-agent-in-the-middle |
@@ -281,7 +281,7 @@ greet:
     Greet in a way that fits {mood}; lead with menace if provoked,
     grudging respect if the visitor has beaten you before.
   # He's privately embarrassed about the axe incident — never mentions
-  # it first. This comment is load-bearing: the strict tier transports
+  # it first. This comment is data, not decoration: the strict tier transports
   # it, the soft tier plays it.
 ```
 

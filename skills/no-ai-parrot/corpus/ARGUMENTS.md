@@ -26,7 +26,7 @@ line and everything else is support for it.
 
 **2. Compression is the mechanism, and it is the step the cliché skips.**
 Prediction under a size constraint forces structure: to predict well you have to
-model what generates the thing, not the thing. This is the load-bearing claim,
+model what generates the thing, not the thing. This is the claim the rest depends on,
 because it explains *why* capability appears without needing anyone to have
 intended it. Whoever says "just predicting the next token" has described the
 objective and omitted the mechanism by which the objective bites.

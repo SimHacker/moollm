@@ -40,7 +40,7 @@ The three layers (kernel: infrastructure / skills: semantics / hardware: LLM+orc
 
 **The advisory/operational dichotomy is named, not papered over.** `kernel/ARCHITECTURE.md:72-88` lays out in a table which files are advisory on generic orchestrators (Cursor) vs. operational on smart orchestrators (MOOCO). The tension isn't hidden; it's the comparison's thesis. That level of honesty about layering is rare.
 
-**The Coherence Engine framing is load-bearing.** The claim that "the LLM is the coherence engine" (`kernel/README.md:3-13`) isn't just a tagline — it's what justifies latent-space parent names, empathic templates, speed-of-light multi-turn, and the whole advertisement-scoring model. If the LLM isn't the resolver, MOOLLM collapses back into YAML-with-pretensions. Because it is, MOOLLM holds.
+**The rest of the design rests on the Coherence Engine framing.** The claim that "the LLM is the coherence engine" (`kernel/README.md:3-13`) isn't just a tagline — it's what justifies latent-space parent names, empathic templates, speed-of-light multi-turn, and the whole advertisement-scoring model. If the LLM isn't the resolver, MOOLLM collapses back into YAML-with-pretensions. Because it is, MOOLLM holds.
 
 **Filesystem-as-object is validated by a working adventure engine.** `kernel/DIRECTORY-AS-OBJECT.md:117-120` cites 96 ROOM.yml files, 4200-line `engine.js`, compiled from YAML by a Python compiler. I didn't deep-read the engine this pass, but its existence as shipped code is what keeps the whole scheme from being airchair architecture.
 
@@ -62,7 +62,7 @@ Neither is catastrophic. Both are symptoms of the same missing piece: there's no
 
 **Scale of INDEX outstrips boot practicality.** `skills/bootstrap/SKILL.md:34` declares INDEX.yml a mandatory first-read. INDEX.yml is 754 lines, ~6,500 tokens. At 130 skills × ~50-line GLANCE.yml average, the true activation-footprint is ~6,500 lines (a full session's working memory budget spent on a menu). Cursor-mirror's OPTIMIZE compilation is the intended mitigation (`kernel/ARCHITECTURE.md:237-316`), but it depends on having session-history data, which a first-time user lacks. First-boot and steady-state have different cost curves; bootstrap doesn't currently distinguish them.
 
-**Core and playful skills are peers in the registry.** `worm`, `cat`, `dog`, `bartender`, `budtender` sit in `INDEX.yml:626-754`'s `all_skills:` alongside `cursor-mirror`, `representation-ethics`, `bootstrap`. Tier metadata exists on individual skills (`tier: primitive`, `tier: 2`) but the registry narrative doesn't prominently separate load-bearing from ornamental. A reader scanning INDEX encounters "budtender: cannabis specialist" before reaching "representation-ethics: ethics of simulation." The system looks busier than it is.
+**Core and playful skills are peers in the registry.** `worm`, `cat`, `dog`, `bartender`, `budtender` sit in `INDEX.yml:626-754`'s `all_skills:` alongside `cursor-mirror`, `representation-ethics`, `bootstrap`. Tier metadata exists on individual skills (`tier: primitive`, `tier: 2`) but the registry narrative doesn't prominently separate the core skills from the ornamental ones. A reader scanning INDEX encounters "budtender: cannabis specialist" before reaching "representation-ethics: ethics of simulation." The system looks busier than it is.
 
 ---
 

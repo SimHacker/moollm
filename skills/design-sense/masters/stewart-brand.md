@@ -26,7 +26,7 @@ and Wright conversation lives.
   innovate and slow layers stabilize, and never force one to move at the other's
   speed ([Pace Layering (JoDS, 2018)](https://jods.mitpress.mit.edu/pub/issue3-brand))
 - **Ask what it wants to be in 10,000 years** — the Long Now question exposes
-  which decisions are load-bearing ([longnow.org](https://longnow.org/);
+  which decisions everything else rests on ([longnow.org](https://longnow.org/);
   [brian-eno](brian-eno.md) named the Long Now)
 - **Convene the scene** — the WELL, the hackers' conference, the catalog itself:
   the deliverable is the community that outlives it

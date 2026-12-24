@@ -92,7 +92,7 @@ same idea wearing guard algebra:
 | GLANCE | Minimal guard + one-line activation ("is this relevant?") |
 | CARD | Saved view at medium resolution — methods/advertisements as guarded slots |
 | SKILL | Full slot space for that facet — every selector, every guard stance |
-| README | Human narrative layer; comments load-bearing in the soft tier |
+| README | Human narrative layer; comments carry meaning in the soft tier |
 
 A character's `CARD.yml` is already both readings at once: Self-side
 rarity, methods, and combos_with *and* Korz-side advertisements that

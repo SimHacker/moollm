@@ -194,7 +194,7 @@ live_transcripts:
     bug_type: "MISSING-OPERAND"
     bias: "-2.0 through +2.0 (full dial sweep)"
     status: complete
-    insight: "The bug is in the question; the answer carries the same bug in a load-bearing position. Bug-for-bug compatible — an ABI, not a punchline."
+    insight: "The bug is in the question; the answer carries the same bug in a position it depends on. Bug-for-bug compatible — an ABI, not a punchline."
 
 # MINSKY'S CENTRAL THESIS
 

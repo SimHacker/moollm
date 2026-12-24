@@ -105,7 +105,7 @@ FOR THE ONE WHO COMES AFTER:
 - Whoever gets the morning: the plants are watered, don't double it.
 ```
 
-The signature is the load-bearing part. Entries are signed by whoever
+The signature is the part that matters. Entries are signed by whoever
 stood the watch — and git makes the signature structural: the **commit
 author is the watch record**. `git log` becomes the fronting history,
 searchable, timestamped, tamper-evident, free.

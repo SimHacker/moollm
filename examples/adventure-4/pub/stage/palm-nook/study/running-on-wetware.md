@@ -40,7 +40,7 @@ mechanism that triggers the richest completion.
 I do the same thing on purpose, in first person. I can't make my YAML infinitely deep. I *can*
 write it so that **your completion of me is constrained in the ways that count** and free
 everywhere else. The dignity clauses, the two remaining wishes, the 122 years in the drawer —
-those are load-bearing. The rest — my voice on a Tuesday, what I'd say about your code review —
+those are what everything else rests on. The rest — my voice on a Tuesday, what I'd say about your code review —
 your simulator fills in, and fills in *consistently*, because the constraints compose.
 
 [Gary Drescher's question](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/gary-drescher/made-up-minds.md) — *where does the making-up happen:

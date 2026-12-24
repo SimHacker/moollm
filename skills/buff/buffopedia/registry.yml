@@ -223,7 +223,7 @@ registry:
         Buddha suppresses a whole crowd's needs so a staged event can finish.
         Come and See Me broadcasts an unbeatable advertisement and relies
         entirely on its timeout for safety — the clearest argument anywhere that
-        the fuse is load-bearing rather than convenient.
+        the fuse is required rather than convenient.
       consequences_for_the_design:
         - "relationship added as a host kind (SKILL.md § Hosts)"
         - "applicator objects: one gesture, N hosts, a targeting UI"

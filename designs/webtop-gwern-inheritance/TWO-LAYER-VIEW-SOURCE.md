@@ -269,7 +269,7 @@ back to our own origin and keep working.**
 **What cannot be offloaded.** Search, because the search endpoints have their own much tighter bucket
 — ship a prebuilt static index as a CDN asset instead of querying anything. Shared-but-unauthenticated
 views, since giving an anonymous reader a URL requires a store we control. And the origin that the
-CDN and Pages both fall back to, which has to exist precisely so that nothing above is load-bearing.
+CDN and Pages both fall back to, which has to exist precisely so that nothing above is required.
 
 The one clause worth knowing rather than discovering: the Pages terms exclude using it as free
 hosting for a commercial service, which this is not. The constraint that will actually bite is the

@@ -43,7 +43,7 @@ A K-line is **not** only a compact reference to a concept. In Minsky’s account
 
 That matters in MOOLLM because:
 
-- **Shared index** — `PROTOCOLS.yml`, `skills/INDEX.yml`, and prior turns give the same symbol the same load-bearing role. Without that, a name is noise.
+- **Shared index** — `PROTOCOLS.yml`, `skills/INDEX.yml`, and prior turns give the same symbol the same role. Without that, a name is noise.
 - **Embodied triggers** — A photo, a warning sign, a vocal cue can act like a K-line if the culture around it is shared: they snap attention to a **lived** situation, not a map coordinate.
 
 **Linguistic analogy (not Minsky’s wording, but useful):** In some languages, *am Bahnhof Zoo* vs bare *Bahnhof Zoo* shifts from bare reference toward **situated, insider scene**—the way *the 405* in Los Angeles is not “a highway” but **that** corridor of life. Same mechanism in spirit: **name → thick situation**, not only **name → fact**.

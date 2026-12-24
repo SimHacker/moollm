@@ -26,7 +26,7 @@ girth 5, diameter 5, Hamiltonian. William Rowan Hamilton sold this
 exact object as a puzzle in 1857 — the Icosian game, "travel the
 dodecahedron visiting every city once." Yob picked it because he'd
 made a kite shaped like one; he landed on the graph whose study named
-the Hamiltonian cycle. Every property is load-bearing: 3-regular
+the Hamiltonian cycle. Every property is needed: 3-regular
 means every room reads the same ("TUNNELS LEAD TO x y z"), so the
 interface never leaks position; vertex-transitive means no room is
 special, so hazard placement is fair by symmetry; girth 5 is Yob's

@@ -197,7 +197,7 @@ market is a translator's gallows, and Kandel treats it as a trampoline.
 *Przedsłowia* he refused to render as *Forewords*, which is what the
 publisher wanted and what the word ordinarily means: a foreword comes
 before a book, he argued, but these words come before the *language* —
-so *Pre-Words*, hyphen load-bearing. Lem's *kakografia* he brought over as
+so *Pre-Words*, and the hyphen matters. Lem's *kakografia* he brought over as
 **kakography**, restoring the hard K to the long-attested English
 *cacography* "because the crime deserved the harder consonant." The
 traders' cant of adjacency — in the Polish a tissue of rhyme, diminutive,

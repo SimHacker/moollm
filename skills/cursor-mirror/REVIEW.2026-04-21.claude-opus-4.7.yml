@@ -87,7 +87,7 @@ weak_points:
   - claim: "SKILL.md at 792 lines is at the upper edge."
     evidence: "GLANCE says SKILL = 200-1000 lines"
     severity: none
-    diagnosis: "Within spec but at the edge. Indicates skill is load-bearing enough to warrant top-tier depth."
+    diagnosis: "Within spec but at the edge. Indicates skill is important enough to warrant top-tier depth."
 
 tensions:
   - name: reverse-engineering-stability

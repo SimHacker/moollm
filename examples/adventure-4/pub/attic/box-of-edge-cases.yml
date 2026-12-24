@@ -154,7 +154,7 @@ lore: |
   
 warnings:
   - "Do not open during production"
-  - "Do not deploy edge cases near load-bearing assumptions"
+  - "Do not deploy edge cases near assumptions everything else rests on"
   - "Do not feed after midnight (timezone unclear)"
   - "The box knows what you're afraid of testing"
   

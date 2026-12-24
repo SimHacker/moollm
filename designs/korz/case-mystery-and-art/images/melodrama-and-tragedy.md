@@ -54,7 +54,7 @@ scenery; a flat that recomposes is a set you can tour.
 
 `note: the tragedy flat reads as two women in accord rather than as an adversarial collision, which`
 `is softer than the Antigone-and-Creon case the essay cites. Kept, because equal dignity and equal`
-`light are the load-bearing properties and it has both, and because the near-touching hands earn it.`
+`light are the properties that matter and it has both, and because the near-touching hands earn it.`
 `If a sharper version is wanted the pose should be opposition at equal height, never one figure above.`
 
 **Up:** [the essay](../README.md) · **Pile:** [`INDEX.yml`](INDEX.yml) · **See also:**

@@ -120,7 +120,7 @@ greet:
     Greet in a way that fits {mood}; lead with menace if provoked,
     grudging respect if the visitor has beaten you before.
   # He's privately embarrassed about the axe incident — never mentions
-  # it first. This comment is load-bearing: the strict tier transports
+  # it first. This comment is data, not decoration: the strict tier transports
   # it, the soft tier plays it.
 ---
 greet:

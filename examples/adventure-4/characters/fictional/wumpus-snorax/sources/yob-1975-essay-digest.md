@@ -151,7 +151,7 @@ editions of the same 1973 program.
 verbatim, with only unambiguous digit/letter OCR fixes (0 for O, 1
 for l) and one stray punctuation mark removed (line 3330 `RETURN`).
 "RAMDOM" (line 1300) is retained and flagged above. Anything
-load-bearing should be verified against the
+important should be verified against the
 [scan](scans/bcc1-page-250.png).
 
 ## Attribution

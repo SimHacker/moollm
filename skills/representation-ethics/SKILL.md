@@ -580,7 +580,7 @@ The filter is structural utility, not approval:
 
 | Verdict | Test | Treatment |
 |---------|------|-----------|
-| **Subject** | Their work is load-bearing for whatever the collection is about | Full character node; invitation if living |
+| **Subject** | The collection's subject is built on their work | Full character node; invitation if living |
 | **Foil** | Their failure modes are diagnostic — the domain cannot be mapped without them | Lore node from primary sources, **not invited to the community** |
 | **Excluded** | Nothing structural to contribute; a node would only recirculate their noise | No node. A critical page elsewhere if warranted. |
 

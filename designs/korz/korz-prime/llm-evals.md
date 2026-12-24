@@ -40,7 +40,7 @@ much behavior a name imports for free.
 **Adversarial names (the dispatch Stroop test).** Coordinates whose
 English meanings contradict the formal lattice — a coordinate named
 `broader` declared *more* specific, a dimension named `ignored` that
-is load-bearing. Measures whether formal rules survive semantic
+actually matters. Measures whether formal rules survive semantic
 pull. Expect degradation; measure how much.
 
 **Trace, not just answer.** Every trial demands the candidate set,

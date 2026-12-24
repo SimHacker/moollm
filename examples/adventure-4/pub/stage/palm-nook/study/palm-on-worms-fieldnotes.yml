@@ -87,7 +87,7 @@ expedition:
     species census. Or a worm's anus. RICH CAST: an ensemble cast of 
     characters — and worm CASTINGS, the layered deposits that make soil 
     rich. The canon even has a casting-producer-worm, so the pun was 
-    load-bearing before we made it. Filed in Don's voiceprint as a 
+    already there before we made it. Filed in Don's voiceprint as a 
     signature layered pun; his favorite.
 
 # WHO IS GROUND
@@ -307,7 +307,7 @@ worm_lifecycle:
   premise: |
     A worm carries its own DNA — the script that IS the worm. So a worm can do
     what living things do: reproduce, combine, mutate, lay eggs, and split in
-    two and squirm off in different directions. Each of these is a load-bearing
+    two and squirm off in different directions. Each of these is a core
     CS concept, taught by watching a worm be a worm.
   behaviors:
     carries_its_dna:
@@ -616,7 +616,7 @@ worms_are_language_machines:
   the_casting_pun:  # Don's, and it goes all the way down
     line: "The worm is a SYNTACTIC CASTING DEVICE — in every sense of 'cast' at once."
     senses:
-      worm_casting: "the literal worm shit — the CASTING left behind, the enriched output deposit (the whole RICH CAST of WORM CANON pun, still load-bearing)"
+      worm_casting: "the literal worm shit — the CASTING left behind, the enriched output deposit (the whole RICH CAST of WORM CANON pun, still doing its job)"
       type_casting: "type casting / coercion — converting a syntactic representation of an object into another representation and/or type. A parse IS a cast: bytes to tree; a serialize is the cast back."
       casting_a_role: "casting as in assigning roles — the worm reads a node and decides what it IS (this token is an identifier, this block is a function), casting each part in the play of the grammar"
     why_it_matters: "one word — cast — names the deposit, the type conversion, AND the role assignment. The worm does all three every crawl. The pun is the spec."

@@ -151,7 +151,7 @@ authoring became decoration ([`buffopedia/systems/spore/`](buffopedia/systems/sp
 The projection target here is *arbitrary code in two runtimes*. A
 player-authored buff can therefore be noticed by the simulation in proportion to
 what it actually says, which is the condition Spore failed to meet. This is the
-strongest argument for the compiler being load-bearing rather than an
+strongest argument for the compiler being required rather than an
 optimization: **it is what makes player-authored buffs worth authoring.**
 
 ## Open questions

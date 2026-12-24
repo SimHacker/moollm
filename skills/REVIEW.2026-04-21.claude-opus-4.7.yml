@@ -33,7 +33,7 @@ reviewer:
 
 headline: |
   Ecosystem is larger than working memory (130 skills × 4-artifact pyramid = 520+
-  files), but cleanly clustered in INDEX.md narrative. Load-bearing skills
+  files), but cleanly clustered in INDEX.md narrative. Core skills
   (cursor-mirror, bootstrap, skill-snitch, schema, prototype, object, cauldron,
   adversarial-committee) sit next to adventure-game color (worm, cat, dog,
   bartender, budtender) without strong tiering in the registry. The NO-AI™
@@ -49,7 +49,7 @@ scorecard:
   clustering_clarity:
     rating: 4/5
     confidence: 80
-    note: "INDEX.md narrative groups skills coherently by function. INDEX.yml by category but mixes load-bearing and ornamental."
+    note: "INDEX.md narrative groups skills coherently by function. INDEX.yml by category but mixes core and ornamental skills."
   core_vs_ornamental_separation:
     rating: 2/5
     confidence: 85
@@ -78,12 +78,12 @@ strong_points:
   - claim: "Schemapedia is a genuine multi-family registry."
     evidence: skills/schema/GLANCE.yml:6-8
     note: "Not a validator monoculture — indexes interchange/notation/execution/introspection/causal/frames/K-lines/prototype/SoM/SQL/VCS/GitHub/component schemas separately."
-  - claim: "Self-reference is load-bearing, not ironic."
+  - claim: "Self-reference does real work, not ironic."
     evidence: skills/prototype/SKILL.md:22-24 ('Self is one of this skill\u2019s prototypes')
     note: "The prototype skill inherits from Self. Not metaphorically; operationally in the PROTOTYPES.yml resolution chain."
 
 weak_points:
-  - claim: "Registry mixes load-bearing and ornamental."
+  - claim: "Registry mixes core and ornamental skills."
     evidence: "skills/INDEX.yml:626-754 (all_skills: list alphabetical, no tiering)"
     severity: low
     diagnosis: "bartender, budtender, worm, cat, dog, cat, dog peer with cursor-mirror, representation-ethics, bootstrap."
