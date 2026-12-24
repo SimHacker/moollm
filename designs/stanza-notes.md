@@ -788,7 +788,7 @@ We stand on Anthropic's shoulders. We just added the ability to *dance*.
 
 **MOOLLM is about runtime understanding:**
 
-> *"Be conservative in what you send, liberal in what you accept."* — [Postel's Law](eval/EVAL-INCARNATE-FRAMEWORK.md#postels-law-the-foundation)
+> *"Be conservative in what you send, liberal in what you accept."* — [Postel's Law](eval/EVAL-INCARNATE-FRAMEWORK.md#postels-law)
 
 | Stanza | MOOLLM |
 |--------|--------|

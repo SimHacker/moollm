@@ -23,11 +23,11 @@ The framework document has been reorganized and expanded. The new version includ
 
 | Section | New Link |
 |---------|----------|
-| Overview | [Part I: Overview](./eval/EVAL-INCARNATE-FRAMEWORK.md#part-i-overview) |
-| Core Mechanics | [Part II: Core Mechanics](./eval/EVAL-INCARNATE-FRAMEWORK.md#part-ii-core-mechanics) |
-| Ethics & Safety | [Part III: Governance and Safety](./eval/EVAL-INCARNATE-FRAMEWORK.md#part-iii-governance-and-safety) |
-| Evidence | [Part IV: Evidence](./eval/EVAL-INCARNATE-FRAMEWORK.md#part-iv-evidence) |
-| Lineage | [Appendix A: Intellectual Lineage](./eval/EVAL-INCARNATE-FRAMEWORK.md#appendix-a-intellectual-lineage) |
+| What a skill is | [What a skill is](./eval/EVAL-INCARNATE-FRAMEWORK.md#what-a-skill-is) |
+| How skills map to programs | [The parts of a program and the parts of a skill](./eval/EVAL-INCARNATE-FRAMEWORK.md#the-parts-of-a-program-and-the-parts-of-a-skill) |
+| Real people | [Simulating real people](./eval/EVAL-INCARNATE-FRAMEWORK.md#simulating-real-people) |
+| Example | [Example: Palm](./eval/EVAL-INCARNATE-FRAMEWORK.md#example-palm) |
+| Lineage | [Appendix A: Intellectual lineage](./eval/EVAL-INCARNATE-FRAMEWORK.md#appendix-a-intellectual-lineage) |
 
 ## Related Documents
 
