@@ -516,26 +516,6 @@ The `@moollm/tools-git` package could add:
 4. Wrappers that present history as story events
 5. Links from commits to the reasoning behind them, through cursor-mirror
 
-## Part 8: Compared with Chris Crawford's approach
-
-[Chris Crawford](https://en.wikipedia.org/wiki/Chris_Crawford_(game_designer)), the designer of
-[*Balance of Power*](https://en.wikipedia.org/wiki/Balance_of_Power_(video_game)), left
-commercial game development in 1992 to work on
-[interactive storytelling](https://en.wikipedia.org/wiki/Interactive_storytelling). His engine,
-first called the Erasmatron and later Storytron, has authors express a story as rules and
-formulas that the engine runs.
-
-MOOLLM does it differently:
-
-- The filesystem holds the state.
-- Git holds the history.
-- The Coherence Engine reads and writes plain text files.
-- Branching happens in git, not in application code.
-
-Crawford's approach asks authors to learn to write algorithms. MOOLLM's asks them to learn
-nothing new: git is already the standard version control system, YAML can be read as it is, and
-the infrastructure already exists.
-
 ## Summary
 
 Git gives MOOLLM:

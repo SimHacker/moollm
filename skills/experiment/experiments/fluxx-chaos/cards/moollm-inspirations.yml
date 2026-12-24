@@ -255,14 +255,6 @@ keepers:
     
   # GAME DESIGN PHILOSOPHERS
   
-  chris_crawford:
-    name: "Chris Crawford"
-    emoji: "🎭"
-    type: keeper
-    flavor: "Balance of Power. The dragon speech. Interactive storytelling crusade."
-    special_ability: |
-      PROCESS INTENSITY: Actions you play have double effect.
-      
   sid_meier:
     name: "Sid Meier"
     emoji: "🌍"
@@ -357,9 +349,9 @@ goals:
     
   one_more_turn:
     name: "One More Turn"
-    emoji: "🌍🎭"
+    emoji: "🌍🏙️"
     type: goal
-    requires: ["sid_meier", "chris_crawford"]
+    requires: ["sid_meier", "will_wright"]
     flavor: "Just one more. Then I'll stop. I promise."
 
 # ACTIONS — Philosophical Verbs
