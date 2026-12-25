@@ -91,7 +91,7 @@ Many people in the Facebook discussion argued in good faith, some of them agains
 
 **Shiri Solomon Bailem**: "you can't copyright game mechanics. Copyright on the code covers just the file, not the resulting game."
 
-Shiri, yours was the clearest explanation of the law in the thread, and I was wrong to answer it with "nobody in their right mind patents game mechanics." Jeff Whyte was right that some companies do:
+Shiri, yours was the clearest explanation of the law in the thread, and I was wrong to answer it with "nobody in their right mind patents game mechanics." Jeff Whyte and Jamie Young were right that some companies do:
 - Warner Bros. holds [US 10,926,179](https://www.patentarcade.com/2021/02/warner-brothers-granted-patent-for-nemesis-system-from-middle-earth-video-games.html) on the Nemesis system.
 - Sega sued over Crazy Taxi's guide arrow under [US 6,200,138](https://www.patentarcade.com/?p=902).
 
@@ -136,7 +136,7 @@ Steven, your question "who's prompting the AI?" is the heart of this whole argum
 Others who made points I agree with:
 - **Mustafa Sarikaya**: you cannot copyright an idea.
 - **Andreas Schoerk**: clean-room copies are legal and the industry has used them for decades.
-- **Jeff Whyte**: game mechanics can be patented.
+- **Jeff Whyte** and **Jamie Young**: game mechanics can be patented, as the Nemesis system and the Crazy Taxi arrow show.
 - **Oliver Twist** and **Adam Werth**: nobody here knows why SPGP took five years, and one person with a job and a life works on a different schedule from a studio.
 - **Tim Luther Lewis**: knowing how to make things is important in itself.
 - **Clay Pierce**: you still review every change before it goes in.
@@ -182,7 +182,7 @@ Games:
 - [SimCity in PostScript on HyperLook](https://hyperties.org/machine/systems/news-workstation/simcity-hyperlook/detroit/), with pie menus, and [multiplayer SimCity on X11](https://hyperties.org/machine/systems/news-workstation/simcity-x11/play/)
 - [Ivan Sutherland's Sketchpad](https://hyperties.org/machine/applications/sketchpad/) and [Heinz Lemke's PIXIE](https://hyperties.org/machine/applications/pixie-symelec/), the 1969 pie menu ancestor
 
-It also proves some technical points. The emulators are fast because a dispatch layer called Korz compiles runs of the emulated machine's instructions into JavaScript functions ([how Korz dispatches](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-DISPATCH.md), [the compiler](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-COMPILER.md)). Every machine shares one core and one set of devices ([the machine room's design](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/README.md), [its manifesto](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/MANIFESTO.md)). And all of it was built with AI in the way this page describes: designs first, then code, then testing against the original machines until they behave the same.
+It also proves some technical points. The emulators are fast because a dispatch layer called Korz compiles runs of the emulated machine's instructions into JavaScript functions ([how Korz dispatches](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-DISPATCH.md), [the compiler](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-COMPILER.md)). Every machine shares one core and one set of devices ([the machine room's design](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/README.md), [its manifesto](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/MANIFESTO.md)). And all of it was built with AI in the way this page describes: designs first, then code, then testing against the original machines, the original code, and every other emulator I could find, including [SIMH](https://github.com/simh/simh) and [microM8](https://paleotronic.com/software/microm8/), until they behave the same.
 
 Play [Micropolis](https://micropolisweb.com/), then read [its source](https://github.com/SimHacker/MicropolisCore), copy it, and make your own city game. If you make something, tell me; I'd love to see it.
 
