@@ -15,6 +15,13 @@ These notes respond to [Gizmodo's article](https://gizmodo.com/insufferably-smug
 
 **I feel for Rozz, and I hope he keeps making games.** Nobody should get messages like the ones he got. People in the Facebook thread called for violence against Hightower, and that is the same kind of cruelty from the other direction. I also think this is the worst time in history to give up making games and software, because the tools have never been better. I have programmed for over forty years, shipping games long before AI could help. Now I get far more done, and enjoy it more, than ever before. I would not go back, for the same reason that before AI I would not have traded my modern tools for the ones I had on my Apple ][.
 
+In fact I'm now using AI to build better live programming tools for the Apple ][ itself. The idea comes from [microM8](https://paleotronic.com/software/microm8/), April and Melody Ayres-Griffiths' Apple emulator, which they describe as "upcycling" ([their KansasFest 2018 talk](https://www.youtube.com/watch?v=DSnVe0xvkos)). You run the old machine faithfully, then give it what it never had. For example:
+- [Little Computer People](https://hyperties.org/machine/games/little-computer-people/), Activision's 1985 game, runs from its original disk with a helper that watches the screen. It flips the disk for you, fills in the prompts, and gives you buttons for the commands you used to have to memorize ([how it works](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/UPCYCLING-LCP.md)).
+- [The ProDOS Forth I wrote as a teenager](https://hyperties.org/machine/languages/don-hopkins-prodos-forth/) boots in the browser, with the H19 terminal emulator I built on it to reach the ARPANET ([notes](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/artifacts/Apple2Forth/README.md)).
+- At the other end of that phone line, [Zork runs on ITS](https://hyperties.org/machine/games/zork/) on the MIT-AI Lab's PDP-10, where I played it in high school ([the story](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/mit-ai-lab-grateful-tourist-hn.md)).
+
+These links go to my [machine room](https://hyperties.org/machine/), and it exists for a reason. For decades I've described things I built or used, like pie menus on the NeWS window system, SimCity in PostScript, multiplayer SimCity on X11, and logging into MIT's PDP-10s from an Apple ][ as a high school student. People didn't understand, or didn't believe me. Now I don't have to describe them. Each link jumps straight into a running game, programming environment, operating system or version of Emacs, and you can play with it, hack it, and read its source yourself. More in [See it running](#see-it-running) below.
+
 **Hightower used AI in the worst possible way.** He made one request from a few seconds of someone else's video, never ran the result, and used it to humiliate a person. Everyone in the thread can agree he behaved badly, me included. Using AI well takes much more work, described below.
 
 **Rozz, please don't give up.** What saddens me most is Rozz leaving just as he is close to succeeding. Version 1.0 is a month away and players like the game. The people who told him to kill himself wanted him gone, and leaving gives them that.
@@ -26,7 +33,9 @@ AI tools are tenacious too. That makes them a good match for the last stretch of
 - They chase bugs without getting tired.
 - They write measurements and use them to tune code over and over.
 
-For example, this week Claude and I took a scene with 256 animated Sims in [VitaMoo](https://vitamoo.space/), our open-source Sims character renderer for the browser, from 48 to 120 frames a second. We checked every step of the optimization against the original code ([the change](https://github.com/SimHacker/MicropolisCore/commit/44ed5b3)). For one person without a staff, that last stretch can take years by hand. The same tools also help with promoting a game, answering players, and turning their feedback into improvements.
+For example, this week Claude and I took a scene with 256 animated Sims in [VitaMoo](https://vitamoo.space/), our open-source Sims character renderer for the browser, from 48 to 120 frames a second (open [vitamoo.space](https://vitamoo.space/) and choose the Stadium scene to see it). We checked every step of the optimization against the original code ([the change](https://github.com/SimHacker/MicropolisCore/commit/44ed5b3)). For one person without a staff, that last stretch can take years by hand. The same tools also help with promoting a game, answering players, and turning their feedback into improvements.
+
+Rozz, and every developer near the end of a long project: the end is exactly when you need the help most, and it takes nothing away from your authorship. Chris Trottier, a designer on The Sims and The Sims Online, named this stage. The Sims and SimCity were "designed by accretion", assembled from many separate pieces until they reached critical mass, and only then could "tuned emergence" begin: the balancing that makes the game fun. Before tuning, The Sims was known inside Maxis as "the toilet game." In her words, "the gameplay didn't start to really come together until a couple of months before ship," and SimCity 2000 wasn't fun until about six weeks before it shipped ([Tuned emergence and design by accretion](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/chris-trottier/tuned-emergence.md), [the full interview](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/will-wright/sources/2004-02-21-chris-trottier-tuned-emergence/article.md)). The design, the taste, and every decision about what feels right stay yours. AI does the measuring and the tedious, repetitive work, so you can do more rounds of tuning in the time you have.
 
 Used that way, AI would amplify Rozz's talent. Whether to try it is his choice, and SPGP shows what he can do by hand. Either way I hope he stays in games, and I would gladly help him, or anyone, learn these tools.
 
@@ -142,12 +151,29 @@ Others who made points I agree with:
 - Their ideas became the [One Laptop per Child](https://en.wikipedia.org/wiki/One_Laptop_per_Child) project, which is why SimCity became free software.
 - More on this lineage: [constructionist lineage](https://github.com/SimHacker/WillWrightShowForFood/blob/main/process/trails/constructionist-lineage.md).
 
-**Try it yourself, free, in your browser.** I learned Lisp and played Zork on the MIT-AI Lab's PDP-10 when I was in high school. With Claude's help, I wrote an emulator that runs that same system:
-- [Logo](https://hyperties.org/machine/languages/logo/)
-- [MacLisp](https://hyperties.org/machine/languages/maclisp/)
-- [the original Zork in MDL](https://hyperties.org/machine/games/zork/)
-- [SimCity in PostScript on the NeWS window system](https://hyperties.org/machine/systems/news-workstation/simcity-hyperlook/detroit/)
-- [multiplayer SimCity on X11](https://hyperties.org/machine/systems/news-workstation/simcity-x11/play/)
+## See it running
+
+I learned Lisp and played Zork on the MIT-AI Lab's PDP-10 when I was in high school. With Claude's help, I wrote emulators that run that system and the others I've worked on, all sharing one core, in the browser. Each link opens a machine already running, ready to use.
+
+Operating systems:
+- [ITS](https://hyperties.org/machine/systems/its/), MIT's Incompatible Timesharing System, and [TOPS-10](https://hyperties.org/machine/systems/tops-10/), on a PDP-10 ([notes](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/PDP10.md))
+- [PDP-7 Unix](https://hyperties.org/machine/systems/pdp-7-unix/), the first Unix
+- [SunOS 4.1.4](https://hyperties.org/machine/machines/sparcstation/sunos-4-1-4/) and [Solaris 2.1](https://hyperties.org/machine/machines/sparcstation/solaris-2-1/) on a SPARCstation
+- [ProDOS](https://hyperties.org/machine/machines/apple-ii/prodos/) and [DOS 3.3](https://hyperties.org/machine/machines/apple-ii/dos-3-3/) on the Apple ][ ([notes](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/APPLE2.md))
+
+Languages and editors:
+- [MacLisp](https://hyperties.org/machine/languages/maclisp/), [MACSYMA](https://hyperties.org/machine/languages/macsyma/), [Logo](https://hyperties.org/machine/languages/logo/) on ITS, and [Terrapin Logo](https://hyperties.org/machine/languages/terrapin-logo/) on the Apple ][ (my first commercial code, at 17, shipped on Terrapin's Logo utilities disk for the Commodore 64: [the story](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/logo-adventure-c64-terrapin.md))
+- [Emacs 18](https://hyperties.org/machine/systems/news-workstation/emacs18/) and [NeMACS](https://hyperties.org/machine/systems/news-workstation/nemacs/) on the NeWS window system
+- [PSIBER](https://hyperties.org/machine/systems/news-workstation/psiber/), the visual PostScript programming environment I wrote for NeWS
+- [Self 4](https://hyperties.org/machine/systems/news-workstation/self-4/), [Garnet](https://hyperties.org/machine/systems/news-workstation/garnet/), and [Snap!](https://hyperties.org/machine/applications/snap/)
+
+Games:
+- [Zork on ITS](https://hyperties.org/machine/games/zork/), [Colossal Cave Adventure](https://hyperties.org/machine/games/adventure/) and [MUD](https://hyperties.org/machine/games/mud/)
+- [Little Computer People](https://hyperties.org/machine/games/little-computer-people/) and [Timothy Leary's Mind Mirror](https://hyperties.org/machine/games/mind-mirror/)
+- [SimCity in PostScript on HyperLook](https://hyperties.org/machine/systems/news-workstation/simcity-hyperlook/detroit/), with pie menus, and [multiplayer SimCity on X11](https://hyperties.org/machine/systems/news-workstation/simcity-x11/play/)
+- [Ivan Sutherland's Sketchpad](https://hyperties.org/machine/applications/sketchpad/) and [Heinz Lemke's PIXIE](https://hyperties.org/machine/applications/pixie-symelec/), the 1969 pie menu ancestor
+
+It also proves some technical points. The emulators are fast because a dispatch layer called Korz compiles runs of the emulated machine's instructions into JavaScript functions ([how Korz dispatches](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-DISPATCH.md), [the compiler](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KORZ-COMPILER.md)). Every machine shares one core and one set of devices ([the machine room's design](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/README.md), [its manifesto](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/MANIFESTO.md)). And all of it was built with AI in the way this page describes: designs first, then code, then testing against the original machines until they behave the same.
 
 Play [Micropolis](https://micropolisweb.com/), then read [its source](https://github.com/SimHacker/MicropolisCore), copy it, and make your own city game. If you make something, tell me; I'd love to see it.
 
