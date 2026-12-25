@@ -67,25 +67,61 @@ I'm glad other games copied it. In [Grand Theft Auto VI](https://en.wikipedia.or
 
 This is the same panic The Sims faced in 1999, and The Sims outsold it for twenty-six years. To the GamerGate and incel crowd: if two men waking up in the same room, or being asked to treat a woman like a human being, frightens you this much, the problem is not the game. Games never belonged to you. They belong to everyone who plays them, and the biggest hits prove that the people you wanted to drive out are the audience.
 
-## Good points from the discussion
+## To the people who made good points
 
-- **Michael Sanchez** drew the clearest line: copying is "I'm gonna make what that guy made"; influence is "I like what that guy made, I'm going to make my own version." Courts have used the same line. In [Tetris Holding v. Xio](https://en.wikipedia.org/wiki/Tetris_Holding,_LLC_v._Xio_Interactive,_Inc.) (2012), a clone that reproduced Tetris's look was found to infringe, though the rules of Tetris themselves are free.
-- **Shiri Solomon Bailem** explained copyright, patents and trademarks carefully, and corrected herself in public when she got a detail wrong. **Jeff Whyte** corrected me: some game mechanics are patented.
-  - Warner Bros. holds [US 10,926,179](https://www.patentarcade.com/2021/02/warner-brothers-granted-patent-for-nemesis-system-from-middle-earth-video-games.html) on the Nemesis system.
-  - Sega sued over Crazy Taxi's guide arrow under [US 6,200,138](https://www.patentarcade.com/?p=902).
-  - Shiri's two fixes for patents are a properly funded patent office and a use-it-or-lose-it rule. Both are good ideas, and the Nemesis patent, sitting unused, is an example of why.
-- **Mustafa Sarikaya** put the basic rule in a sentence: you cannot copyright an idea.
-- **Andreas Schoerk** and **Mark Borok** pointed out that a clean-room reimplementation is legal. The industry has done this for decades, starting with the [IBM PC BIOS clones](https://en.wikipedia.org/wiki/Clean_room_design). Mark also observed that, legally, an AI is a tool used by a person, like a hired reverse engineer, so the person is responsible.
-- **Jesse Thacker** said Hightower could have made his point by comparing SPGP with the older games it honors, without copying Rozz's own game. I agree.
-- **Robert Godfrey** asked the designer's question: how does it actually play, and is it fun? That is where the work of a game is. Hightower said he never booted his copy.
-- **Jonathan Thompson** explained why the copy was easy: racing games have been made so many times that models have seen countless examples. When someone said AI does mathematics on its own, he noted that mathematicians do that work with the models. I work the same way.
-- **Oliver Twist** and **Adam Werth** pointed out that nobody in the thread knows why SPGP took five years. One person with a job and a life works on a different schedule from a studio.
-- **Kyle Hodges** said his objection to AI is "the severe lack of empathy demonstrated by AI's biggest advocates." The messages Rozz received prove his point. People who advocate for AI, me included, should be the first to say so.
-- **Vojtěch Matouš** raised jobs: if nobody cares what tool wrote the code, who cares about programmers losing work? My answer is to teach as many people as possible, kids especially, to use these tools to make their own things.
-- **Tim Luther Lewis** said knowing how to make things is important in itself. That is the whole idea behind constructionist education, below.
-- **Clay Pierce** noted that you still review every change before it goes in. Using AI doesn't move responsibility off the programmer.
-- **Steven Ioselev** builds city-wide augmented reality, including a hedge maze spanning downtown Portland. He asked the right question: who is holding the tool?
-- **Étienne Côté** bought SPGP to support an indie developer even though he doesn't play racing games. That was the best response in the thread.
+Many people in the Facebook discussion argued in good faith, some of them against me. These are the points I think were right or important, quoted in your own words, with what I would add.
+
+**Shiri Solomon Bailem**: "you can't copyright game mechanics. Copyright on the code covers just the file, not the resulting game."
+
+Shiri, yours was the clearest explanation of the law in the thread, and I was wrong to answer it with "nobody in their right mind patents game mechanics." Jeff Whyte was right that some companies do:
+- Warner Bros. holds [US 10,926,179](https://www.patentarcade.com/2021/02/warner-brothers-granted-patent-for-nemesis-system-from-middle-earth-video-games.html) on the Nemesis system.
+- Sega sued over Crazy Taxi's guide arrow under [US 6,200,138](https://www.patentarcade.com/?p=902).
+
+I agree with both of your fixes, a properly funded patent office and a "use it or lose it" rule. The Nemesis patent, held and unused, is the example. Correcting yourself about the Palworld case in public, in the middle of an argument, is something I don't see often enough.
+
+**Jesse Thacker**: "The AI bro could have made his point much clearer by referencing the older games the developer was inspired by, rather than taking a clip from the developer's game."
+
+Jesse, I agree completely, and you said it better than I did. Comparing SPGP with the 90s arcade racers it honors would have made Hightower's point about genres honestly. Copying Rozz's own game made it about Rozz.
+
+**Michael Sanchez**: "there's a huge difference between copying and being influenced. Copying is: 'I'm gonna make what that guy made.' Influence is: 'i like what that guy made, im going to make my own version.'"
+
+Michael, you're right, and I conceded the point above. Courts draw the same line. Ideas and mechanics are free to everyone, which is the [idea–expression distinction](https://en.wikipedia.org/wiki/Idea%E2%80%93expression_distinction). But in [Tetris Holding v. Xio](https://en.wikipedia.org/wiki/Tetris_Holding,_LLC_v._Xio_Interactive,_Inc.) (2012), a clone that reproduced Tetris's look was found to infringe. By your definition, Hightower copied and Rozz was influenced.
+
+**Robert Godfrey**: "How does this thing it generated ACTUALLY play in real life? No testing? … Was it fun?"
+
+Robert, that is the question that matters, and it's the one a game designer asks. Hightower answered it himself: "I never even booted the game up to see how it plays" ([Futurism](https://futurism.com/artificial-intelligence/ai-steal-video-game-anti-ai)). Rozz reports the copy had broken physics and broken opponents ([Chris Jones Gaming](https://chrisjonesgaming.com/super-polygon-grand-prix-chatgpt-clone/)). Play and tuning are where a game is made, and AI is useful there only if someone plays the result and keeps going.
+
+**Jonathan Thompson**: "There's a reason it was trivial to prompt to get something similar: huge amounts of training parameters because it has been done so many times." And: "there are actual real human mathematicians working with the models."
+
+Jonathan, both points are right. The copy was easy because the genre is everywhere in what the models learned from, which says more about racing games than about Rozz. The second point describes how I work: the results come from a person who knows the field working with the model, not from the model alone.
+
+**Mark Borok**: "this is equivalent to hiring a software engineer to reverse-engineer a piece of software, and should be legally treated the same … for legal purposes it should be treated as a tool."
+
+Mark, that is the most precise framing of responsibility in the thread. The person who directs the tool is responsible for what it makes. Reimplementing software legally has a long history: the [clean-room](https://en.wikipedia.org/wiki/Clean_room_design) IBM PC BIOS clones, which Andreas Schoerk also raised. That history shows the line runs between reimplementing what something does and copying what someone made.
+
+**Kyle Hodges**: "My being against AI has nothing to do with impeding progress, and everything to do with the severe lack of empathy demonstrated by AI's biggest advocates."
+
+Kyle, the messages Rozz received prove your point. Picking a developer to humiliate proves it too. People who advocate for AI, me included, have to say so plainly, and I'm saying it. I also hope I can show you over time that it's possible to be enthusiastic about these tools and still care about the people they affect.
+
+**Vojtěch Matouš**: "if nobody cares what tool did the coding, then nobody cares programmers lost their jobs. Do you not see a problem with that?"
+
+Vojtěch, I do see the problem, and I don't have a tidy answer to it. What I can do is make sure as many people as possible, kids especially, learn to use these tools to make their own things, and are not just replaced by them. That is why everything I make is free, open source, and written to be learned from.
+
+**Étienne Côté**: "Went and bought the original. Don't care for racing games, but I care about indie devs."
+
+Étienne, thank you. You did the most useful thing anyone in the thread did, and you got insulted for it. I hope everyone reading this follows you.
+
+**Steven Ioselev**: "I don't make pictures, I make city wide AR experiences." And the challenge: "an entire AR hedge maze that takes up all of Downtown Portland."
+
+Steven, your question "who's prompting the AI?" is the heart of this whole argument, and your work sounds fascinating. I work on city simulation and on putting cities on maps, and I'd like to hear more about how you build at the scale of a city. My email is at the bottom of this page.
+
+Others who made points I agree with:
+- **Mustafa Sarikaya**: you cannot copyright an idea.
+- **Andreas Schoerk**: clean-room copies are legal and the industry has used them for decades.
+- **Jeff Whyte**: game mechanics can be patented.
+- **Oliver Twist** and **Adam Werth**: nobody here knows why SPGP took five years, and one person with a job and a life works on a different schedule from a studio.
+- **Tim Luther Lewis**: knowing how to make things is important in itself.
+- **Clay Pierce**: you still review every change before it goes in.
 
 ## What you can do
 
