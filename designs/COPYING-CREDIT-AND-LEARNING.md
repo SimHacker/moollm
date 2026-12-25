@@ -46,6 +46,27 @@ I like teaching other people how to work this way, and it's what two of my proje
 - Today it runs in the browser at [micropolisweb.com](https://micropolisweb.com/), with pie menus. The source is at [SimHacker/MicropolisCore](https://github.com/SimHacker/MicropolisCore), and you are welcome to copy it by hand or with AI.
 - That is the difference from the SPGP clone. Micropolis was copied with the owner's permission and credit, so that people can learn from it. Hightower copied a living solo developer's current game without asking, to make fun of him, and never ran it.
 
+## The Sims refuted GamerGate fourteen years before it started
+
+[GamerGate](https://en.wikipedia.org/wiki/Gamergate_(harassment_campaign)) was a harassment campaign that began in 2014, aimed mostly at women in games. Its premise was that games belong to young straight men, that women and queer people in games are an imposition, and that inclusion ruins games commercially. Every part of that premise had already been disproved by the best-selling PC game of its time, which I helped make.
+
+- **Sales.** The Sims franchise had made more than $2.5 billion and sold 125 million copies by 2010 ([GameSpot](https://gamespot.com/articles/the-sims-turns-10-tops-125-million-units/1100-6249485/)). By 2019 it had passed $5 billion, by EA's own count ([GameSpot](https://www.gamespot.com/articles/the-sims-series-has-surpassed-5-billion-in-lifetim/1100-6471124/)).
+- **Players.** More than half of its players were women ([GamesRadar, 2008](https://www.gamesradar.com/au/38-of-gamers-are-female/)), and the teams that made it were anything but a boys' club.
+- **Same-sex relationships from day one.** They shipped on 31 January 2000, and the documents show they were not an accident:
+  - In my review of the design document on 7 August 1998, I called the prototype's relationship code "Heterosexist and Monosexist." In that code, a woman who tried to kiss another woman got slapped. I proposed modeling each Sim's interest in each sex on a scale from 0 to 100 ([the marked-up design document](https://donhopkins.com/home/TheSims/TheSimsDesignDocumentDraft3-1998-08-07-DonsReview.pdf), [all the design documents](https://donhopkins.com/home/TheSims/)).
+  - The next drafts said heterosexual romance "will not be the only type available."
+  - Patrick J. Barrett III implemented same-sex relationships, and two women kissed in the live demo at E3 1999.
+  - PC Gamer covered the documents in [Unearthed The Sims design docs show the internal debate over same-sex relationships](https://www.pcgamer.com/unearthed-the-sims-design-docs-show-the-debate-over-same-sex-relationships). The full record, with every source: [How same-sex relationships really got into The Sims](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/patrick-j-barrett-iii/same-sex-relationships-the-record.md).
+  - The Sims was not the very first game with same-sex romance (Fallout 2 had a same-sex marriage in 1998). It was by far the biggest, and it put that option in front of tens of millions of players.
+- **It helped the game.** Inclusion cost The Sims nothing, and I argue it helped save it: [How Inclusivity Saved The Sims](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/sources/qgcon-inclusivity-paper/abstract.md). I have made this argument on Hacker News for years ([my comments on GamerGate](https://hn.algolia.com/?query=gamergate&type=comment&dateRange=all&sort=byDate&author=DonHopkins)).
+
+I'm glad other games copied it. In [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI), released in November 2026:
+- After a wild night with his friend Cal, Jason wakes up in his underwear next to him, and answers a call from his girlfriend Lucia in prison. Plenty of players read the scene as implying the obvious.
+- Streamers recoiled on camera. One yelled "Did I fuck the dude?" ([Out](https://www.out.com/gay-entertainment/gta-6-jason-cal-bed-scene)).
+- Other critics were upset that the game rewards Jason for treating Lucia well. [Forbes](https://www.forbes.com/sites/danidiplacido/2026/11/27/the-strange-backlash-against-gta-6-explained/) traced that backlash to reactionary commentators who dislike seeing a loving relationship between the two leads.
+
+This is the same panic The Sims faced in 1999, and The Sims outsold it for twenty-six years. To the GamerGate and incel crowd: if two men waking up in the same room, or being asked to treat a woman like a human being, frightens you this much, the problem is not the game. Games never belonged to you. They belong to everyone who plays them, and the biggest hits prove that the people you wanted to drive out are the audience.
+
 ## Good points from the discussion
 
 - **Michael Sanchez** drew the clearest line: copying is "I'm gonna make what that guy made"; influence is "I like what that guy made, I'm going to make my own version." Courts have used the same line. In [Tetris Holding v. Xio](https://en.wikipedia.org/wiki/Tetris_Holding,_LLC_v._Xio_Interactive,_Inc.) (2012), a clone that reproduced Tetris's look was found to infringe, though the rules of Tetris themselves are free.
