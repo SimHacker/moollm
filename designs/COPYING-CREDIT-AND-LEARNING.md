@@ -57,7 +57,9 @@ I like teaching other people how to work this way, and it's what two of my proje
 
 ## The Sims refuted GamerGate fourteen years before it started
 
-[GamerGate](https://en.wikipedia.org/wiki/Gamergate_(harassment_campaign)) was a harassment campaign that began in 2014, aimed mostly at women in games. Its premise was that games belong to young straight men, that women and queer people in games are an imposition, and that inclusion ruins games commercially. Every part of that premise had already been disproved by the best-selling PC game of its time, which I helped make.
+GamerGate began in 2014 and called itself a movement about "ethics in games journalism." It was a harassment campaign against women in games, and reasonable people, game developers above all, know it. Its targets were women: the developers Zoë Quinn and Brianna Wu and the critic Anita Sarkeesian got rape and death threats and were driven from their homes. Sarkeesian cancelled a talk at Utah State University after an anonymous threat of "the deadliest school shooting in American history." The record is in [Wikipedia](https://en.wikipedia.org/wiki/Gamergate_(harassment_campaign)) and [Britannica](https://www.britannica.com/topic/Gamergate-campaign). [Axios](https://www.axios.com/2022/10/20/gamergate-right-online-harassment-joan-donovan-meme-wars) and [WIRED](https://www.wired.com/story/gamergates-aggrieved-men-still-haunt-the-internet/) trace how its methods and many of its people moved into the alt-right and MAGA politics.
+
+Its premise was that games belong to young straight men, that women and queer people in games are an imposition, and that inclusion ruins games commercially. Every part of that premise had already been disproved by the best-selling PC game of its time, which I helped make. I lay out the full case, claim by claim, in [OG Cozy Games](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/og-cozy-games.md).
 
 - **Sales.** The Sims franchise had made more than $2.5 billion and sold 125 million copies by 2010 ([GameSpot](https://gamespot.com/articles/the-sims-turns-10-tops-125-million-units/1100-6249485/)). By 2019 it had passed $5 billion, by EA's own count ([GameSpot](https://www.gamespot.com/articles/the-sims-series-has-surpassed-5-billion-in-lifetim/1100-6471124/)).
 - **Players.** More than half of its players were women ([GamesRadar, 2008](https://www.gamesradar.com/au/38-of-gamers-are-female/)), and the teams that made it were anything but a boys' club.
@@ -74,7 +76,14 @@ I'm glad other games copied it. In [Grand Theft Auto VI](https://en.wikipedia.or
 - Streamers recoiled on camera. One yelled "Did I fuck the dude?" ([Out](https://www.out.com/gay-entertainment/gta-6-jason-cal-bed-scene)).
 - Other critics were upset that the game rewards Jason for treating Lucia well. [Forbes](https://www.forbes.com/sites/danidiplacido/2026/11/27/the-strange-backlash-against-gta-6-explained/) traced that backlash to reactionary commentators who dislike seeing a loving relationship between the two leads.
 
-This is the same panic The Sims faced in 1999, and The Sims outsold it for twenty-six years. To the GamerGate and incel crowd: if two men waking up in the same room, or being asked to treat a woman like a human being, frightens you this much, the problem is not the game. Games never belonged to you. They belong to everyone who plays them, and the biggest hits prove that the people you wanted to drive out are the audience.
+**The market for these games is everybody.** Alexander Avila's video essay [Did The Sims Make You Gay?](https://www.youtube.com/watch?v=Xi-HWyh0Ybk) has had more than 415,000 views and drew more than 1,712 comments. I analyzed them and sorted them into fourteen themes ([the analysis](sims/sims-queer-identity-formation.md#community-response-comment-analysis)):
+- The top comment, with 9,700 likes, is from a kid who built their lesbian Sim family's house below ground level to hide it from their parents.
+- Many commenters say The Sims helped them understand who they were years before they could say it.
+- Just as many are straight players who loved the game's world without homophobia, were "too busy building," or say plainly that it didn't make them gay and they loved it anyway.
+
+Games where you build, care for people, and let anyone love anyone, now dismissed as "woke" or "cozy," are what the biggest audience in the medium chooses. That audience is not just women, and not just queer players.
+
+This is the same panic The Sims faced in 1999, and The Sims outsold it for twenty-six years. If this section feels confrontational, ask yourself why. To the GamerGate and incel crowd: if two men waking up in the same room, or being asked to treat a woman like a human being, frightens you this much, the problem is not the game, and it is not the women and queer people you tried to drive out. Games never belonged to you. They belong to everyone who plays them, and the sales prove that the people you wanted gone were the audience all along.
 
 ## To the people who made good points
 
