@@ -123,6 +123,34 @@ differently.
 Editors should preserve unfamiliar types and offer a metadata/media view without pretending to
 support their specialized behavior.
 
+### Soulvenirs: what you bring home from a trip into a game
+
+Don Hopkins, 28 December 2026. A **soulvenir** is a souvenir you bring home from a trip into
+another game. It can come from a game as simple as Hard Hat Mack on the Apple ][, a guess-the-
+number game on a teletype, or Lunar Lander. It is whatever can be read from the game's save or
+its memory:
+- the game itself, and when and where you played it;
+- your high scores;
+- your character's name, and what the character carried or became;
+- anything else the save holds.
+
+Soulvenirs collect, like stickers on a travel trunk. Collecting them earns badges: a first
+landing, every game on one machine, a trip to each decade. Each soulvenir is an object like any
+other souvenir here, so its type (`soulvenir`, with the game, the machine, and what was read
+from the save) is an interpretation of named properties, and a soulvenir can also be a `scene`
+or a `portrait`.
+
+From soulvenirs you make your own **family album pages**: photographs and clips, with metadata
+saying what each shows, and a description in plain words for telling the story. A page is
+YAML Jazz (YAML with comments that explain it) for the metadata, Markdown for the text, and the
+image, video or other media beside them. That page imports and exports everywhere: to another
+game's album, to a website, to a printed book.
+
+The Machine Room is where many trips start. Its emulated machines can read a game's state from
+its disks and memory, as the Little Computer People bridge already reads the people off a
+disk. Its snapshots record where a trip was. See
+[KEEP-AND-SHARE.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/KEEP-AND-SHARE.md#soulvenirs).
+
 ## 6. Use pages as inputs to content-creation tools
 
 Source pages may come from another game's album with rich metadata, from a screenshot with
