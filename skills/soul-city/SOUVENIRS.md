@@ -134,6 +134,10 @@ its memory:
 - your character's name, and what the character carried or became;
 - anything else the save holds.
 
+Most importantly, a soulvenir can be a **personal game snapshot you can jump back into**: the
+game as you left it, your game and no one else's, resumed with one click where the trip ended.
+Everything else it holds is read from that moment.
+
 Soulvenirs collect, like stickers on a travel trunk. Collecting them earns badges: a first
 landing, every game on one machine, a trip to each decade. Each soulvenir is an object like any
 other souvenir here, so its type (`soulvenir`, with the game, the machine, and what was read
