@@ -162,7 +162,7 @@ JavaScript, with its own IDL and tooling and many of COM's problems.
 
 ## DeCOMtamination and outparamdelling
 
-Don's unpublished draft, "PONE is COMPONENT without COM or NT", carries a Programmer General's
+Don's unpublished Medium draft of 31 May 2018, "PONE is COMPONENT without COM or NT", carries a Programmer General's
 Warning: "Use of Microsoft COM or Derivatives Like Mozilla XPCOM May Lead to Chronic
 OverCOMplexity, and Require Treatment by a Strict Regimen of DeCOMification, DeCOMtamination and
 Outparamdelling!" In his words, "At first, Mozilla was quite COMpassionate, but they
@@ -186,6 +186,12 @@ returns the result directly, which became possible once Firefox's code could use
 
 - [Bug 105431, DeCOMtamination tasks](https://bugzilla.mozilla.org/show_bug.cgi?id=105431)
 - [Outparamdel, on MozillaWiki](https://wiki.mozilla.org/Outparamdel)
+- [Ars Technica's interview with Scott Collins of Mozilla (2004), on XPCOM's overuse](https://arstechnica.com/information-technology/2004/06/collins-interview/2/)
+- [CNET, "Apple snubs Mozilla" (2003, archived)](http://web.archive.org/web/20150610215606/http://news.cnet.com/2100-1023-980492.html)
+- [Ars Technica, why Mozilla is committed to Gecko (2008)](https://arstechnica.com/information-technology/2008/09/mozilla-committed-to-gecko/)
+- [Mozilla's deCOMification bugs](https://bugzilla.mozilla.org/buglist.cgi?query_format=specific&order=relevance+desc&bug_status=__all__&product=&content=decomify&comments=0&comments=1)
+- [Taras Glek, "Outparams, take 2" (2007, archived)](https://web.archive.org/web/20160416213350/http://taras.glek.net/blog/2007/08/06/outparams-take-2/)
+- [Exceptions in Gecko, on MozillaWiki](https://wiki.mozilla.org/Exceptions)
 
 Mozilla didn't go nearly as far down the rabbit hole as Microsoft, and later backtracked, in an
 effort with two terms of art: deCOMification, or deCOMtamination, removing XP/COM interfaces from
