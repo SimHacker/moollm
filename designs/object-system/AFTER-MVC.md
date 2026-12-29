@@ -12,8 +12,11 @@ disguise. These are the ideas MOOLLM's object system and the webtop build on.
 - **[Alan Kay](https://en.wikipedia.org/wiki/Alan_Kay)** led the group at PARC that made Smalltalk
   and its MVC, and later Etoys at Viewpoints Research.
   ([WWSFF](https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/alan-kay))
-- **Oliver Steele**, a Lisp hacker who worked on Dylan at Apple, was an architect of OpenLaszlo and
-  named instance-first development.
+- **[David Temkin](https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/david-temkin)** founded Laszlo Systems in 2000 and led the creation of
+  OpenLaszlo, with Henry Minsky, Oliver Steele and Don among its developers; in 2026 he made
+  Declare, its successor.
+- **[Oliver Steele](https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/oliver-steele)**, a Lisp hacker who worked on Dylan at Apple, was an
+  architect of OpenLaszlo and named instance-first development.
 - **[Brad Myers](https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/brad-myers)**
   made Garnet at Carnegie Mellon, a constraint-based user interface system in Common Lisp, on whose
   internals Don worked.
@@ -114,6 +117,35 @@ automatically. What Svelte lacks is an instance syntax parallel to its class syn
 instance substitution principle doesn't hold. The Machine Room and the webtop are built on Svelte.
 
 - [Instance-First Development, on Hacker News (2020)](https://news.ycombinator.com/item?id=22048896)
+
+## Declare: OpenLaszlo's successor
+
+In November 2026 David Temkin, who founded Laszlo Systems and led OpenLaszlo, launched Declare, "a
+UI language for you and your AI". It is a small language for layout, styling, motion, interaction
+and data, with TypeScript for logic, and no HTML, CSS or React. Its FAQ calls it "a
+from-the-ground-up modern successor to OpenLaszlo", which "had the core ideas remarkably early:
+interfaces declared as trees, attributes connected by live constraints, declarative data binding,
+compiled applications running in the browser".
+
+What it adds is a compiler that checks the constraints. It reads each constraint's dependencies
+itself, through the methods it calls, and when it can't follow a read it refuses to compile:
+
+> A constraint reads specific things, and the compiler must be able to follow every one. When it
+> cannot, that is a blocking compile error — DECLARE7001, the residue, meaning the part of an
+> expression no static reading can name — rather than a silent fallback.
+
+That is the answer to the AI question. A small language with one strict rule, and a compiler that
+says what to change, is something a model can act on; React's dependency arrays are lists kept by
+hand that nothing checks. Declare's own page is written in Declare, its demos include a zooming
+calendar, a desktop with real windows and a million-issue tracker, and each opens for editing in
+the browser.
+
+David also ported the original OpenLaszlo compiler to TypeScript, as OpenLaszlo 5.0, and it
+compiles the old LZX programs, byte for byte against 4.9, in the browser.
+
+- [Declare](https://davidtemkin.github.io/declarelang/)
+- [Declare on Hacker News (2026)](https://news.ycombinator.com/item?id=50622854)
+- [OpenLaszlo 5.0, running](https://davidtemkin.github.io/openlaszlo-5.0/)
 
 ## Prototypes done right
 
