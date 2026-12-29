@@ -162,6 +162,31 @@ JavaScript, with its own IDL and tooling and many of COM's problems.
 
 ## DeCOMtamination and outparamdelling
 
+Don's later write-up, "PONE is COMPONENT without COM or NT", carries a Programmer General's
+Warning: "Use of Microsoft COM or Derivatives Like Mozilla XPCOM May Lead to Chronic
+OverCOMplexity, and Require Treatment by a Strict Regimen of DeCOMification, DeCOMtamination and
+Outparamdelling!" In his words, "At first, Mozilla was quite COMpassionate, but they
+overCOMpensated, and later became quite COMophobic."
+
+The cost was real. XPCOM adds a lot of code for marshalling, and in the Netscape era it was used
+for internal interfaces that didn't need it. That bloat was a key reason Apple forked KHTML rather
+than Gecko in 2001 to make WebKit, for Safari. COM, as Don puts it, permeates a code base "with well
+intentioned but inconvenient COMventions about data types, parameter passing, return values, error
+codes, exceptions, interface definition languages, and Rube Goldberg-esque heaps of tooling",
+requiring "yet another IYakShavingFactoryManagerEnumeratorRepository".
+
+Mozilla's meta-bug 105431, "DeCOMtamination tasks", tracked seventeen years of removing interface
+layers that weren't needed.
+
+**Why outparamdelling.** A COM method must return an error code, so anything else it returns has
+to come back through a pointer argument, an "out param". Outparamdelling deletes the out param and
+returns the result directly, which became possible once Firefox's code could use exceptions and
+`nsresult` methods could return `void`. Hence "the joyous act": it frees a programmer from the
+"stifling restrictions of COMformity".
+
+- [Bug 105431, DeCOMtamination tasks](https://bugzilla.mozilla.org/show_bug.cgi?id=105431)
+- [Outparamdel, on MozillaWiki](https://wiki.mozilla.org/Outparamdel)
+
 Mozilla didn't go nearly as far down the rabbit hole as Microsoft, and later backtracked, in an
 effort with two terms of art: deCOMification, or deCOMtamination, removing XP/COM interfaces from
 Gecko's internals, and outparamdelling, turning COM-style out parameters back into return values.
