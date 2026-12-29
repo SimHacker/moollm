@@ -22,6 +22,7 @@ this works, where it came from, and where it falls short.
 | [HOMOICONICITY.md](HOMOICONICITY.md) | Whether MOOLLM keeps code and data in the same form, as Lisp and [PostScript](https://en.wikipedia.org/wiki/PostScript) do ([homoiconicity](https://en.wikipedia.org/wiki/Homoiconicity)). Mostly yes. The exceptions are the model's weights and the context it was given, which aren't in the repo. Also covers PostScript's dictionary stack, which made the running environment itself data. |
 | [ENDOSYMBIOSIS.md](ENDOSYMBIOSIS.md) | Building by including whole working programs in their original language, the way early cells took in bacteria that kept their own DNA ([symbiogenesis](https://en.wikipedia.org/wiki/Symbiogenesis)). Examples from the adventure world. |
 | [HUMANSPLAINING.md](HUMANSPLAINING.md) | Wasting the model's context explaining things it already knows, or inventing a private language where a known one would do. Argues that limits on what code can do belong in the runtime, not in the language. |
+| [COM-AND-ITS-FAMILY.md](COM-AND-ITS-FAMILY.md) | Microsoft's COM, from Don Hopkins' Hacker News explanations since 2016, refined and brought up to date: VBX, QueryInterface, OLE, dual interfaces, DCOM, COM vs SOM, IFC and Bongo in 1996, Mozilla's XP/COM and deCOMtamination, and WebAssembly's component model. |
 | [ANNOTATED-BIBLIOGRAPHY.md](ANNOTATED-BIBLIOGRAPHY.md) | Every YAML file these pages cite, described in prose, with links to the files. |
 
 Suggested order: SELF-AND-MOOLLM, then LATENT-SPACE-INHERITANCE, then the comparisons. Use the
