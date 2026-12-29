@@ -6,7 +6,8 @@ make and use each other's objects. Don Hopkins has explained it on Hacker News s
 Java toolkits answered it, and how Mozilla cloned it and then took the clone back out. This page
 gathers those explanations, refined and brought up to date, with links to the originals.
 
-MOOLLM's object system descends from this reading of COM. Where it lands in MOOLLM is at the end.
+MOOLLM's object system takes one idea from COM, objects with several interfaces, and implements
+it differently. How is at the end.
 
 ## What COM is
 
@@ -181,12 +182,31 @@ interface types and canonical ways to pass values across: the same problems, met
 
 - [The WebAssembly Component Model](https://component-model.bytecodealliance.org/)
 
-## What MOOLLM takes from it
+## What it inspired in MOOLLM
+
+MOOLLM takes COM's central idea: an object has several interfaces, a caller asks for the one it
+wants, and the interfaces share the object's state. The bar in an adventure is a room and also a
+business, and both read the same inventory, the way COM's aggregated interfaces share one object.
+
+The mechanism is different, and so is how interface, state and representation are divided:
+
+- **COM hides the state.** An interface is a table of functions in memory; the implementation
+  class behind it keeps its data private, reached only through those functions.
+- **MOOLLM shows the state.** An object is a directory, its state is the files in it, and an
+  interface is a file that says what the directory is (ROOM.yml, CHARACTER.yml, SKILL.md).
+  QueryInterface is asking whether the file is there. Interfaces are views onto visible state:
+  inside-out COM.
+- **The representation is text.** YAML and Markdown, read by programs and by a model alike,
+  versioned in git, inspected with `ls` and `cat`. There are no vtables, GUIDs, registry or IDL
+  compiler, because those tooling dependencies are what sank COM.
+- **Parents, not classes.** Objects inherit as in Self, by copying prototypes and delegating to
+  parents, some of which are names the model already knows, rather than from COM's classes.
 
 | From COM | Where it lands |
 |---|---|
 | `QueryInterface`, aggregation over inheritance, tear-offs | [DIRECTORY-AS-IUNKNOWN.md](../DIRECTORY-AS-IUNKNOWN.md#comole-background) |
 | Dual interfaces: a fast typed path and a slow dynamic one, from one declaration | [DIRECTORY-AS-IUNKNOWN.md](../DIRECTORY-AS-IUNKNOWN.md#dual-interfaces-a-fast-path-and-a-slow-path-from-one-declaration) |
+| Several interfaces sharing state; the directory as the object, inside out | [DIRECTORY-AS-IUNKNOWN.md](../DIRECTORY-AS-IUNKNOWN.md#inside-out-com), [SELF-AND-MOOLLM.md](SELF-AND-MOOLLM.md) |
 | VBX to DCOM: how a simple idea grows too complex | [DIRECTORY-AS-IUNKNOWN.md](../DIRECTORY-AS-IUNKNOWN.md#how-com-grew-too-complex-and-the-limit-that-sets-for-moollm) |
 | Skip the middleman, integrate into the JavaScript engine | [SELFISH-COM-IMPLEMENTATION.md](../../kernel/SELFISH-COM-IMPLEMENTATION.md#why-javascript-not-wasm) |
 | The cost of tooling: MIDL, type libraries, GUIDs, the registry | [DIRECTORY-AS-OBJECT.md](../../kernel/DIRECTORY-AS-OBJECT.md#what-we-skip) |
