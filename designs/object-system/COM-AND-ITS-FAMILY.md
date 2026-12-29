@@ -162,7 +162,7 @@ JavaScript, with its own IDL and tooling and many of COM's problems.
 
 ## DeCOMtamination and outparamdelling
 
-Don's later write-up, "PONE is COMPONENT without COM or NT", carries a Programmer General's
+Don's unpublished draft, "PONE is COMPONENT without COM or NT", carries a Programmer General's
 Warning: "Use of Microsoft COM or Derivatives Like Mozilla XPCOM May Lead to Chronic
 OverCOMplexity, and Require Treatment by a Strict Regimen of DeCOMification, DeCOMtamination and
 Outparamdelling!" In his words, "At first, Mozilla was quite COMpassionate, but they
