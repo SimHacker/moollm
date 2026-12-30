@@ -30,8 +30,7 @@ An Empirical Comparison of Pie vs. Linear Menus (CHI'88)
 
 **Sources:**
 [MicropolisCore documentation/designs/pie-menus-fitts-law.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/pie-menus-fitts-law.md) ·
-[wwsff david-ungar/fitts-and-foveation.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/david-ungar/fitts-and-foveation.md) ·
-[wwsff repo-shows/edd-coates/pie-menus-discussion-notes.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/repo-shows/edd-coates/pie-menus-discussion-notes.md)
+[wwsff david-ungar/fitts-and-foveation.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/david-ungar/fitts-and-foveation.md)
 (PieCraft teaches it as gameplay)
 
 **See:** [foveation](foveation.md) — Fitts governs where the hand can cheaply go;

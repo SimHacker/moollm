@@ -123,5 +123,5 @@ found material that should enrich the existing registry file — flagged ENRICH.
 - slots-all-the-way-down (`characters/david-rosenthal/slots-all-the-way-down.md`)
 - barycentric-blend-space (`characters/don-hopkins/breakfast-simplex-barycentric-direct-manipulation.md`)
 - hobby-model / data-portability (`characters/will-wright/`, `catalogs/soul-city/`)
-- gonzo-ui (`characters/edd-coates/ideas.md`)
+- gonzo-ui (MicropolisCore `documentation/designs/GONZO-UI-MANIFEST.md`)
 - programming-by-demonstration (Myers/Lieberman/Drescher thread)
