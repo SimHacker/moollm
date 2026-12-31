@@ -38,6 +38,9 @@ Every item is a picture with words, whatever kind of thing it is. The fields, al
 | `source`, `source_label` | where it came from |
 | `credit`, `rights` | whose it is, and on what terms |
 | `links` | more links: `{ url, label }` |
+| `sources` | where the media comes from: `{ kind, page, file, size, rights, checked, there }` |
+| `mirrors` | its copies, in order of preference: `{ kind, url, checked, there }` |
+| `captions` | its transcript or captions in git: `{ file, from, proofread }`; corrections go out to every mirror |
 | `date`, `year` | when |
 | `dup_of` | a near repeat of another item, kept in the list, left out of the space |
 
@@ -58,6 +61,10 @@ A collection adds whatever else it needs; the pack keeps what it knows and ignor
 6. **Room.** A room in the catalog that runs it, and deploy.
 
 ## Keeping it
+
+Media disappears. Keep copies: the metadata declares an item's sources and mirrors, a check
+updates whether each is still there, and captions corrected in git go out to every mirror.
+
 
 Add items to the list and their media to the directory, describe them, pack and upload again.
 Correct a description by editing its YAML: every change is a diff someone can review.
