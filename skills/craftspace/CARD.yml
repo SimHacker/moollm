@@ -1,0 +1,43 @@
+# CARD.yml — CraftSpace
+
+id: craftspace
+name: "CraftSpace"
+type: skill
+tags: [collections, media, magnets, publishing, photos, video, audio]
+emoji: "🧲"
+tagline: "Any collection, laid out to explore, with searches that pull like magnets"
+description: |
+  Turn a collection of photos, videos, audio, talks or books into a CraftSpace on the web, from
+  one YAML list in git and a directory of media that stays out of git. Built in
+  github.com/SimHacker/WillWrightShowForFood/packages/craftspace.
+
+invoke_when:
+  - "A pile of photos, videos or recordings to organize and publish"
+  - "A catalog or archive to make explorable by year, person, topic"
+  - "New items to describe consistently"
+
+inputs:
+  required: [items, pictures_or_cards]
+  optional: [facets, keywords, embeds, media_urls, credits, rights, arrangement]
+
+methods:
+  MAKE:
+    signature: "MAKE CRAFTSPACE [id] FROM [source]"
+    output: "COLLECTION.yml in git, media in its directory, a room that runs it"
+  DESCRIBE:
+    signature: "DESCRIBE NEW ITEMS IN [collection]"
+    output: "Each new item described by looking at it, in the collection's voice and keywords"
+  PACK:
+    signature: "PACK [collection]"
+    output: "things.json, media/, full/, pages/ (each page plays its media)"
+  ARRANGE:
+    signature: "ARRANGE [collection] AROUND [magnets]"
+    output: "arrangement.json: a centered starting layout"
+  UPLOAD:
+    signature: "UPLOAD PACKS"
+    output: "Thumbnail atlases, then only what changed, by rsync"
+
+instances:
+  - "WillWrightShowForFood/catalogs/catspace/CATSPACE.yml: 600 cat photos and memes"
+  - "WillWrightShowForFood/catalogs/seminarspace/SEMINARSPACE.yml: Stanford's HCI seminar, 1990 to now"
+  - "The Internet Archive's science fiction (spacecraft-export.mjs) and the Machine Room's catalog"

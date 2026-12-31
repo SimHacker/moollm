@@ -3,7 +3,7 @@
 # See INDEX.md for narrative connections
 
 version: 2
-skill_count: 156          # counted from skills/*/SKILL.md, not hand-maintained
+skill_count: 157          # counted from skills/*/SKILL.md, not hand-maintained
 last_updated: 2026-09-20
 
 # FOUNDATION — Load These First
@@ -484,6 +484,10 @@ visual:
   - id: visualizer
     tagline: "Context → prompt → image"
     why: "Open vocabulary — LLMs interpret beyond curated lists"
+    
+  - id: craftspace
+    tagline: "Any collection as a space, searches as magnets"
+    why: "COLLECTION.yml in git, media on a data volume; photos, videos, audio, talks"
     
   - id: slideshow
     tagline: "Linear visual narrative"

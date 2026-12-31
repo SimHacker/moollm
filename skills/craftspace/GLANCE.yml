@@ -1,0 +1,34 @@
+# GLANCE.yml — craftspace
+# Full: CARD.yml | SKILL.md | README.md
+# 🧲 "A collection you can throw around, with searches that pull like magnets."
+
+what: |
+  A collection as a CraftSpace: every item a picture on a plane you pan and zoom, searches as
+  magnets that pull what matches, things you can grab and throw. Photos, videos, audio, talks,
+  books: anything with a picture, a title and some tags.
+  Metadata in git (YAML Jazz); the media out of git, on a server's data volume.
+
+why: |
+  - See a whole collection at once, then pull it into neighborhoods by any facet
+  - One list in git says what everything is; the bytes live where bytes belong
+  - The same pipeline for CatSpace's photos, SeminarSpace's talks, the Internet Archive's books
+
+when:
+  - '"Make a space of these photos / videos / talks" → MAKE'
+  - '"Describe the new items" → DESCRIBE'
+  - '"Rebuild and publish" → PACK, UPLOAD'
+  - '"Good magnets to start with" → ARRANGE'
+
+inherit: |
+  A collection's YAML names this skill among its parents (inherits: [craftspace]) and so is an
+  instance of it: it follows the item schema in SKILL.md and says only what's its own.
+
+methods:
+  MAKE: "COLLECTION.yml + media dir + a room that runs it"
+  DESCRIBE: "Look at each new item; write title, caption, facets, keywords from a shared list"
+  PACK: "media-pack.mjs: things.json, media/, full/, pages/"
+  ARRANGE: "Magnets that each pull a good share, the rest in the middle"
+  UPLOAD: "craftspace-packs-upload.sh: atlases, then rsync to the data volume"
+
+related: [slideshow, image-mining, summarize, yaml-jazz, room, k-lines, content-rescue]
+tier: 1

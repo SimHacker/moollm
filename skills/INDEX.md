@@ -87,7 +87,7 @@ Jobs: **bartender** (serves drinks, listens, knows everyone), **budtender** (a c
 
 **postal** sends messages to any address: a file, a YAML key, a line number or a function. **soul-chat** writes dialogues in which characters, objects, rooms and ideas all speak, using YAML comments as inner thoughts. **card** covers cards a character can carry and play, from trading cards to key cards. **speech** handles text to speech and speech to text, with a voice for each character.
 
-**visualizer** turns the current scene into an image prompt and generates the image. **slideshow** presents images in order as a story. **image-mining** has the model look at an image and record its structure, the story in it and what it means. **storytelling-tools** keeps stories as notebooks, letters and photos.
+**visualizer** turns the current scene into an image prompt and generates the image. **slideshow** presents images in order as a story. **craftspace** lays out a whole collection, photos, videos, talks, as a space with searches that pull like magnets. **image-mining** has the model look at an image and record its structure, the story in it and what it means. **storytelling-tools** keeps stories as notebooks, letters and photos.
 
 ## Deliberation
 
