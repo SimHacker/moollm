@@ -42,6 +42,7 @@ Every item is a picture with words, whatever kind of thing it is. The fields, al
 | `mirrors` | its copies, in order of preference: `{ kind, url, checked, there }` |
 | `captions` | its transcript or captions in git: `{ file, from, proofread }`; corrections go out to every mirror |
 | `date`, `year` | when |
+| `reviews` | what people think of it: `{ by, name, date, text, picture }`, the reviewer's own words; every item can be reviewed |
 | `dup_of` | a near repeat of another item, kept in the list, left out of the space |
 
 A collection adds whatever else it needs; the pack keeps what it knows and ignores the rest.
