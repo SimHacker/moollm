@@ -46,6 +46,17 @@ Every item is a picture with words, whatever kind of thing it is. The fields, al
 
 A collection adds whatever else it needs; the pack keeps what it knows and ignores the rest.
 
+## Naming one
+
+CraftSpace is meant to be white labeled: anyone can use it for whatever they collect, and call
+their collection whatever they like. The Machine Room's own collections mostly take a -Space name
+(MachineSpace, SciFiSpace, CatSpace, SeminarSpace, CrackSpace, DemoSpace, HackSpace, HyperSpace,
+NeWSSpace), because they interlink and the names work together. That is a convention, not a rule.
+The Reading Room, the collection of a person's posts, keeps a general name on purpose, at the
+level of "blog" rather than one person's blog, so anyone who clones it can keep the name and put
+their own writing in it. Paths and ids are lower case (`crackspace`, `reading-room`); the title
+people see is whatever reads best.
+
 ## Making one
 
 1. **Gather.** The media into its directory, the list started: by hand, from a catalog, or by a
