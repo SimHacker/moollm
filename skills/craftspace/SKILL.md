@@ -43,7 +43,8 @@ Every item is a picture with words, whatever kind of thing it is. The fields, al
 | `captions` | its transcript or captions in git: `{ file, from, proofread }`; corrections go out to every mirror |
 | `date`, `year` | when |
 | `reviews` | what people think of it: `{ by, name, date, text, picture }`, the reviewer's own words; every item can be reviewed |
-| `said` | what someone said about it in a talk: `{ at, video, words, by }`, the words and a link to that moment in the video; `by` defaults to the collection's `said_by` |
+| `said` | what someone said about it in a talk: `{ at, video, words, by, transcript }`, the words with links to that moment in the video and in the talk's transcript; `by` defaults to the collection's `said_by`, `transcript` to its `said_transcript` plus `#t-<seconds>` |
+| `transcript` | a proofread transcript of the thing's video, linked beside it on its page (YouTube has no link that opens its own transcript) |
 | `dup_of` | a near repeat of another item, kept in the list, left out of the space |
 
 A collection adds whatever else it needs; the pack keeps what it knows and ignores the rest.
